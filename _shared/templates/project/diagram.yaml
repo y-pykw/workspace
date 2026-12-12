@@ -1,0 +1,27 @@
+# 図の正データ。SVG / PNG / PPT図形はここから生成する派生物。
+id: arch-01
+title: データ基盤 全体アーキテクチャ
+direction: LR            # LR = 左→右（グループが列） / TB = 上→下（グループが行）
+source: digest/xxx.md#p12
+groups:                  # 並べたい順に書く（層・ネットワーク境界など）
+  - id: src
+    label: データソース
+  - id: platform
+    label: Databricks
+  - id: consume
+    label: 利用
+nodes:
+  - {id: erp,    label: ERP,           group: src}
+  - {id: crm,    label: CRM,           group: src}
+  - {id: bronze, label: Bronze,        group: platform, type: storage}
+  - {id: silver, label: Silver,        group: platform, type: storage}
+  - {id: gold,   label: Gold,          group: platform, type: storage}
+  - {id: bi,     label: Power BI,      group: consume}
+edges:
+  - {from: erp,    to: bronze, label: 取込}
+  - {from: crm,    to: bronze}
+  - {from: bronze, to: silver}
+  - {from: silver, to: gold}
+  - {from: gold,   to: bi}
+notes: |
+  原本では矢印の向きが不統一だったため、データの流れ（左→右）に揃えた。

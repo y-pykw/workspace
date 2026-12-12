@@ -1,0 +1,33 @@
+# ===== 情報管理：社内資料・案件データは絶対にコミットしない =====
+# git に入れるのは CLAUDE.md / .claude/skills / scripts / 空の雛形 だけ。
+
+# 案件データ（inputs / digest / work / spec / outputs すべて）
+projects/*
+!projects/.gitkeep
+
+# 軽い依頼ログ
+_inbox/*
+!_inbox/.gitkeep
+
+# ポートフォリオ（案件名が載るため）
+_portfolio.md
+
+# テンプレ本体（社内テンプレの可能性があるため）とその解析結果
+_shared/templates/*.pptx
+_shared/templates/*.potx
+_shared/templates/*.ppt
+_shared/templates/*.layout-catalog.json
+
+# 社内知識・用語集
+_shared/knowledge/
+_shared/glossary.md
+
+# Office の一時ファイル / Python
+~$*
+*.tmp
+__pycache__/
+*.pyc
+.venv/
+
+# 個人設定
+.claude/settings.local.json
