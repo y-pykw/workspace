@@ -86,7 +86,7 @@ def resolve_view(view_id: str, spec_dir: Path, proj: Path) -> tuple[dict, dict]:
         facts.update(r.get("facts", []) or [])
     for i in include:
         facts.update(ents[i].get("facts", []) or [])
-    d = {"groups": groups, "nodes": nodes, "edges": edges}
+    d = {"groups": groups, "nodes": nodes, "edges": edges, "type": v.get("type")}
     if v.get("band"):
         d["band"] = v["band"]
     return d, {"facts": sorted(facts), "message": v.get("message"), "type": v.get("type")}

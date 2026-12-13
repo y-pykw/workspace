@@ -42,3 +42,8 @@ python scripts/build.py <案件フォルダ> <Dn_名前> [--check] [--redo] [--b
 
 ## 注意
 `.ps1` は会社PCで初回に動作確認すること（開発環境では構文チェックのみ）。
+
+## 図の型（visual / view）
+- `type: hierarchy`（view。edges の from=親/to=子。組織図・親子）
+- `type: journey`（visual。`steps: [{title, body}]`。波線＋上下交互カード）
+- `type: bars` の拡張：`longtail: true`（降順ソート）、`head: n`（先頭n件を強調）、`head_label` / `tail_label`

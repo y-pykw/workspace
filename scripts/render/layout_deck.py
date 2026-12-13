@@ -240,6 +240,8 @@ def part_diagram(area, spec, warn, base):
         out += part_explain([x + w - ew, y, ew, h], spec["explain"], warn)
         w = w - ew - GAP * 1.5
         area = [x, y, w, h]
+    if d.get("type") == "hierarchy":
+        return out + part_hierarchy(area, d, warn)
     groups = d.get("groups", [])
     members = {g["id"]: [n for n in d["nodes"] if n.get("group") == g["id"]] for g in groups}
     groups = [g for g in groups if members[g["id"]]]
@@ -309,12 +311,18 @@ def part_bars(area, spec, warn):
     x, y, w, h = area
     aside = spec.get("aside") or []
     cw = w * 0.58 if aside else w
-    its = spec["items"]
+    its = [dict(i) for i in spec["items"]]
+    if spec.get("sort") == "desc" or spec.get("longtail"):
+        its.sort(key=lambda i: -float(i["value"]))
+    head = int(spec.get("head", 0) or 0)
+    if head:
+        for k, it in enumerate(its):
+            it["hl"] = k < head
     n = len(its)
     vmax = max(float(i["value"]) for i in its) * 1.0
     title_h = est_height(spec.get("title", ""), SIZE["small"], cw) + 6 if spec.get("title") else 0
-    base_y = y + h - 26
-    top_y = y + title_h + 30
+    base_y = y + h - (44 if (head and 0 < head < n) else 26)
+    top_y = y + title_h + 40
     ph = base_y - top_y
     gap = 14
     bw = (cw - gap * (n + 1)) / n
@@ -329,7 +337,14 @@ def part_bars(area, spec, warn):
         out.append(shape(bx, base_y - bh, bw, bh, fill=ACCENT if hl else C("accent1", 0.6), kind="rect", name=f"bar{i+1}"))
         out.append(textbox(bx - 6, base_y - bh - 22, bw + 12, 20,
                            [para(run(it.get("text", f"{v:,.0f}"), SIZE["small"] + 1, True, TEXT if hl else MUTED), align="c")], align="c", name=f"bar{i+1}-v"))
-        out.append(textbox(bx - 6, base_y + 4, bw + 12, 18, [para(run(it["label"], SIZE["small"], False, MUTED), align="c")], align="c", name=f"bar{i+1}-l"))
+        if n <= 10 or i < head or i == n - 1:
+            out.append(textbox(bx - 6, base_y + 4, bw + 12, 18, [para(run(it["label"], SIZE["small"], False, MUTED), align="c")], align="c", name=f"bar{i+1}-l"))
+    if head and 0 < head < n:
+        bx0 = x + gap
+        split = x + gap + head * (bw + gap) - gap / 2
+        out.append(textbox(bx0, y + h - 22, split - bx0, 14, [para(run(spec.get("head_label", "ヘッド"), 11, True, ACCENT), align="c")], align="c", name="head-label"))
+        out.append(textbox(split, y + h - 22, x + cw - split, 14, [para(run(spec.get("tail_label", "ロングテール"), 11, True, MUTED), align="c")], align="c", name="tail-label"))
+        out.append({"k": "line", "x1": split, "y1": top_y, "x2": split, "y2": base_y, "color": LINE, "lw": 1, "arrow": False, "name": "head-tail-divider"})
     if aside:
         ax = x + cw + GAP
         aw = w - cw - GAP
@@ -346,8 +361,117 @@ def part_bars(area, spec, warn):
     return out
 
 
+def part_hierarchy(area, d, warn):
+    """親子・組織図（hierarchy-diagram の考え方）。edges の from=親, to=子。上から下へ、子は親の下に中央揃え。"""
+    x, y, w, h = area
+    nodes = {n["id"]: n for n in d["nodes"]}
+    kids = {i: [] for i in nodes}
+    indeg = {i: 0 for i in nodes}
+    for e in d.get("edges", []):
+        if e["from"] in nodes and e["to"] in nodes and e["to"] not in kids[e["from"]]:
+            kids[e["from"]].append(e["to"]); indeg[e["to"]] += 1
+    roots = [i for i in nodes if indeg[i] == 0] or list(nodes)[:1]
+    depth, order, seen = {}, [], set()
+
+    def walk(i, dep):
+        if i in seen:
+            return
+        seen.add(i); depth[i] = dep; order.append(i)
+        for c in kids[i]:
+            walk(c, dep + 1)
+    for r in roots:
+        walk(r, 0)
+    # 葉に左から順に列番号を振り、親は子の中央
+    col, nxt = {}, [0]
+
+    def place(i):
+        cs = [c for c in kids[i] if depth.get(c) == depth[i] + 1 and c not in col]
+        for c in cs:
+            place(c)
+        if cs:
+            col[i] = (col[cs[0]] + col[cs[-1]]) / 2
+        else:
+            col[i] = nxt[0]; nxt[0] += 1
+    for r in roots:
+        place(r)
+    ncol = max(nxt[0], 1)
+    levels = max(depth.values()) + 1
+    nw = min(200, (w - GAP * (ncol - 1)) / ncol) if ncol > 1 else min(240, w)
+    gapx = (w - nw * ncol) / (ncol - 1) if ncol > 1 else 0
+    nh = 54
+    gapy = min(64, max(28, (h - nh * levels) / max(levels - 1, 1))) if levels > 1 else 0
+    total = nh * levels + gapy * (levels - 1)
+    if total > h or (ncol > 1 and gapx < 6):
+        warn("hierarchy: 本文エリアに収まりません（階層・数を減らす）")
+    top = place_block(area, total, 0.2)
+    out, pos = [], {}
+    for i in order:
+        dep = depth[i]
+        nx = x + col[i] * (nw + gapx)
+        ny = top + dep * (nh + gapy)
+        pos[i] = (nx, ny)
+        n = nodes[i]
+        if dep == 0:
+            fill, tc, line = C("dark2"), WHITE, None
+        elif dep == 1:
+            fill, tc, line = ACCENT_TINT, TEXT, None
+        else:
+            fill, tc, line = WHITE, TEXT, LINE
+        ps = [para(run(n["label"], SIZE["node"] + 1, True, tc), align="c")]
+        if n.get("sub"):
+            ps.append(para(run(n["sub"], SIZE["node_sub"], False, tc if dep == 0 else MUTED), align="c"))
+        out.append(shape(nx, ny, nw, nh, fill=fill, line=line, kind="round", radius=0.1, align="c", anchor="m",
+                         inset=[6, 2, 6, 2], name=f"node:{i}", paras=ps))
+    for e in d.get("edges", []):
+        if e["from"] in pos and e["to"] in pos and depth.get(e["to"]) == depth.get(e["from"], -9) + 1:
+            out.append({"k": "connector", "from": f"node:{e['from']}", "from_idx": 2, "to": f"node:{e['to']}",
+                        "to_idx": 0, "type": "elbow", "color": C("dark2", 0.4), "lw": 1.25, "arrow": False,
+                        "name": f"edge:{e['from']}->{e['to']}"})
+    return out
+
+
+def part_journey(area, spec, warn):
+    """ジャーニー：波線の上を進み、カードを上下交互に置く（journey-map の考え方）。steps=[{title, body}]。"""
+    x, y, w, h = area
+    steps = spec.get("steps") or spec.get("items")
+    n = len(steps)
+    cw = min((w - GAP * (n - 1)) / n * 1.7, 260)
+    pitch = (w - cw) / max(n - 1, 1) if n > 1 else 0
+    ch = 0
+    for st in steps:
+        ch = max(ch, PAD * 2 + est_height(st["title"], SIZE["h"], cw - 2 * PAD) + 6 + est_height(st.get("body", ""), SIZE["body"], cw - 2 * PAD))
+    mid = y + h / 2
+    if ch * 2 + 70 > h:
+        warn("journey: 文字量が多すぎます（短く or ステップを減らす）")
+    amp = 12
+    out = []
+    pts = []
+    segs = max(n * 12, 24)
+    for k in range(segs + 1):
+        px = x + cw / 2 + (w - cw) * k / segs
+        pts.append((px, mid + amp * math.sin(2 * math.pi * k / segs * max(n - 1, 1) / 2 * 1.0)))
+    for a, b in zip(pts, pts[1:]):
+        out.append({"k": "line", "x1": a[0], "y1": a[1], "x2": b[0], "y2": b[1], "color": ACCENT, "lw": 2.5,
+                    "arrow": False, "name": "journey-wave"})
+    for i, st in enumerate(steps):
+        cx = x + cw / 2 + pitch * i
+        cy = mid + amp * math.sin(2 * math.pi * (i * pitch) / max(w - cw, 1) * max(n - 1, 1) / 2) if n > 1 else mid
+        up = i % 2 == 0
+        top = (mid - 36 - ch) if up else (mid + 36)
+        out.append(shape(cx - cw / 2, top, cw, ch, fill=PANEL if i % 2 else ACCENT_TINT, kind="rect", name=f"journey{i+1}",
+                         inset=[PAD, PAD, PAD, PAD],
+                         paras=[para(run(st["title"], SIZE["h"], True, TEXT)),
+                                para(run(st.get("body", ""), SIZE["body"], False, MUTED), space_before=6)]))
+        ly1, ly2 = (top + ch, cy - 10) if up else (cy + 10, top)
+        out.append({"k": "line", "x1": cx, "y1": ly1, "x2": cx, "y2": ly2, "color": LINE, "lw": 1,
+                    "arrow": False, "name": f"journey{i+1}-leader"})
+        out.append(shape(cx - 10, cy - 10, 20, 20, fill=ACCENT, kind="oval", align="c", anchor="m", inset=[0, 0, 0, 0],
+                         name=f"journey{i+1}-no", paras=[para(run(i + 1, 10, True, WHITE), align="c")]))
+    return out
+
+
 PARTS = {"cards": part_cards, "process": part_process, "compare": part_compare, "kpi": part_kpi,
-         "table": part_table, "bullets": part_bullets, "bars": part_bars}
+         "table": part_table, "bullets": part_bullets, "bars": part_bars, "journey": part_journey}
 
 
 def build(deck, catalog, base):
