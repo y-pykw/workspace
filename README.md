@@ -7,7 +7,7 @@
 ```
 /project   依頼が来たら案件フォルダを作る（依頼文を貼る）
 /brief     背景・目的・読者を対話で固める
-           └ inputs/ に原本（メモ・PPT・PDF）を放り込む
+           └ 1_bronze/ に原本（メモ・PPT・PDF）を放り込む
 /digest    原本を読み解く → 事実台帳・構造モデルにまとめる（スライドは画像として見る）
 /compose   資料の仕様を設計する（ストーリー → スライド仕様 → 図）
 /render    PowerPoint を作る（テンプレのマスター準拠）＋ 変遷レポート ＋ Copilot用セット
@@ -16,9 +16,9 @@
 ```
 
 ## 考え方（4層・一方向）
-`inputs`（原本）→ `knowledge`（事実の台帳）→ `spec`（資料の仕様）→ `outputs`（pptx）。
+`1_bronze`（原本）→ `2_silver`（事実の台帳・資料の仕様などの中間生成物）→ `3_gold`（pptx）。メダリオンの考え方。
 判断するのは digest と compose だけ。render は機械。資料の記述は必ず事実台帳の F-ID を引く。
-グチャグチャの原本から最終スライドまでの道のりは `build/Dn/trace.html` で追える。
+グチャグチャの原本から最終スライドまでの道のりは `2_silver/build_Dn/trace.html` で追える。
 
 ## 構成
 - `.claude/skills/` … スキル6つ

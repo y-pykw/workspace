@@ -1,6 +1,6 @@
-"""slides.md ＋ views ＋ models ＋ facts → deck.json（LLM を使わない機械変換）。
+"""slides.md ＋ view ＋ model ＋ facts → deck.json（LLM を使わない機械変換）。
 
-使い方: python scripts/render/build_deck.py <案件フォルダ> <成果物フォルダ名 例 D1_databricks-intro> [--out build/D1/deck.json]
+使い方: python scripts/render/build_deck.py <案件フォルダ> <成果物フォルダ名 例 D1_databricks-intro> [--out 2_silver/build_D1/deck.json]
 
 - slides.md の各スライド YAML を deck.json 形式に変換し、図ビューはモデルから解決して展開する。
 - 事実の根拠（facts: [F-ID]）を各スライドに引き継ぐ。ここでは検査せず lint_deck.py が行う。
@@ -13,16 +13,17 @@ import sys
 from pathlib import Path
 
 sys.path.insert(0, str(Path(__file__).resolve().parent))
-from specio import find_up, parse_slides_md, read_yaml  # noqa: E402
+from specio import (GOLD, build_dir, find_up, model_path, parse_slides_md, read_yaml,  # noqa: E402
+                    spec_dir as spec_dir_, view_path)
 
 KIND2TYPE = {"external": "external", "storage": "storage", "store": "storage", "user": "user"}
 
 
 def resolve_view(view_id: str, spec_dir: Path, proj: Path) -> tuple[dict, dict]:
-    """views/<id>.yaml（＋knowledge/models）→ layout_deck が描ける diagram 辞書。戻り値: (diagram, 使った事実IDの集合info)"""
-    v = read_yaml(spec_dir / "views" / f"{view_id}.yaml")
+    """view_<id>.yaml（＋model_*.yaml）→ layout_deck が描ける diagram 辞書。戻り値: (diagram, 使った事実IDの集合info)"""
+    v = read_yaml(view_path(spec_dir, view_id))
     if v.get("model"):
-        model = read_yaml(proj / "knowledge" / "models" / f"{v['model']}.yaml")
+        model = read_yaml(model_path(proj, v["model"]))
     else:
         model = {"layers": v.get("layers_def", []), "entities": v.get("entities", []),
                  "relations": v.get("relations", [])}
@@ -93,8 +94,8 @@ def resolve_view(view_id: str, spec_dir: Path, proj: Path) -> tuple[dict, dict]:
 
 
 def compile_deck(proj: Path, dn: str, templates: Path | None = None) -> dict:
-    spec_dir = proj / "spec" / dn
-    meta, slides = parse_slides_md(spec_dir / "slides.md")
+    sdir = spec_dir_(proj, dn)
+    meta, slides = parse_slides_md(sdir / "slides.md")
     out = {"template": None, "footer": meta.get("footer"), "show_date": meta.get("show_date", False),
            "deliverable": dn, "style": meta.get("style"), "slides": []}
     tpl = meta.get("template")
@@ -115,7 +116,7 @@ def compile_deck(proj: Path, dn: str, templates: Path | None = None) -> dict:
         if vis:
             vis = dict(vis)
             if vis.get("type") == "diagram" and vis.get("view"):
-                d, info = resolve_view(vis["view"], spec_dir, proj)
+                d, info = resolve_view(vis["view"], sdir, proj)
                 vis["diagram"] = d
                 item["view"] = {"id": vis["view"], **info}
             item["visual"] = vis
@@ -133,7 +134,7 @@ def main() -> None:
     proj = Path(a.project).resolve()
     deck = compile_deck(proj, a.deliverable, Path(a.templates) if a.templates else None)
     dn_short = a.deliverable.split("_")[0]
-    out = Path(a.out) if a.out else proj / "build" / dn_short / "deck.json"
+    out = Path(a.out) if a.out else build_dir(proj, dn_short) / "deck.json"
     out.parent.mkdir(parents=True, exist_ok=True)
     out.write_text(json.dumps(deck, ensure_ascii=False, indent=1), encoding="utf-8")
     print(out)

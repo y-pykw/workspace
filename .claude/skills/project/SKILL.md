@@ -10,10 +10,10 @@ argument-hint: "[依頼文 or 案件名]"
 
 ## 案件を作る
 1. フォルダ名 `projects/<YYYY-MM>_<英小文字slug>/`（例 `2026-12_databricks-us-onboarding`）。同名があれば別名。
-2. `_shared/templates/project/` を丸ごとコピー（`inputs/ digest/ knowledge/models/ spec/ build/ outputs/ context/brief.md decisions.md README.md knowledge/facts.md`）。`{{...}}` を埋める（日付は今日）。
-3. 依頼文があれば `context/brief.md` の「依頼原文」に貼る。ほかは埋めずに **`brief` スキルに引き継ぐ**。
+2. `_shared/templates/project/` を丸ごとコピー（`1_bronze/ 2_silver/（facts.md 入り） 3_gold/ brief.md decisions.md README.md`）。`{{...}}` を埋める（日付は今日）。
+3. 依頼文があれば `brief.md` の「依頼原文」に貼る。ほかは埋めずに **`brief` スキルに引き継ぐ**。
 4. README の成果物表に D1 を1行（分かる範囲）。
-5. ユーザーへ：作った場所／`inputs/` に原本（メモ・PPT・PDF）を入れてほしいこと／次は `brief` → `digest`。
+5. ユーザーへ：作った場所／`1_bronze/` に原本（メモ・PPT・PDF）を入れてほしいこと／次は `brief` → `digest`。
 
 ## 状況表を更新する
 各スキルの作業の最後に、README の成果物表（正・最新版・状況と次にやること）と更新履歴の1行を更新する。`正` は spec か PPT（手直し・Copilot 仕上げの後は PPT）。
