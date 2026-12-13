@@ -75,6 +75,7 @@ projects/<YYYY-MM>_<slug>/
 Windows。PowerPoint COM（PowerShell）は常に使える。python-pptx は入っていれば使う（pip 制限あり）。`python -c "import pptx"` で確認し、不可なら自動で COM 版に切り替わる。詳細は `scripts/README.md`。
 - `scripts/build.py` … slides.md → pptx 一括（`--check` / `--preview` / `--redo`）
 - `scripts/render/` … 描画エンジン（build_deck / layout_deck / lint_deck / draw_pptx / draw-pptx.ps1 / draw_svg / make_trace / make_copilot）
+- 既存スライドの図の作り直しは `revise`（図の最適化）→ `scripts/render/patch_slide.py`。考え方の出典は `_shared/design-rules/NOTICE-powerpoint-agent-skills.md`（MIT）
 - `scripts/digest/` … 抽出（export-slides.ps1 / extract_pptx.py / extract-pptx.ps1 / pptx_relations.py / profile_template.py / profile-template.ps1）
 
 ## 8. 情報管理

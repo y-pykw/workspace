@@ -170,7 +170,7 @@ def build(d, base):
         for p in list(slide.placeholders):
             t = p.placeholder_format.type
             if t in TITLE_T and ph.get("title"):
-                p.text_frame.text = ph["title"]; used.add(p.shape_id)
+                p.text_frame.text = ph["title"].replace("**", ""); used.add(p.shape_id)
             elif t == PP_PLACEHOLDER.SUBTITLE and ph.get("subtitle"):
                 p.text_frame.text = ph["subtitle"]; used.add(p.shape_id)
             elif t == PP_PLACEHOLDER.FOOTER:
@@ -187,7 +187,13 @@ def build(d, base):
                     para = tf.paragraphs[0] if i == 0 else tf.add_paragraph()
                     if isinstance(b, str):
                         b = {"text": b}
-                    para.text = b["text"]; para.level = b.get("level", 0)
+                    para.level = b.get("level", 0)
+                    for j, seg in enumerate(b["text"].split("**")):
+                        if seg == "":
+                            continue
+                        rr = para.add_run(); rr.text = seg
+                        if j % 2:
+                            rr.font.bold = True; rr.font.color.theme_color = THEME["accent1"]
                     if i:
                         para.space_before = Pt(10)
                 used.add(p.shape_id)

@@ -48,6 +48,7 @@ def text_width_em(s: str) -> float:
 
 
 def est_lines(text: str, size: float, width: float) -> int:
+    text = str(text).replace("**", "")
     if width <= 0:
         return 99
     n = 0
@@ -64,5 +65,26 @@ def run(t, size=None, bold=False, color=None):
     return {"t": str(t), "size": size or SIZE["body"], "bold": bold, "color": color or TEXT}
 
 
+def _expand_emphasis(r):
+    """文中の **語** を 太字＋アクセント色 の run に分ける（highlight-key-points の考え方）。"""
+    t = r["t"]
+    if "**" not in t:
+        return [r]
+    out = []
+    for i, seg in enumerate(t.split("**")):
+        if seg == "":
+            continue
+        if i % 2:
+            out.append(dict(r, t=seg, bold=True, color=ACCENT))
+        else:
+            out.append(dict(r, t=seg))
+    return out or [dict(r, t="")]
+
+
+def strip_emphasis(t):
+    return str(t).replace("**", "")
+
+
 def para(*runs, align=None, space_before=0, bullet=False):
-    return {"runs": list(runs), "align": align, "space_before": space_before, "bullet": bullet}
+    rs = [x for r in runs for x in _expand_emphasis(r)]
+    return {"runs": rs, "align": align, "space_before": space_before, "bullet": bullet}

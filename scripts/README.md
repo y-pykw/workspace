@@ -24,6 +24,7 @@ python scripts/build.py <案件フォルダ> <Dn_名前> [--check] [--redo] [--b
 | `build_deck.py` | slides.md/views/models → deck.json |
 | `layout_deck.py` / `design.py` | レイアウト・デザイン判断を全部ここに集約 → draw.json |
 | `lint_deck.py` | 根拠なし・未登録F-ID・事実に無い数字・はみ出し・重なりの検査 |
+| `patch_slide.py` | 既存PPTの1枚の図を図ビューで描き直して別名保存（revise「図の最適化」）。`--dry-run` で削除対象を確認 |
 | `draw_pptx.py` / `draw-pptx.ps1` | draw.json → pptx（python-pptx / COM） |
 | `draw_svg.py` | draw.json の図 → SVG |
 | `make_trace.py` | `2_silver_build/Dn/trace.md|html`（原本→事実→スライドの変遷） |
@@ -35,6 +36,7 @@ python scripts/build.py <案件フォルダ> <Dn_名前> [--check] [--redo] [--b
 |---|---|
 | `export-slides.ps1` | PPT → スライドPNG（COM） |
 | `extract_pptx.py` / `extract-pptx.ps1` | PPT → テキスト・図形位置・コネクタのJSON |
+| `find_duplicates.py` | 重複図形の候補を報告（検出のみ・削除しない） |
 | `pptx_relations.py` | 抽出JSON → 図の下書き（`2_silver_digest/models/*.draft.yaml`）。判断は含まない |
 | `profile_template.py` / `profile-template.ps1` | テンプレ → layout-catalog.json |
 

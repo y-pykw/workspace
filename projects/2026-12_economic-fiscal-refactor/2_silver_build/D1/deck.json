@@ -99,8 +99,8 @@
     "F-005",
     "F-006"
    ],
-   "lead": "賃上げ率は2年連続で5%超。次は「物価を上回る賃上げ」を当たり前にする",
-   "message": "賃上げ率は2年連続で5%超。次は「物価を上回る賃上げ」を当たり前にする",
+   "lead": "賃上げ率は2年連続で**5%超**。次は「**物価を上回る賃上げ**」を当たり前にする",
+   "message": "賃上げ率は2年連続で**5%超**。次は「**物価を上回る賃上げ**」を当たり前にする",
    "visual": {
     "type": "bars",
     "title": "春季労使交渉の結果（％）",
@@ -559,6 +559,6 @@
   }
  ],
  "catalog": "/home/user/workspace/_shared/templates/master.layout-catalog.json",
- "output": "/home/user/workspace/projects/2026-12_economic-fiscal-refactor/3_gold_outputs/D1_policy-file-summary_v2.pptx",
- "version": 2
+ "output": "/home/user/workspace/projects/2026-12_economic-fiscal-refactor/3_gold_outputs/D1_policy-file-summary_v3.pptx",
+ "version": 3
 }

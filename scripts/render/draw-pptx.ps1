@@ -133,14 +133,14 @@ try {
     $keep = @()
     foreach ($ph in @($slide.Shapes.Placeholders)) {
       $t = [int]$ph.PlaceholderFormat.Type
-      if ($TITLE -contains $t -and $s.ph.title) { $ph.TextFrame.TextRange.Text = $s.ph.title; $keep += $ph.Name }
+      if ($TITLE -contains $t -and $s.ph.title) { $ph.TextFrame.TextRange.Text = ([string]$s.ph.title -replace '\*\*',''); $keep += $ph.Name }
       elseif ($t -eq $SUBTITLE -and $s.ph.subtitle) { $ph.TextFrame.TextRange.Text = $s.ph.subtitle; $keep += $ph.Name }
       elseif ($t -in @($FOOTER, $SLDNUM, $DATE)) { $keep += $ph.Name }
       elseif ($s.ph.body -and ($BODYT -contains $t) -and -not ($keep -contains "__body")) {
         $bx = $s.ph.body_box
         $ph.Left = $bx[0]; $ph.Top = $bx[1]; $ph.Width = $bx[2]; $ph.Height = $bx[3]
         $lines = @(); $lv = @()
-        foreach ($b in $s.ph.body) { if ($b -is [string]) { $lines += $b; $lv += 0 } else { $lines += $b.text; $lv += [int]$b.level } }
+        foreach ($b in $s.ph.body) { if ($b -is [string]) { $lines += ($b -replace '\*\*',''); $lv += 0 } else { $lines += ([string]$b.text -replace '\*\*',''); $lv += [int]$b.level } }
         $ph.TextFrame.TextRange.Text = ($lines -join "`r")
         for ($k = 1; $k -le $lines.Count; $k++) {
           $pp = $ph.TextFrame.TextRange.Paragraphs($k); $pp.IndentLevel = $lv[$k - 1] + 1

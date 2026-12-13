@@ -118,6 +118,14 @@ def lint_geometry(draw: dict, catalog: dict | None):
                                  and q["y"] + q["h"] + 1 >= p["y"] + p["h"])
                     if not contained:
                         warns.append(f"S{i}: {p.get('name')} と {q.get('name')} が重なっています")
+    try:
+        sys.path.insert(0, str(Path(__file__).resolve().parents[1] / "digest"))
+        from find_duplicates import find_in_draw
+        for i, s in enumerate(draw["slides"], 1):
+            for a, b, t in find_in_draw(s["items"]):
+                warns.append(f"S{i}: 重複図形の疑い {a} と {b}")
+    except ImportError:
+        pass
     for w in draw.get("warnings", []):
         warns.append(w)
     return errs, warns
