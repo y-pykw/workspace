@@ -295,8 +295,49 @@ def part_diagram(area, spec, warn, base):
     return out
 
 
+def part_bars(area, spec, warn):
+    """棒グラフ（図形で描くので PowerPoint 側でも同じ見た目）。items=[{label,value,text?,hl?}]、aside=右に置く要点カード。"""
+    x, y, w, h = area
+    aside = spec.get("aside") or []
+    cw = w * 0.58 if aside else w
+    its = spec["items"]
+    n = len(its)
+    vmax = max(float(i["value"]) for i in its) * 1.0
+    title_h = est_height(spec.get("title", ""), SIZE["small"], cw) + 6 if spec.get("title") else 0
+    base_y = y + h - 26
+    top_y = y + title_h + 30
+    ph = base_y - top_y
+    gap = 14
+    bw = (cw - gap * (n + 1)) / n
+    out = [shape(x, y, cw, h, fill=PANEL, kind="rect", name="bars-panel")]
+    if spec.get("title"):
+        out.append(textbox(x + 14, y + 10, cw - 28, title_h, [para(run(spec["title"], SIZE["small"], True, MUTED))], name="bars-title"))
+    for i, it in enumerate(its):
+        v = float(it["value"])
+        bh = max(3.0, ph * v / vmax)
+        bx = x + gap + i * (bw + gap)
+        hl = it.get("hl")
+        out.append(shape(bx, base_y - bh, bw, bh, fill=ACCENT if hl else C("accent1", 0.6), kind="rect", name=f"bar{i+1}"))
+        out.append(textbox(bx - 6, base_y - bh - 22, bw + 12, 20,
+                           [para(run(it.get("text", f"{v:,.0f}"), SIZE["small"] + 1, True, TEXT if hl else MUTED), align="c")], align="c", name=f"bar{i+1}-v"))
+        out.append(textbox(bx - 6, base_y + 4, bw + 12, 18, [para(run(it["label"], SIZE["small"], False, MUTED), align="c")], align="c", name=f"bar{i+1}-l"))
+    if aside:
+        ax = x + cw + GAP
+        aw = w - cw - GAP
+        m = len(aside)
+        ah = (h - GAP * (m - 1)) / m
+        for j, a in enumerate(aside):
+            ay = y + j * (ah + GAP)
+            if est_height(a.get("body", ""), SIZE["body"], aw - PAD * 2 - 4) + est_height(a["title"], SIZE["h"], aw - PAD * 2 - 4) + PAD * 2 > ah:
+                warn("bars: 右カードの文字量が多すぎます")
+            out.append(shape(ax, ay, aw, ah, fill=ACCENT_TINT, kind="rect", name=f"aside{j+1}", inset=[PAD + 6, PAD, PAD, PAD], anchor="m",
+                             paras=[para(run(a["title"], SIZE["h"], True, TEXT)), para(run(a.get("body", ""), SIZE["body"], False, MUTED), space_before=4)]))
+            out.append(shape(ax, ay, 4, ah, fill=ACCENT, kind="rect", name=f"aside{j+1}-bar"))
+    return out
+
+
 PARTS = {"cards": part_cards, "process": part_process, "compare": part_compare, "kpi": part_kpi,
-         "table": part_table, "bullets": part_bullets}
+         "table": part_table, "bullets": part_bullets, "bars": part_bars}
 
 
 def build(deck, catalog, base):
