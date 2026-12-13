@@ -2,7 +2,7 @@
 
 > 資料の唯一の仕様。人が読めて、機械（scripts/build.py）がそのまま読む。
 > 各スライドの ```yaml ブロックが仕様。ブロックの外は自由に書ける人向けメモ。
-> **事実を書くスライドは facts: に F-ID を必ず書く**（2_silver/facts.md）。枠だけのスライド（表紙・区切り）は structural: true。
+> **事実を書くスライドは facts: に F-ID を必ず書く**（knowledge/facts.md）。枠だけのスライド（表紙・区切り）は structural: true。
 > 推測を書く時は inferred: true を付け、facts.md に確度「推測」の行を作る。
 
 ```yaml
@@ -49,7 +49,7 @@ message: 図で言いたいこと1文
 facts: [F-005]                # 図ビューが引く事実は自動で加わる
 visual:
   type: diagram
-  view: arch-overview         # view_arch-overview.yaml
+  view: arch-overview         # views/arch-overview.yaml
   explain:                    # 図の番号(callouts)と対応する説明
     - {n: 1, text: 説明}
 ```

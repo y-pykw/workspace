@@ -57,31 +57,3 @@ def find_up(start: Path, rel: str) -> Path | None:
         if (p / rel).exists():
             return p / rel
     return None
-
-
-# ---- 案件フォルダの構成（メダリオン）：1_bronze=原本 / 2_silver=中間生成物 / 3_gold=成果物
-BRONZE, SILVER, GOLD = "1_bronze", "2_silver", "3_gold"
-
-
-def facts_path(proj):
-    return Path(proj) / SILVER / "facts.md"
-
-
-def model_path(proj, name):
-    return Path(proj) / SILVER / f"model_{name}.yaml"
-
-
-def spec_dir(proj, dn_full):
-    return Path(proj) / SILVER / f"spec_{dn_full}"
-
-
-def view_path(sdir, view_id):
-    return Path(sdir) / f"view_{view_id}.yaml"
-
-
-def build_dir(proj, dn):
-    return Path(proj) / SILVER / f"build_{dn.split('_')[0]}"
-
-
-def src_png_dir(proj):
-    return Path(proj) / SILVER / "src_png"

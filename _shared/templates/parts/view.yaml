@@ -1,9 +1,9 @@
-# 2_silver/spec_Dn_<名前>/view_<id>.yaml — 図ビュー：モデルから「このスライドで言いたいこと」のために何をどう見せるか。
+# spec/Dn_<名前>/views/<id>.yaml — 図ビュー：モデルから「このスライドで言いたいこと」のために何をどう見せるか。
 # ここが図の「意味的に最適な形」を決める場所。原本との違いは notes に理由を書く。
 id: arch-overview
 message: 取込は Auto Loader に一本化し、Delta Lake 上で段階的に整える   # この図で言う1文（必須）
 type: layered                    # layered(層を左→右) / flow …（必須。型の選び方は design-rules）
-model: data-platform             # 2_silver/model_<名前>.yaml。単発の図なら省略して下の entities/relations を直接書く
+model: data-platform             # knowledge/models/<名前>.yaml。単発の図なら省略して下の entities/relations を直接書く
 layers: [source, ingest, lake, consume]   # 見せる層と順序。省略=使う要素の層を出現順に
 include: [erp, sf, csv, al, bronze, silver, gold, sqlw, pbi, nb]   # 見せる要素。省略=status: active 全部
 merge:                           # 細かい要素を1つにまとめる（抽象度を上げる）

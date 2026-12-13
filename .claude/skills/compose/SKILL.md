@@ -1,14 +1,14 @@
 ---
 name: compose
-description: brief と事実台帳から、資料の仕様（storyline.md → slides.md → 図ビュー view_*.yaml）を設計する。何を・どの形で見せるか（図の型、抽象度、図と文章の分担）を意味的に最適に決める。原本の再現ではなく、読者に必要なものを必要な形で構成する。
+description: brief と事実台帳から、資料の仕様（storyline.md → slides.md → 図ビュー views/）を設計する。何を・どの形で見せるか（図の型、抽象度、図と文章の分担）を意味的に最適に決める。原本の再現ではなく、読者に必要なものを必要な形で構成する。
 argument-hint: "[成果物ID 例 D1]"
 ---
 
 # compose（事実層 → 構成層）
 
-読む：`brief.md`、`2_silver/` の `facts.md`・`model_*.yaml`、`_shared/design-rules/slide-design-rules.md`
-書く：`2_silver/spec_Dn_<名前>/storyline.md`、`slides.md`、`view_*.yaml`、（足りない事実は）`2_silver/facts.md`
-やらない：`1_bronze/` や `digest_*.md` を直接見て内容を決めること（事実は台帳経由）、座標・色・サイズの指定（render の仕事）
+読む：`context/brief.md`、`knowledge/`（facts.md・models/）、`_shared/design-rules/slide-design-rules.md`
+書く：`spec/Dn_<名前>/storyline.md`、`slides.md`、`views/*.yaml`、（足りない事実は）`knowledge/facts.md`
+やらない：`inputs/` `digest/` を直接見て内容を決めること（事実は台帳経由）、座標・色・サイズの指定（render の仕事）
 
 ## 1. storyline.md（ここでユーザー確認）
 `_shared/templates/parts/storyline.md`。brief の目的・読者から逆算：キーメッセージ1文、読後の行動、セクションの流れ（各セクション「伝えること1文」と使う F-ID）、**入れなかったことと理由**。
@@ -20,7 +20,7 @@ argument-hint: "[成果物ID 例 D1]"
 - visual は内容の関係で選ぶ（design-rules の型の表）：cards / kpi / process / compare / table / bullets / diagram。文字量の上限を守る（cards の body 60字、bullets 5行など）。
 - テンプレは `_shared/templates/` から決める（0個＝テンプレなしで作るか確認／1個＝それ／複数＝ユーザーに聞く）。決めたら brief の成果物欄に書く。layout 名は `*.layout-catalog.json` にあるもの（無ければ `render` スキルの手順でテンプレ解析）。
 
-## 3. 図：図ビュー（view_<id>.yaml）＝「図の意味設計」
+## 3. 図：図ビュー（views/<id>.yaml）＝「図の意味設計」
 **図は原本に忠実である必要はない。このスライドの message を最も伝える形を選ぶ。**
 1. `message`（図で言う1文）と `type`（layered / flow …）を先に決める。
 2. モデルから**使う要素だけ**選ぶ（`include`）。廃止要素や message に不要な詳細は外し、細かいものは `merge` で1つにまとめて抽象度を揃える。

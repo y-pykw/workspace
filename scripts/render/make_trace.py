@@ -1,11 +1,11 @@
 """変遷レポート（trace）を作る：原本 → 事実台帳 → スライド仕様 → 最終スライド。標準ライブラリのみ。
 
 使い方: python scripts/render/make_trace.py <案件フォルダ> <Dn>
-出力:  2_silver/build_<Dn>/trace.md と trace.html（ブラウザで開くと画像つきで見られる）
+出力:  build/<Dn>/trace.md と trace.html（ブラウザで開くと画像つきで見られる）
 
 画像（任意）:
-  最終スライド  2_silver/build_<Dn>/png/p01.png …            ← export-slides.ps1 で作る
-  原本スライド  2_silver/src_png/<原本の拡張子なし名>/p01.png ← digest スキルが作る
+  最終スライド  build/<Dn>/png/p01.png …            ← export-slides.ps1 で作る
+  原本スライド  build/src_png/<原本の拡張子なし名>/p01.png ← digest スキルが作る
 """
 from __future__ import annotations
 
@@ -17,7 +17,7 @@ import sys
 from pathlib import Path
 
 sys.path.insert(0, str(Path(__file__).resolve().parent))
-from specio import GOLD, build_dir, facts_path, parse_facts, src_png_dir  # noqa: E402
+from specio import parse_facts  # noqa: E402
 
 SRC_REF = re.compile(r"([^\s;、,（）()]+)\.(pptx|pdf)#p(\d+)")
 
@@ -28,9 +28,9 @@ def main() -> None:
     ap.add_argument("dn")
     a = ap.parse_args()
     proj = Path(a.project).resolve()
-    b = build_dir(proj, a.dn)
+    b = proj / "build" / a.dn
     deck = json.loads((b / "deck.json").read_text(encoding="utf-8"))
-    facts = parse_facts(facts_path(proj))
+    facts = parse_facts(proj / "knowledge" / "facts.md")
     md = [f"# Trace：{deck.get('deliverable', a.dn)}", "",
           "原本 → digest → 事実台帳(F-ID) → slides.md → 最終スライド。各スライドの根拠を1枚で追える。", ""]
     hh = ["<meta charset='utf-8'><style>body{font-family:Meiryo,sans-serif;max-width:1200px;margin:24px auto}"
@@ -69,7 +69,7 @@ def main() -> None:
                             for k in ("text", "source", "status", "confidence", "decision"))
             rows.append(f"<tr><td>{f}</td>{cells}</tr>")
             for m in SRC_REF.finditer(r["source"]):
-                p = src_png_dir(proj) / m.group(1) / f"p{int(m.group(3)):02d}.png"
+                p = proj / "build" / "src_png" / m.group(1) / f"p{int(m.group(3)):02d}.png"
                 if p.exists():
                     srcimgs.append((f"{m.group(1)}.{m.group(2)} p{m.group(3)}", p))
         if not ids:

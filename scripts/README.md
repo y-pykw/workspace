@@ -1,33 +1,33 @@
 # scripts
 
-判断はしない。slides.md ＋ view ＋ model ＋ facts → pptx を機械的に作る／原本から抽出するだけ。
+判断はしない。slides.md ＋ views ＋ models ＋ facts → pptx を機械的に作る／原本から抽出するだけ。
 
 ## ビルド
 ```
 python scripts/build.py <案件フォルダ> <Dn_名前> [--check] [--redo] [--backend python|ps1] [--preview] [--no-lint-stop]
 ```
-- 工程：`slides.md`＋`view_*.yaml`＋`model_*.yaml`＋`facts.md` → `2_silver/build_Dn/deck.json` → `draw.json`（絶対座標の描画リスト）→ lint → pptx
+- 工程：`slides.md`＋`views/`＋`knowledge/models/`＋`facts.md` → `build/Dn/deck.json` → `draw.json`（絶対座標の描画リスト）→ lint → pptx
 - `--check`：lint まで（pptx を作らない）。ERROR が残る間は pptx を作らない（`--no-lint-stop` で無視）
-- 出力は `3_gold/Dn_名前_v<k>.pptx`。常に新しい版番号。`--redo` だけ最新版を作り直す
-- `--preview`：`2_silver/build_Dn/png/pNN.png` を書き出す（PowerPoint COM、無ければ soffice+pdftoppm）
+- 出力は `outputs/Dn_名前_v<k>.pptx`。常に新しい版番号。`--redo` だけ最新版を作り直す
+- `--preview`：`build/Dn/png/pNN.png` を書き出す（PowerPoint COM、無ければ soffice+pdftoppm）
 - バックエンド：python-pptx が入っていれば `draw_pptx.py`、無ければ `draw-pptx.ps1`（PowerPoint COM）。同じ `draw.json` を描くだけ
 
 ## 入力フォーマット
-- `2_silver/spec_Dn_名前/slides.md`：先頭の ```yaml がデッキ設定（`template:` 等）。`## S<n> 見出し` ごとの最初の ```yaml がスライド仕様（`parts`、`facts: [F-ID]`、`structural: true`、`inferred: true`）。雛形は `_shared/templates/parts/slides.md`
-- `2_silver/spec_Dn_名前/view_<id>.yaml`：図ビュー。`model`・`include`・`merge`・`layers`・`relabel`・`callouts`・`emphasis`・`hide_edges`・`band`。雛形 `parts/view.yaml`
-- `2_silver/model_<name>.yaml`：構成要素と関係の事実。雛形 `parts/model.yaml`
-- `2_silver/facts.md`：行頭 `| F-` の表
+- `spec/Dn_名前/slides.md`：先頭の ```yaml がデッキ設定（`template:` 等）。`## S<n> 見出し` ごとの最初の ```yaml がスライド仕様（`parts`、`facts: [F-ID]`、`structural: true`、`inferred: true`）。雛形は `_shared/templates/parts/slides.md`
+- `spec/Dn_名前/views/<id>.yaml`：図ビュー。`model`・`include`・`merge`・`layers`・`relabel`・`callouts`・`emphasis`・`hide_edges`・`band`。雛形 `parts/view.yaml`
+- `knowledge/models/<name>.yaml`：構成要素と関係の事実。雛形 `parts/model.yaml`
+- `knowledge/facts.md`：行頭 `| F-` の表
 
 ## render/
 | ファイル | 役割 |
 |---|---|
-| `build_deck.py` | slides.md/view/model → deck.json |
+| `build_deck.py` | slides.md/views/models → deck.json |
 | `layout_deck.py` / `design.py` | レイアウト・デザイン判断を全部ここに集約 → draw.json |
 | `lint_deck.py` | 根拠なし・未登録F-ID・事実に無い数字・はみ出し・重なりの検査 |
 | `draw_pptx.py` / `draw-pptx.ps1` | draw.json → pptx（python-pptx / COM） |
 | `draw_svg.py` | draw.json の図 → SVG |
-| `make_trace.py` | `2_silver/build_Dn/trace.md|html`（原本→事実→スライドの変遷） |
-| `make_copilot.py` | `3_gold/Dn_copilot/`（spec.md・prompt.txt・図SVG） |
+| `make_trace.py` | `build/Dn/trace.md|html`（原本→事実→スライドの変遷） |
+| `make_copilot.py` | `outputs/Dn_copilot/`（spec.md・prompt.txt・図SVG） |
 | `specio.py` / `miniyaml.py` | 読み込み補助（PyYAML が無ければ miniyaml） |
 
 ## digest/（抽出）
@@ -35,7 +35,7 @@ python scripts/build.py <案件フォルダ> <Dn_名前> [--check] [--redo] [--b
 |---|---|
 | `export-slides.ps1` | PPT → スライドPNG（COM） |
 | `extract_pptx.py` / `extract-pptx.ps1` | PPT → テキスト・図形位置・コネクタのJSON |
-| `pptx_relations.py` | 抽出JSON → 図の下書き（`2_silver/digest_*.draft.yaml`）。判断は含まない |
+| `pptx_relations.py` | 抽出JSON → 図の下書き（`digest/models/*.draft.yaml`）。判断は含まない |
 | `profile_template.py` / `profile-template.ps1` | テンプレ → layout-catalog.json |
 
 ## 注意
