@@ -1,102 +1,77 @@
 # Workspace ルール（Claude Code 向け）
 
-このフォルダは業務依頼（主にビジネスサイドの資料作成）を「依頼 → インプット整理 → 要件具体化 → 仕様MD → 資料生成 → 変更対応」で回すためのワークスペース。
-ユーザーは Windows + PowerPoint + Teams/Outlook で仕事をしている。成果物は主に PowerPoint。
+業務依頼（主にビジネスサイドの資料作成）を「インプット＋プロジェクトの背景 → 資料」で回すワークスペース。
+ユーザーは Windows + PowerPoint + Teams/Outlook。成果物は主に PowerPoint。
 
 ## 0. 大原則
-1. **仕様（何を作るか）と描画（どう描くか）を分ける。** 仕様は `spec/` の Markdown。描画は Claude Code（`scripts/`）でも Microsoft Copilot でもよい。
-2. **原本は触らない。** `inputs/` の原本は読むだけ。整理結果は `digest/` に書く。
-3. **追記で残す。** 決定・変更は `decisions.md` に日付付きで追記。過去の記述を消さない。
-4. **出力の版はファイル名で管理。** `D1_<name>_v1.pptx`, `_v2` … 上書き禁止。git は使わない（案件データは .gitignore 対象）。
-5. **事実を捏造しない。** 数値・固有名詞・因果関係はインプットにあるものだけ。推測は「（推測）」と明記し、不明点は質問する。
-6. **status.md を常に最新に。** スキル・作業の最後に必ず更新する（§4）。
+1. **4層・一方向**。各層は1つ前の層だけを読む。層をまたいだ近道をしない。
+2. **推論（判断）は digest と compose の2か所だけ**。render は全部スクリプト（判断しない）。
+3. **事実は台帳（knowledge/facts.md）にあるものだけ**を資料に書く。台帳に無い内容は推測として明示する。
+4. **原本は触らない**。出力は上書きしない（`_v1`, `_v2` …）。git は使わない（案件データは .gitignore 対象）。
+5. 図は **原本の再現ではなく、そのスライドの message を最も伝える形**で設計する。図は「構造（ビュー）」、説明は「文章（explain）」に分ける。
+6. 不明点は質問する。推測で埋めない。
 
-## 1. フォルダ構成
+## 1. 4層
 ```
-workspace/
-├─ CLAUDE.md / README.md
-├─ .claude/skills/        スキル
-├─ scripts/               PowerPoint 変換・生成スクリプト（.ps1 = COM / .py = python-pptx）
-├─ _shared/
-│  ├─ templates/          PPTテンプレ(.pptx/.potx。社内とは限らない・複数可) + <名前>.layout-catalog.json
-│  │  └─ project/         案件ファイルの雛形
-│  ├─ design-rules/       スライド設計規約
-│  ├─ knowledge/          案件横断の知識（ローカルのみ）
-│  └─ glossary.md         用語集（ローカルのみ）
-├─ _inbox/                軽い依頼のログ（ローカルのみ）
-├─ _portfolio.md          全案件サマリ（ローカルのみ）
-└─ projects/<YYYY-MM>_<slug>/   案件（ローカルのみ）
-   ├─ README.md  brief.md  status.md  decisions.md
-   ├─ inputs/             原本をフラットに放り込む
-   ├─ digest/             1原本=1MD + _index.md
-   ├─ work/               中間物（PNG・抽出JSON・試作）。消してよい
-   ├─ spec/D<n>_<name>/   storyline.md / slides.md / deck.json / edits.md / diagrams/
-   └─ outputs/            D<n>_<name>_v<k>.pptx
+① 素材層   inputs/                    原本（メモ・PPT・PDF）          ← 触らない
+   ↓ digest   読む・解釈する（判断①）
+② 事実層   digest/ → knowledge/       事実台帳(facts.md)・構造モデル(models/)   ← 見た目は考えない
+   ↓ compose  何を・どの形で見せるか決める（判断②）
+③ 構成層   spec/Dn_名前/              storyline.md・slides.md・views/           ← ツール非依存の仕様
+   ↓ render   機械的に描く（判断なし）
+④ 出力層   build/Dn/ → outputs/       deck.json・draw.json・pptx・trace         ← 派生物。作り直せる
+横串：context/brief.md（背景・目的・読者・制約）… digest と compose の「残す/捨てる」の物差し
 ```
 
-## 2. 各ファイルの役割（混ぜない）
-| ファイル | 役割 |
-|---|---|
-| brief.md | 依頼の全体像。依頼者/目的/読者/期限/成功条件/スコープ/成果物一覧(D1,D2…)/使用テンプレ |
-| status.md | 「今どこ？」だけ。成果物ごとの表（成果物／ルート／フェーズ／次アクション／ブロッカー／正） |
-| decisions.md | 決定ログ・変更要求ログ・提出記録（追記のみ） |
-| digest/*.md | 原本の整理結果。出典 `inputs/<file>#p<n>` 付き |
-| spec/Dn/slides.md | スライド単位仕様（レイアウト名・タイトル・メッセージ・本文・図・ノート） |
-| spec/Dn/deck.json | slides.md から生成する描画用データ（派生物） |
-| spec/Dn/diagrams/*.yaml | 図の正（ノード/エッジ/グループ）。SVG/PNG/PPT図形は派生物 |
+## 2. 案件フォルダ
+```
+projects/<YYYY-MM>_<slug>/
+├─ README.md            成果物の状況表（業務管理はここだけ）
+├─ context/brief.md     背景・目的・読者・場・スコープ・制約・成果物一覧（使うテンプレ）
+├─ decisions.md         決定・矛盾の採否(D-ID)・変更要求・提出・正の切替（追記のみ）
+├─ inputs/              原本をフラットに放り込む
+├─ digest/<原本名>.md   原本1つ＝MD1つ（＋ digest/models/*.draft.yaml 図の下書き）
+├─ knowledge/
+│  ├─ facts.md          事実台帳（F-ID。出典・状態・確度・決定）
+│  └─ models/*.yaml     構成要素と関係の事実（図の素材）
+├─ spec/Dn_<名前>/      storyline.md / slides.md / views/*.yaml / edits.md
+├─ build/Dn/            deck.json / draw.json / png/ / trace.html（自動生成・消してよい）
+└─ outputs/             Dn_<名前>_v1.pptx …
+```
+共有物：`_shared/templates/`（PPTテンプレ＋layout-catalog、複数可）、`_shared/templates/parts/`（各ファイルの雛形）、`_shared/design-rules/`。
 
-## 3. 成果物（Deliverable）・ルート・「正」
-- 成果物は `D1, D2 …` で管理。追加依頼は新しい Dn を切る（既存Dnを膨らませない）。
-- **ルート**
-  - `新規生成`：digest → spec → render-pptx でテンプレから生成
-  - `既存編集`：既存PPT（自分で仕上げた資料・他部署資料）の指定箇所だけ変更。**既存スライドは削除しない**。別名保存。
-- **正（Source of Truth）**
-  - 生成〜手直し前：`spec` が正 → 修正は spec を直して再生成
-  - 人や Copilot が仕上げた後：`PPT` が正 → 再生成しない。PPT を直接編集（edit-pptx）し、変更内容を spec と decisions.md に書き戻す
-  - ユーザーが「手直しした」「Copilotで仕上げた」と言ったら、その成果物の正を `PPT` に切り替え、status.md と decisions.md に記録する。
+## 3. スキル（6つ）
+| スキル | すること | 読む → 書く |
+|---|---|---|
+| `project` | 案件フォルダ作成、README 状況表の更新 | 雛形 → 案件の骨組み |
+| `brief` | 背景を対話で具体化 | 依頼・メモ → context/brief.md |
+| `digest` | 原本を読み解き事実台帳・モデルに統合 | inputs → digest, knowledge |
+| `compose` | storyline・slides.md・図ビューを設計、セルフレビュー | brief+knowledge → spec |
+| `render` | テンプレ準拠でビルド・画像確認・trace・Copilot 用セット | spec → build, outputs |
+| `revise` | 追加・変更・修正（既存PPTの直接編集を含む） | 該当層から再実行 |
+典型：`project` → `brief` →（inputs に原本）→ `digest` → `compose` → `render` → 手直し →（`revise`）。
 
-## 4. status.md の更新ルール
-- フォーマットは `_shared/templates/project/status.md`。成果物ごとに1行。
-- フェーズ：`intake → collect → digest → clarify → design → review → render → finishing → delivered`（既存編集は `collect → digest → edit-spec → edit → delivered`）
-- 作業の最後に：該当行のフェーズ・次アクション・ブロッカー・正を更新し、「最終更新」と「作業ログ」に1行追記。
+## 4. 「正」（成果物ごと）
+- 生成〜手直し前：**spec が正**。直すなら spec を直して再ビルド。
+- 人や Copilot が仕上げた後：**PPT が正**。再生成せず `revise` で PPT を直接編集し、変更を spec・decisions に書き戻す。
+- ユーザーが「手直しした」「Copilotで仕上げた」と言ったら、その成果物の正を PPT に切り替え、README と decisions.md に記録。
 
-## 5. スキル
-ユーザーが叩くのは4つだけ：`/new-project` `/next` `/change` `/portfolio`。
-それ以外は内部スキル。フェーズに応じて自分で呼ぶ（普通の会話で頼まれた時も該当スキルを使う）。
+## 5. 事実と根拠のルール
+- `knowledge/facts.md`：1行1事実（F-ID・出典・状態・確度・決定）。確度＝高/中/推測。食い違いはここで決着し decisions.md に D-ID で理由を残す。
+- slides.md の各スライドは `facts: [F-ID]` を持つ（表紙等の枠だけ `structural: true`）。台帳に無い事実を書く時は確度「推測」で台帳に追加し `inferred: true`。
+- `python scripts/build.py <案件> <Dn_名前> --check` の lint が、根拠なし・未登録の F-ID・引用事実に無い数字・はみ出しを検出する。ERROR が残る間は pptx を作らない。
 
-| フェーズ / 状況 | 内部スキル |
-|---|---|
-| inputs/ に未digestのファイルがある | ingest |
-| brief に未確定項目がある | clarify |
-| spec を作る | design-spec（図は diagram） |
-| spec を検証する | review-spec |
-| テンプレ未解析 | template-profile |
-| 新規生成で PPT を作る | render-pptx |
-| 既存PPTを直す / 正=PPT の成果物を直す | edit-pptx |
-| Copilot で作る・仕上げる | handoff-copilot |
+## 6. スライドマスター準拠（render が自動で守る。手で崩さない）
+- タイトル・サブタイトル・フッター・ページ番号は必ずレイアウトのプレースホルダー。本文エリアの内側だけに図形・表・図解を置く。
+- 色はテーマカラー、フォントはテーマフォント。テンプレがある時は独自配色を持ち込まない。
+- テンプレ選択：`_shared/templates/` に 0個→テンプレなしで作るか確認／1個→それ／複数→ユーザーに聞き brief の成果物欄に記録。
 
-## 6. 軽い依頼（_inbox）
-- 質問回答・軽い調査・障害対応など、**成果物ファイル不要 かつ 1日未満** のものは projects/ を作らず `_inbox/YYYY-MM-DD_<件名>.md`（雛形 `_shared/templates/inbox.md`）に記録。
-- 途中で基準を超えたら `/new-project` で案件に昇格（inbox の内容を brief/decisions に引き継ぎ、inbox 側に案件フォルダへのリンクを残す）。
+## 7. 環境・スクリプト
+Windows。PowerPoint COM（PowerShell）は常に使える。python-pptx は入っていれば使う（pip 制限あり）。`python -c "import pptx"` で確認し、不可なら自動で COM 版に切り替わる。詳細は `scripts/README.md`。
+- `scripts/build.py` … slides.md → pptx 一括（`--check` / `--preview` / `--redo`）
+- `scripts/render/` … 描画エンジン（build_deck / layout_deck / lint_deck / draw_pptx / draw-pptx.ps1 / draw_svg / make_trace / make_copilot）
+- `scripts/digest/` … 抽出（export-slides.ps1 / extract_pptx.py / extract-pptx.ps1 / pptx_relations.py / profile_template.py / profile-template.ps1）
 
-## 7. スライドマスター準拠ルール（Claude Code で PPT を作る時）
-- **枠はマスター、中身は自由。** タイトル・サブタイトル・フッター・日付・ページ番号は必ずレイアウトのプレースホルダーを使う（TextBox で代用しない）。
-- 本文エリア（layout-catalog の `body_area`）の内側なら図形・表・図解を自由に追加してよい。タイトル帯・フッター帯にはみ出さない。
-- 色はテーマカラー（accent1〜6 等）、フォントはテーマフォントを優先。テンプレがある時は独自配色を持ち込まない。
-- テンプレ選択：`_shared/templates/` に 1つ→それを使う／複数→ユーザーに聞き brief.md の成果物欄に記録／0個→テンプレなしで作るか確認。
-- 生成後は必ず PNG に書き出して目視チェック（はみ出し・重なり・文字溢れ）し、直してから渡す。
-
-## 8. 環境・スクリプト
-- Windows。PowerPoint COM（PowerShell）は常に使える。python-pptx は入っていれば使う（pip 制限あり）。
-- 先に `python -c "import pptx"` で可否確認し、不可なら `.ps1` 版を使う。
-- 主なスクリプト（詳細は `scripts/README.md`）
-  - `scripts/export-slides.ps1` … PPT/PDF → スライドPNG
-  - `scripts/extract-pptx.ps1` / `scripts/extract_pptx.py` … テキスト・図形構造を JSON 抽出
-  - `scripts/profile-template.ps1` / `scripts/profile_template.py` … テンプレ解析 → layout-catalog.json
-  - `scripts/render-pptx.ps1` / `scripts/render_pptx.py` … deck.json → pptx（マスター準拠）
-  - `scripts/render_diagram.py` … diagram YAML/JSON → SVG
-
-## 9. 情報管理
-- 社内資料・案件データは git に入れない（.gitignore 済み）。コミット前に `git status` で projects/ 等が出ていないことを確認。
+## 8. 情報管理
+- 案件データ・テンプレ本体・社内知識は git に入れない（.gitignore 済み）。コミット前に `git status` で確認。
 - 社内資料の内容を外部サービス（Web検索・画像生成など）に送らない。
-- 1つのPPTが複数案件で使われる場合も、各案件の inputs/ にコピーして扱う。

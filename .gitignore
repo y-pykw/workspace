@@ -5,18 +5,15 @@
 projects/*
 !projects/.gitkeep
 
-# 軽い依頼ログ
-_inbox/*
-!_inbox/.gitkeep
-
-# ポートフォリオ（案件名が載るため）
-_portfolio.md
+# 軽い依頼メモ（任意）
+_inbox/
 
 # テンプレ本体（社内テンプレの可能性があるため）とその解析結果
 _shared/templates/*.pptx
 _shared/templates/*.potx
 _shared/templates/*.ppt
 _shared/templates/*.layout-catalog.json
+_shared/templates/*.catalog-preview/
 
 # 社内知識・用語集
 _shared/knowledge/

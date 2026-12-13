@@ -1,0 +1,11 @@
+# knowledge/models/<名前>.yaml — 構成要素と関係の「事実」。見た目（配置・色・図の型）は書かない。
+# 原本の図の再現ではなく、「このシステム/組織/プロセスは実際こうなっている」という構造。
+id: data-platform
+layers:                       # 要素のまとまり（図では列/行になる）。順序は意味のある流れの順
+  - {id: source, label: データソース}
+  - {id: ingest, label: 取込}
+entities:                     # kind: external(外部) / store(データストア) / user(人) / 省略=通常
+  - {id: erp, label: ERP, layer: source, kind: external, status: active, facts: [F-001]}
+  - {id: adf, label: ADF, layer: ingest, status: deprecated, facts: [F-002]}   # 廃止＝図には既定で出ない
+relations:
+  - {from: erp, to: adf, label: 取込, status: deprecated, facts: [F-002]}
