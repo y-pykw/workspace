@@ -1,0 +1,25 @@
+id: regional
+layers: [{id: a, label: 地方創生2.0}]
+entities:
+  - {id: root, label: 令和の日本列島改造, layer: a, facts: [F-011]}
+  - {id: p1, label: 暮らしの環境, layer: a, facts: [F-013]}
+  - {id: p2, label: 稼ぐ力, layer: a, facts: [F-014]}
+  - {id: p3, label: 人・企業の分散, layer: a, facts: [F-015]}
+  - {id: p4, label: インフラ・デジタル, layer: a, facts: [F-016]}
+  - {id: p5, label: 広域連携, layer: a, facts: [F-017]}
+  - {id: g1, label: 若者の流れを2倍, layer: a, facts: [F-013]}
+  - {id: g2, label: 食の輸出・消費を3倍, layer: a, facts: [F-014]}
+  - {id: g3, label: "関係人口1,000万人", layer: a, facts: [F-015]}
+  - {id: g4, label: ワット・ビット連携 ほか, layer: a, facts: [F-016]}
+  - {id: g5, label: 多様な主体が連携, layer: a, facts: [F-017]}
+relations:
+  - {from: root, to: p1, facts: [F-011]}
+  - {from: root, to: p2, facts: [F-011]}
+  - {from: root, to: p3, facts: [F-011]}
+  - {from: root, to: p4, facts: [F-011]}
+  - {from: root, to: p5, facts: [F-011]}
+  - {from: p1, to: g1, facts: [F-013]}
+  - {from: p2, to: g2, facts: [F-014]}
+  - {from: p3, to: g3, facts: [F-015]}
+  - {from: p4, to: g4, facts: [F-016]}
+  - {from: p5, to: g5, facts: [F-017]}
