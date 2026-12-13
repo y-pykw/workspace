@@ -1,0 +1,6232 @@
+{
+ "template": "/home/user/workspace/_shared/templates/master.pptx",
+ "output": "/home/user/workspace/projects/2026-12_economic-fiscal-refactor/outputs/D1_policy-file-summary_v2.pptx",
+ "footer": "© 2026　Sony Corporation　Sec.2 Customer Insight Dept.Customer Engagement Div.GSM",
+ "show_date": false,
+ "slides": [
+  {
+   "layout": "Title Slide",
+   "ph": {
+    "title": "政策ファイル2025 をざっくり理解する",
+    "subtitle": "経済財政運営と改革の基本方針2025｜12テーマの要点"
+   },
+   "items": [],
+   "notes": ""
+  },
+  {
+   "layout": "Title Only",
+   "ph": {
+    "title": "12のテーマを4つの切り口で見る",
+    "subtitle": null
+   },
+   "items": [
+    {
+     "k": "shape",
+     "shape": "rect",
+     "x": 64.08,
+     "y": 106.08,
+     "w": 832.32,
+     "h": 47.400000000000006,
+     "fill": {
+      "theme": "accent1",
+      "b": 0.85
+     },
+     "line": null,
+     "lw": 0.75,
+     "radius": 0.06,
+     "dash": false,
+     "name": "lead",
+     "text": {
+      "paras": [
+       {
+        "runs": [
+         {
+          "t": "政策ファイルは12テーマ。まずは4つのグループでつかむ",
+          "size": 18,
+          "bold": true,
+          "color": {
+           "theme": "dark2",
+           "b": 0.0
+          }
+         }
+        ],
+        "align": null,
+        "space_before": 0,
+        "bullet": false
+       }
+      ],
+      "align": "l",
+      "anchor": "m",
+      "inset": [
+       20,
+       4,
+       14,
+       4
+      ]
+     }
+    },
+    {
+     "k": "shape",
+     "shape": "rect",
+     "x": 64.08,
+     "y": 216.18300000000002,
+     "w": 194.58,
+     "h": 159.75,
+     "fill": {
+      "theme": "light2",
+      "b": 0.0
+     },
+     "line": null,
+     "lw": 0.75,
+     "radius": 0.06,
+     "dash": false,
+     "name": "card1",
+     "text": {
+      "paras": [
+       {
+        "runs": [
+         {
+          "t": "01",
+          "size": 12,
+          "bold": true,
+          "color": {
+           "theme": "accent1",
+           "b": 0.0
+          }
+         }
+        ],
+        "align": null,
+        "space_before": 0,
+        "bullet": false
+       },
+       {
+        "runs": [
+         {
+          "t": "経済・暮らし",
+          "size": 18,
+          "bold": true,
+          "color": {
+           "theme": "dark2",
+           "b": 0.0
+          }
+         }
+        ],
+        "align": null,
+        "space_before": 4,
+        "bullet": false
+       },
+       {
+        "runs": [
+         {
+          "t": "賃上げ／地方創生2.0／観光／農林水産",
+          "size": 16,
+          "bold": false,
+          "color": {
+           "theme": "dark2",
+           "b": 0.35
+          }
+         }
+        ],
+        "align": null,
+        "space_before": 6,
+        "bullet": false
+       }
+      ],
+      "align": "l",
+      "anchor": "t",
+      "inset": [
+       14,
+       22,
+       14,
+       14
+      ]
+     }
+    },
+    {
+     "k": "shape",
+     "shape": "rect",
+     "x": 276.66,
+     "y": 216.18300000000002,
+     "w": 194.58,
+     "h": 159.75,
+     "fill": {
+      "theme": "light2",
+      "b": 0.0
+     },
+     "line": null,
+     "lw": 0.75,
+     "radius": 0.06,
+     "dash": false,
+     "name": "card2",
+     "text": {
+      "paras": [
+       {
+        "runs": [
+         {
+          "t": "02",
+          "size": 12,
+          "bold": true,
+          "color": {
+           "theme": "accent1",
+           "b": 0.0
+          }
+         }
+        ],
+        "align": null,
+        "space_before": 0,
+        "bullet": false
+       },
+       {
+        "runs": [
+         {
+          "t": "成長産業",
+          "size": 18,
+          "bold": true,
+          "color": {
+           "theme": "dark2",
+           "b": 0.0
+          }
+         }
+        ],
+        "align": null,
+        "space_before": 4,
+        "bullet": false
+       },
+       {
+        "runs": [
+         {
+          "t": "宇宙／海洋／スタートアップ",
+          "size": 16,
+          "bold": false,
+          "color": {
+           "theme": "dark2",
+           "b": 0.35
+          }
+         }
+        ],
+        "align": null,
+        "space_before": 6,
+        "bullet": false
+       }
+      ],
+      "align": "l",
+      "anchor": "t",
+      "inset": [
+       14,
+       22,
+       14,
+       14
+      ]
+     }
+    },
+    {
+     "k": "shape",
+     "shape": "rect",
+     "x": 489.24,
+     "y": 216.18300000000002,
+     "w": 194.58,
+     "h": 159.75,
+     "fill": {
+      "theme": "light2",
+      "b": 0.0
+     },
+     "line": null,
+     "lw": 0.75,
+     "radius": 0.06,
+     "dash": false,
+     "name": "card3",
+     "text": {
+      "paras": [
+       {
+        "runs": [
+         {
+          "t": "03",
+          "size": 12,
+          "bold": true,
+          "color": {
+           "theme": "accent1",
+           "b": 0.0
+          }
+         }
+        ],
+        "align": null,
+        "space_before": 0,
+        "bullet": false
+       },
+       {
+        "runs": [
+         {
+          "t": "先端技術",
+          "size": 18,
+          "bold": true,
+          "color": {
+           "theme": "dark2",
+           "b": 0.0
+          }
+         }
+        ],
+        "align": null,
+        "space_before": 4,
+        "bullet": false
+       },
+       {
+        "runs": [
+         {
+          "t": "AI・半導体／防災DX",
+          "size": 16,
+          "bold": false,
+          "color": {
+           "theme": "dark2",
+           "b": 0.35
+          }
+         }
+        ],
+        "align": null,
+        "space_before": 6,
+        "bullet": false
+       }
+      ],
+      "align": "l",
+      "anchor": "t",
+      "inset": [
+       14,
+       22,
+       14,
+       14
+      ]
+     }
+    },
+    {
+     "k": "shape",
+     "shape": "rect",
+     "x": 701.82,
+     "y": 216.18300000000002,
+     "w": 194.58,
+     "h": 159.75,
+     "fill": {
+      "theme": "light2",
+      "b": 0.0
+     },
+     "line": null,
+     "lw": 0.75,
+     "radius": 0.06,
+     "dash": false,
+     "name": "card4",
+     "text": {
+      "paras": [
+       {
+        "runs": [
+         {
+          "t": "04",
+          "size": 12,
+          "bold": true,
+          "color": {
+           "theme": "accent1",
+           "b": 0.0
+          }
+         }
+        ],
+        "align": null,
+        "space_before": 0,
+        "bullet": false
+       },
+       {
+        "runs": [
+         {
+          "t": "安全・安心と人",
+          "size": 18,
+          "bold": true,
+          "color": {
+           "theme": "dark2",
+           "b": 0.0
+          }
+         }
+        ],
+        "align": null,
+        "space_before": 4,
+        "bullet": false
+       },
+       {
+        "runs": [
+         {
+          "t": "防災体制／防犯／女性活躍",
+          "size": 16,
+          "bold": false,
+          "color": {
+           "theme": "dark2",
+           "b": 0.35
+          }
+         }
+        ],
+        "align": null,
+        "space_before": 6,
+        "bullet": false
+       }
+      ],
+      "align": "l",
+      "anchor": "t",
+      "inset": [
+       14,
+       22,
+       14,
+       14
+      ]
+     }
+    }
+   ],
+   "notes": ""
+  },
+  {
+   "layout": "Title Only",
+   "ph": {
+    "title": "数字で見る主な目標",
+    "subtitle": null
+   },
+   "items": [
+    {
+     "k": "shape",
+     "shape": "rect",
+     "x": 64.08,
+     "y": 106.08,
+     "w": 832.32,
+     "h": 47.400000000000006,
+     "fill": {
+      "theme": "accent1",
+      "b": 0.85
+     },
+     "line": null,
+     "lw": 0.75,
+     "radius": 0.06,
+     "dash": false,
+     "name": "lead",
+     "text": {
+      "paras": [
+       {
+        "runs": [
+         {
+          "t": "賃金・観光・AI・宇宙で、それぞれ具体的な数値目標が置かれている",
+          "size": 18,
+          "bold": true,
+          "color": {
+           "theme": "dark2",
+           "b": 0.0
+          }
+         }
+        ],
+        "align": null,
+        "space_before": 0,
+        "bullet": false
+       }
+      ],
+      "align": "l",
+      "anchor": "m",
+      "inset": [
+       20,
+       4,
+       14,
+       4
+      ]
+     }
+    },
+    {
+     "k": "shape",
+     "shape": "rect",
+     "x": 64.08,
+     "y": 227.568,
+     "w": 194.58,
+     "h": 121.80000000000001,
+     "fill": {
+      "theme": "light2",
+      "b": 0.0
+     },
+     "line": null,
+     "lw": 0.75,
+     "radius": 0.06,
+     "dash": false,
+     "name": "kpi1",
+     "text": {
+      "paras": [
+       {
+        "runs": [
+         {
+          "t": "1",
+          "size": 36,
+          "bold": true,
+          "color": {
+           "theme": "accent1",
+           "b": 0.0
+          }
+         },
+         {
+          "t": " %/年",
+          "size": 16,
+          "bold": true,
+          "color": {
+           "theme": "accent1",
+           "b": 0.0
+          }
+         }
+        ],
+        "align": null,
+        "space_before": 0,
+        "bullet": false
+       },
+       {
+        "runs": [
+         {
+          "t": "実質賃金の上昇",
+          "size": 18,
+          "bold": true,
+          "color": {
+           "theme": "dark2",
+           "b": 0.0
+          }
+         }
+        ],
+        "align": null,
+        "space_before": 2,
+        "bullet": false
+       },
+       {
+        "runs": [
+         {
+          "t": "2029年度まで",
+          "size": 12,
+          "bold": false,
+          "color": {
+           "theme": "dark2",
+           "b": 0.35
+          }
+         }
+        ],
+        "align": null,
+        "space_before": 6,
+        "bullet": false
+       }
+      ],
+      "align": "l",
+      "anchor": "t",
+      "inset": [
+       18,
+       14,
+       14,
+       14
+      ]
+     }
+    },
+    {
+     "k": "shape",
+     "shape": "rect",
+     "x": 276.66,
+     "y": 227.568,
+     "w": 194.58,
+     "h": 121.80000000000001,
+     "fill": {
+      "theme": "light2",
+      "b": 0.0
+     },
+     "line": null,
+     "lw": 0.75,
+     "radius": 0.06,
+     "dash": false,
+     "name": "kpi2",
+     "text": {
+      "paras": [
+       {
+        "runs": [
+         {
+          "t": "6,000",
+          "size": 36,
+          "bold": true,
+          "color": {
+           "theme": "accent1",
+           "b": 0.0
+          }
+         },
+         {
+          "t": " 万人",
+          "size": 16,
+          "bold": true,
+          "color": {
+           "theme": "accent1",
+           "b": 0.0
+          }
+         }
+        ],
+        "align": null,
+        "space_before": 0,
+        "bullet": false
+       },
+       {
+        "runs": [
+         {
+          "t": "訪日客",
+          "size": 18,
+          "bold": true,
+          "color": {
+           "theme": "dark2",
+           "b": 0.0
+          }
+         }
+        ],
+        "align": null,
+        "space_before": 2,
+        "bullet": false
+       },
+       {
+        "runs": [
+         {
+          "t": "2030年目標",
+          "size": 12,
+          "bold": false,
+          "color": {
+           "theme": "dark2",
+           "b": 0.35
+          }
+         }
+        ],
+        "align": null,
+        "space_before": 6,
+        "bullet": false
+       }
+      ],
+      "align": "l",
+      "anchor": "t",
+      "inset": [
+       18,
+       14,
+       14,
+       14
+      ]
+     }
+    },
+    {
+     "k": "shape",
+     "shape": "rect",
+     "x": 489.24,
+     "y": 227.568,
+     "w": 194.58,
+     "h": 121.80000000000001,
+     "fill": {
+      "theme": "light2",
+      "b": 0.0
+     },
+     "line": null,
+     "lw": 0.75,
+     "radius": 0.06,
+     "dash": false,
+     "name": "kpi3",
+     "text": {
+      "paras": [
+       {
+        "runs": [
+         {
+          "t": "50",
+          "size": 36,
+          "bold": true,
+          "color": {
+           "theme": "accent1",
+           "b": 0.0
+          }
+         },
+         {
+          "t": " 兆円〜",
+          "size": 16,
+          "bold": true,
+          "color": {
+           "theme": "accent1",
+           "b": 0.0
+          }
+         }
+        ],
+        "align": null,
+        "space_before": 0,
+        "bullet": false
+       },
+       {
+        "runs": [
+         {
+          "t": "AI・半導体投資",
+          "size": 18,
+          "bold": true,
+          "color": {
+           "theme": "dark2",
+           "b": 0.0
+          }
+         }
+        ],
+        "align": null,
+        "space_before": 2,
+        "bullet": false
+       },
+       {
+        "runs": [
+         {
+          "t": "10年間",
+          "size": 12,
+          "bold": false,
+          "color": {
+           "theme": "dark2",
+           "b": 0.35
+          }
+         }
+        ],
+        "align": null,
+        "space_before": 6,
+        "bullet": false
+       }
+      ],
+      "align": "l",
+      "anchor": "t",
+      "inset": [
+       18,
+       14,
+       14,
+       14
+      ]
+     }
+    },
+    {
+     "k": "shape",
+     "shape": "rect",
+     "x": 701.82,
+     "y": 227.568,
+     "w": 194.58,
+     "h": 121.80000000000001,
+     "fill": {
+      "theme": "light2",
+      "b": 0.0
+     },
+     "line": null,
+     "lw": 0.75,
+     "radius": 0.06,
+     "dash": false,
+     "name": "kpi4",
+     "text": {
+      "paras": [
+       {
+        "runs": [
+         {
+          "t": "8",
+          "size": 36,
+          "bold": true,
+          "color": {
+           "theme": "accent1",
+           "b": 0.0
+          }
+         },
+         {
+          "t": " 兆円",
+          "size": 16,
+          "bold": true,
+          "color": {
+           "theme": "accent1",
+           "b": 0.0
+          }
+         }
+        ],
+        "align": null,
+        "space_before": 0,
+        "bullet": false
+       },
+       {
+        "runs": [
+         {
+          "t": "宇宙産業の市場",
+          "size": 18,
+          "bold": true,
+          "color": {
+           "theme": "dark2",
+           "b": 0.0
+          }
+         }
+        ],
+        "align": null,
+        "space_before": 2,
+        "bullet": false
+       },
+       {
+        "runs": [
+         {
+          "t": "2030年代早期",
+          "size": 12,
+          "bold": false,
+          "color": {
+           "theme": "dark2",
+           "b": 0.35
+          }
+         }
+        ],
+        "align": null,
+        "space_before": 6,
+        "bullet": false
+       }
+      ],
+      "align": "l",
+      "anchor": "t",
+      "inset": [
+       18,
+       14,
+       14,
+       14
+      ]
+     }
+    }
+   ],
+   "notes": ""
+  },
+  {
+   "layout": "Title Only",
+   "ph": {
+    "title": "賃上げ支援①　現状と目標",
+    "subtitle": null
+   },
+   "items": [
+    {
+     "k": "shape",
+     "shape": "rect",
+     "x": 64.08,
+     "y": 106.08,
+     "w": 832.32,
+     "h": 47.400000000000006,
+     "fill": {
+      "theme": "accent1",
+      "b": 0.85
+     },
+     "line": null,
+     "lw": 0.75,
+     "radius": 0.06,
+     "dash": false,
+     "name": "lead",
+     "text": {
+      "paras": [
+       {
+        "runs": [
+         {
+          "t": "賃上げ率は2年連続で5%超。次は「物価を上回る賃上げ」を当たり前にする",
+          "size": 18,
+          "bold": true,
+          "color": {
+           "theme": "dark2",
+           "b": 0.0
+          }
+         }
+        ],
+        "align": null,
+        "space_before": 0,
+        "bullet": false
+       }
+      ],
+      "align": "l",
+      "anchor": "m",
+      "inset": [
+       20,
+       4,
+       14,
+       4
+      ]
+     }
+    },
+    {
+     "k": "shape",
+     "shape": "rect",
+     "x": 64.08,
+     "y": 171.48000000000002,
+     "w": 482.74559999999997,
+     "h": 308.76,
+     "fill": {
+      "theme": "light2",
+      "b": 0.0
+     },
+     "line": null,
+     "lw": 0.75,
+     "radius": 0.06,
+     "dash": false,
+     "name": "bars-panel",
+     "text": {
+      "paras": [],
+      "align": "l",
+      "anchor": "t",
+      "inset": [
+       14,
+       14,
+       14,
+       14
+      ]
+     }
+    },
+    {
+     "k": "text",
+     "shape": "rect",
+     "x": 78.08,
+     "y": 181.48000000000002,
+     "w": 454.74559999999997,
+     "h": 21.6,
+     "fill": null,
+     "line": null,
+     "lw": 0.75,
+     "radius": 0.06,
+     "dash": false,
+     "name": "bars-title",
+     "text": {
+      "paras": [
+       {
+        "runs": [
+         {
+          "t": "春季労使交渉の結果（％）",
+          "size": 12,
+          "bold": true,
+          "color": {
+           "theme": "dark2",
+           "b": 0.35
+          }
+         }
+        ],
+        "align": null,
+        "space_before": 0,
+        "bullet": false
+       }
+      ],
+      "align": "l",
+      "anchor": "t",
+      "inset": [
+       0,
+       0,
+       0,
+       0
+      ]
+     }
+    },
+    {
+     "k": "shape",
+     "shape": "rect",
+     "x": 78.08,
+     "y": 230.11148288973385,
+     "w": 103.18639999999999,
+     "h": 224.12851711026616,
+     "fill": {
+      "theme": "accent1",
+      "b": 0.6
+     },
+     "line": null,
+     "lw": 0.75,
+     "radius": 0.06,
+     "dash": false,
+     "name": "bar1",
+     "text": {
+      "paras": [],
+      "align": "l",
+      "anchor": "t",
+      "inset": [
+       14,
+       14,
+       14,
+       14
+      ]
+     }
+    },
+    {
+     "k": "text",
+     "shape": "rect",
+     "x": 72.08,
+     "y": 208.11148288973385,
+     "w": 115.18639999999999,
+     "h": 20,
+     "fill": null,
+     "line": null,
+     "lw": 0.75,
+     "radius": 0.06,
+     "dash": false,
+     "name": "bar1-v",
+     "text": {
+      "paras": [
+       {
+        "runs": [
+         {
+          "t": "5.10",
+          "size": 13,
+          "bold": true,
+          "color": {
+           "theme": "dark2",
+           "b": 0.35
+          }
+         }
+        ],
+        "align": "c",
+        "space_before": 0,
+        "bullet": false
+       }
+      ],
+      "align": "c",
+      "anchor": "t",
+      "inset": [
+       0,
+       0,
+       0,
+       0
+      ]
+     }
+    },
+    {
+     "k": "text",
+     "shape": "rect",
+     "x": 72.08,
+     "y": 458.24,
+     "w": 115.18639999999999,
+     "h": 18,
+     "fill": null,
+     "line": null,
+     "lw": 0.75,
+     "radius": 0.06,
+     "dash": false,
+     "name": "bar1-l",
+     "text": {
+      "paras": [
+       {
+        "runs": [
+         {
+          "t": "賃上げ率 2024",
+          "size": 12,
+          "bold": false,
+          "color": {
+           "theme": "dark2",
+           "b": 0.35
+          }
+         }
+        ],
+        "align": "c",
+        "space_before": 0,
+        "bullet": false
+       }
+      ],
+      "align": "c",
+      "anchor": "t",
+      "inset": [
+       0,
+       0,
+       0,
+       0
+      ]
+     }
+    },
+    {
+     "k": "shape",
+     "shape": "rect",
+     "x": 195.26639999999998,
+     "y": 223.08,
+     "w": 103.18639999999999,
+     "h": 231.16,
+     "fill": {
+      "theme": "accent1",
+      "b": 0.0
+     },
+     "line": null,
+     "lw": 0.75,
+     "radius": 0.06,
+     "dash": false,
+     "name": "bar2",
+     "text": {
+      "paras": [],
+      "align": "l",
+      "anchor": "t",
+      "inset": [
+       14,
+       14,
+       14,
+       14
+      ]
+     }
+    },
+    {
+     "k": "text",
+     "shape": "rect",
+     "x": 189.26639999999998,
+     "y": 201.08,
+     "w": 115.18639999999999,
+     "h": 20,
+     "fill": null,
+     "line": null,
+     "lw": 0.75,
+     "radius": 0.06,
+     "dash": false,
+     "name": "bar2-v",
+     "text": {
+      "paras": [
+       {
+        "runs": [
+         {
+          "t": "5.26",
+          "size": 13,
+          "bold": true,
+          "color": {
+           "theme": "dark2",
+           "b": 0.0
+          }
+         }
+        ],
+        "align": "c",
+        "space_before": 0,
+        "bullet": false
+       }
+      ],
+      "align": "c",
+      "anchor": "t",
+      "inset": [
+       0,
+       0,
+       0,
+       0
+      ]
+     }
+    },
+    {
+     "k": "text",
+     "shape": "rect",
+     "x": 189.26639999999998,
+     "y": 458.24,
+     "w": 115.18639999999999,
+     "h": 18,
+     "fill": null,
+     "line": null,
+     "lw": 0.75,
+     "radius": 0.06,
+     "dash": false,
+     "name": "bar2-l",
+     "text": {
+      "paras": [
+       {
+        "runs": [
+         {
+          "t": "賃上げ率 2025",
+          "size": 12,
+          "bold": false,
+          "color": {
+           "theme": "dark2",
+           "b": 0.35
+          }
+         }
+        ],
+        "align": "c",
+        "space_before": 0,
+        "bullet": false
+       }
+      ],
+      "align": "c",
+      "anchor": "t",
+      "inset": [
+       0,
+       0,
+       0,
+       0
+      ]
+     }
+    },
+    {
+     "k": "shape",
+     "shape": "rect",
+     "x": 312.45279999999997,
+     "y": 297.78950570342204,
+     "w": 103.18639999999999,
+     "h": 156.45049429657797,
+     "fill": {
+      "theme": "accent1",
+      "b": 0.6
+     },
+     "line": null,
+     "lw": 0.75,
+     "radius": 0.06,
+     "dash": false,
+     "name": "bar3",
+     "text": {
+      "paras": [],
+      "align": "l",
+      "anchor": "t",
+      "inset": [
+       14,
+       14,
+       14,
+       14
+      ]
+     }
+    },
+    {
+     "k": "text",
+     "shape": "rect",
+     "x": 306.45279999999997,
+     "y": 275.78950570342204,
+     "w": 115.18639999999999,
+     "h": 20,
+     "fill": null,
+     "line": null,
+     "lw": 0.75,
+     "radius": 0.06,
+     "dash": false,
+     "name": "bar3-v",
+     "text": {
+      "paras": [
+       {
+        "runs": [
+         {
+          "t": "3.56",
+          "size": 13,
+          "bold": true,
+          "color": {
+           "theme": "dark2",
+           "b": 0.35
+          }
+         }
+        ],
+        "align": "c",
+        "space_before": 0,
+        "bullet": false
+       }
+      ],
+      "align": "c",
+      "anchor": "t",
+      "inset": [
+       0,
+       0,
+       0,
+       0
+      ]
+     }
+    },
+    {
+     "k": "text",
+     "shape": "rect",
+     "x": 306.45279999999997,
+     "y": 458.24,
+     "w": 115.18639999999999,
+     "h": 18,
+     "fill": null,
+     "line": null,
+     "lw": 0.75,
+     "radius": 0.06,
+     "dash": false,
+     "name": "bar3-l",
+     "text": {
+      "paras": [
+       {
+        "runs": [
+         {
+          "t": "ベア率 2024",
+          "size": 12,
+          "bold": false,
+          "color": {
+           "theme": "dark2",
+           "b": 0.35
+          }
+         }
+        ],
+        "align": "c",
+        "space_before": 0,
+        "bullet": false
+       }
+      ],
+      "align": "c",
+      "anchor": "t",
+      "inset": [
+       0,
+       0,
+       0,
+       0
+      ]
+     }
+    },
+    {
+     "k": "shape",
+     "shape": "rect",
+     "x": 429.63919999999996,
+     "y": 291.1974904942966,
+     "w": 103.18639999999999,
+     "h": 163.04250950570344,
+     "fill": {
+      "theme": "accent1",
+      "b": 0.0
+     },
+     "line": null,
+     "lw": 0.75,
+     "radius": 0.06,
+     "dash": false,
+     "name": "bar4",
+     "text": {
+      "paras": [],
+      "align": "l",
+      "anchor": "t",
+      "inset": [
+       14,
+       14,
+       14,
+       14
+      ]
+     }
+    },
+    {
+     "k": "text",
+     "shape": "rect",
+     "x": 423.63919999999996,
+     "y": 269.1974904942966,
+     "w": 115.18639999999999,
+     "h": 20,
+     "fill": null,
+     "line": null,
+     "lw": 0.75,
+     "radius": 0.06,
+     "dash": false,
+     "name": "bar4-v",
+     "text": {
+      "paras": [
+       {
+        "runs": [
+         {
+          "t": "3.71",
+          "size": 13,
+          "bold": true,
+          "color": {
+           "theme": "dark2",
+           "b": 0.0
+          }
+         }
+        ],
+        "align": "c",
+        "space_before": 0,
+        "bullet": false
+       }
+      ],
+      "align": "c",
+      "anchor": "t",
+      "inset": [
+       0,
+       0,
+       0,
+       0
+      ]
+     }
+    },
+    {
+     "k": "text",
+     "shape": "rect",
+     "x": 423.63919999999996,
+     "y": 458.24,
+     "w": 115.18639999999999,
+     "h": 18,
+     "fill": null,
+     "line": null,
+     "lw": 0.75,
+     "radius": 0.06,
+     "dash": false,
+     "name": "bar4-l",
+     "text": {
+      "paras": [
+       {
+        "runs": [
+         {
+          "t": "ベア率 2025",
+          "size": 12,
+          "bold": false,
+          "color": {
+           "theme": "dark2",
+           "b": 0.35
+          }
+         }
+        ],
+        "align": "c",
+        "space_before": 0,
+        "bullet": false
+       }
+      ],
+      "align": "c",
+      "anchor": "t",
+      "inset": [
+       0,
+       0,
+       0,
+       0
+      ]
+     }
+    },
+    {
+     "k": "shape",
+     "shape": "rect",
+     "x": 564.8256,
+     "y": 171.48000000000002,
+     "w": 331.5744000000001,
+     "h": 145.38,
+     "fill": {
+      "theme": "accent1",
+      "b": 0.85
+     },
+     "line": null,
+     "lw": 0.75,
+     "radius": 0.06,
+     "dash": false,
+     "name": "aside1",
+     "text": {
+      "paras": [
+       {
+        "runs": [
+         {
+          "t": "最低賃金 1,055円",
+          "size": 18,
+          "bold": true,
+          "color": {
+           "theme": "dark2",
+           "b": 0.0
+          }
+         }
+        ],
+        "align": null,
+        "space_before": 0,
+        "bullet": false
+       },
+       {
+        "runs": [
+         {
+          "t": "全国平均。過去最大の引上げ（51円）",
+          "size": 16,
+          "bold": false,
+          "color": {
+           "theme": "dark2",
+           "b": 0.35
+          }
+         }
+        ],
+        "align": null,
+        "space_before": 4,
+        "bullet": false
+       }
+      ],
+      "align": "l",
+      "anchor": "m",
+      "inset": [
+       20,
+       14,
+       14,
+       14
+      ]
+     }
+    },
+    {
+     "k": "shape",
+     "shape": "rect",
+     "x": 564.8256,
+     "y": 334.86,
+     "w": 331.5744000000001,
+     "h": 145.38,
+     "fill": {
+      "theme": "accent1",
+      "b": 0.85
+     },
+     "line": null,
+     "lw": 0.75,
+     "radius": 0.06,
+     "dash": false,
+     "name": "aside2",
+     "text": {
+      "paras": [
+       {
+        "runs": [
+         {
+          "t": "2020年代に1,500円",
+          "size": 18,
+          "bold": true,
+          "color": {
+           "theme": "dark2",
+           "b": 0.0
+          }
+         }
+        ],
+        "align": null,
+        "space_before": 0,
+        "bullet": false
+       },
+       {
+        "runs": [
+         {
+          "t": "官民で5年間集中的に取り組む",
+          "size": 16,
+          "bold": false,
+          "color": {
+           "theme": "dark2",
+           "b": 0.35
+          }
+         }
+        ],
+        "align": null,
+        "space_before": 4,
+        "bullet": false
+       }
+      ],
+      "align": "l",
+      "anchor": "m",
+      "inset": [
+       20,
+       14,
+       14,
+       14
+      ]
+     }
+    }
+   ],
+   "notes": ""
+  },
+  {
+   "layout": "Title Only",
+   "ph": {
+    "title": "賃上げ支援②　4つの取組",
+    "subtitle": null
+   },
+   "items": [
+    {
+     "k": "shape",
+     "shape": "rect",
+     "x": 64.08,
+     "y": 106.08,
+     "w": 832.32,
+     "h": 47.400000000000006,
+     "fill": {
+      "theme": "accent1",
+      "b": 0.85
+     },
+     "line": null,
+     "lw": 0.75,
+     "radius": 0.06,
+     "dash": false,
+     "name": "lead",
+     "text": {
+      "paras": [
+       {
+        "runs": [
+         {
+          "t": "中小企業でも賃上げできるよう、取引・生産性・事業承継・人材の4方向から後押し",
+          "size": 18,
+          "bold": true,
+          "color": {
+           "theme": "dark2",
+           "b": 0.0
+          }
+         }
+        ],
+        "align": null,
+        "space_before": 0,
+        "bullet": false
+       }
+      ],
+      "align": "l",
+      "anchor": "m",
+      "inset": [
+       20,
+       4,
+       14,
+       4
+      ]
+     }
+    },
+    {
+     "k": "shape",
+     "shape": "rect",
+     "x": 64.08,
+     "y": 199.608,
+     "w": 194.58,
+     "h": 215.0,
+     "fill": {
+      "theme": "light2",
+      "b": 0.0
+     },
+     "line": null,
+     "lw": 0.75,
+     "radius": 0.06,
+     "dash": false,
+     "name": "card1",
+     "text": {
+      "paras": [
+       {
+        "runs": [
+         {
+          "t": "01",
+          "size": 12,
+          "bold": true,
+          "color": {
+           "theme": "accent1",
+           "b": 0.0
+          }
+         }
+        ],
+        "align": null,
+        "space_before": 0,
+        "bullet": false
+       },
+       {
+        "runs": [
+         {
+          "t": "価格転嫁・取引適正化",
+          "size": 18,
+          "bold": true,
+          "color": {
+           "theme": "dark2",
+           "b": 0.0
+          }
+         }
+        ],
+        "align": null,
+        "space_before": 4,
+        "bullet": false
+       },
+       {
+        "runs": [
+         {
+          "t": "国・自治体の契約で価格転嫁。不適切な取引への指導・助言を強化",
+          "size": 16,
+          "bold": false,
+          "color": {
+           "theme": "dark2",
+           "b": 0.35
+          }
+         }
+        ],
+        "align": null,
+        "space_before": 6,
+        "bullet": false
+       }
+      ],
+      "align": "l",
+      "anchor": "t",
+      "inset": [
+       14,
+       22,
+       14,
+       14
+      ]
+     }
+    },
+    {
+     "k": "shape",
+     "shape": "rect",
+     "x": 276.66,
+     "y": 199.608,
+     "w": 194.58,
+     "h": 215.0,
+     "fill": {
+      "theme": "light2",
+      "b": 0.0
+     },
+     "line": null,
+     "lw": 0.75,
+     "radius": 0.06,
+     "dash": false,
+     "name": "card2",
+     "text": {
+      "paras": [
+       {
+        "runs": [
+         {
+          "t": "02",
+          "size": 12,
+          "bold": true,
+          "color": {
+           "theme": "accent1",
+           "b": 0.0
+          }
+         }
+        ],
+        "align": null,
+        "space_before": 0,
+        "bullet": false
+       },
+       {
+        "runs": [
+         {
+          "t": "生産性の向上",
+          "size": 18,
+          "bold": true,
+          "color": {
+           "theme": "dark2",
+           "b": 0.0
+          }
+         }
+        ],
+        "align": null,
+        "space_before": 4,
+        "bullet": false
+       },
+       {
+        "runs": [
+         {
+          "t": "省力化投資を支援。5年間で概ね60兆円の生産性向上投資",
+          "size": 16,
+          "bold": false,
+          "color": {
+           "theme": "dark2",
+           "b": 0.35
+          }
+         }
+        ],
+        "align": null,
+        "space_before": 6,
+        "bullet": false
+       }
+      ],
+      "align": "l",
+      "anchor": "t",
+      "inset": [
+       14,
+       22,
+       14,
+       14
+      ]
+     }
+    },
+    {
+     "k": "shape",
+     "shape": "rect",
+     "x": 489.24,
+     "y": 199.608,
+     "w": 194.58,
+     "h": 215.0,
+     "fill": {
+      "theme": "light2",
+      "b": 0.0
+     },
+     "line": null,
+     "lw": 0.75,
+     "radius": 0.06,
+     "dash": false,
+     "name": "card3",
+     "text": {
+      "paras": [
+       {
+        "runs": [
+         {
+          "t": "03",
+          "size": 12,
+          "bold": true,
+          "color": {
+           "theme": "accent1",
+           "b": 0.0
+          }
+         }
+        ],
+        "align": null,
+        "space_before": 0,
+        "bullet": false
+       },
+       {
+        "runs": [
+         {
+          "t": "事業承継・M&A",
+          "size": 18,
+          "bold": true,
+          "color": {
+           "theme": "dark2",
+           "b": 0.0
+          }
+         }
+        ],
+        "align": null,
+        "space_before": 4,
+        "bullet": false
+       },
+       {
+        "runs": [
+         {
+          "t": "売手のニーズ掘り起こし。官民の支援機能を強化",
+          "size": 16,
+          "bold": false,
+          "color": {
+           "theme": "dark2",
+           "b": 0.35
+          }
+         }
+        ],
+        "align": null,
+        "space_before": 6,
+        "bullet": false
+       }
+      ],
+      "align": "l",
+      "anchor": "t",
+      "inset": [
+       14,
+       22,
+       14,
+       14
+      ]
+     }
+    },
+    {
+     "k": "shape",
+     "shape": "rect",
+     "x": 701.82,
+     "y": 199.608,
+     "w": 194.58,
+     "h": 215.0,
+     "fill": {
+      "theme": "light2",
+      "b": 0.0
+     },
+     "line": null,
+     "lw": 0.75,
+     "radius": 0.06,
+     "dash": false,
+     "name": "card4",
+     "text": {
+      "paras": [
+       {
+        "runs": [
+         {
+          "t": "04",
+          "size": 12,
+          "bold": true,
+          "color": {
+           "theme": "accent1",
+           "b": 0.0
+          }
+         }
+        ],
+        "align": null,
+        "space_before": 0,
+        "bullet": false
+       },
+       {
+        "runs": [
+         {
+          "t": "人材育成・処遇改善",
+          "size": 18,
+          "bold": true,
+          "color": {
+           "theme": "dark2",
+           "b": 0.0
+          }
+         }
+        ],
+        "align": null,
+        "space_before": 4,
+        "bullet": false
+       },
+       {
+        "runs": [
+         {
+          "t": "リ・スキリング促進。医療・介護・保育・福祉の公定価格を引上げ",
+          "size": 16,
+          "bold": false,
+          "color": {
+           "theme": "dark2",
+           "b": 0.35
+          }
+         }
+        ],
+        "align": null,
+        "space_before": 6,
+        "bullet": false
+       }
+      ],
+      "align": "l",
+      "anchor": "t",
+      "inset": [
+       14,
+       22,
+       14,
+       14
+      ]
+     }
+    }
+   ],
+   "notes": ""
+  },
+  {
+   "layout": "Title Only",
+   "ph": {
+    "title": "地方創生2.0",
+    "subtitle": null
+   },
+   "items": [
+    {
+     "k": "shape",
+     "shape": "rect",
+     "x": 64.08,
+     "y": 106.08,
+     "w": 832.32,
+     "h": 47.400000000000006,
+     "fill": {
+      "theme": "accent1",
+      "b": 0.85
+     },
+     "line": null,
+     "lw": 0.75,
+     "radius": 0.06,
+     "dash": false,
+     "name": "lead",
+     "text": {
+      "paras": [
+       {
+        "runs": [
+         {
+          "t": "「令和の日本列島改造」。5本柱で、強く・豊かで・楽しい地方をつくる",
+          "size": 18,
+          "bold": true,
+          "color": {
+           "theme": "dark2",
+           "b": 0.0
+          }
+         }
+        ],
+        "align": null,
+        "space_before": 0,
+        "bullet": false
+       }
+      ],
+      "align": "l",
+      "anchor": "m",
+      "inset": [
+       20,
+       4,
+       14,
+       4
+      ]
+     }
+    },
+    {
+     "k": "shape",
+     "shape": "rect",
+     "x": 64.08,
+     "y": 171.48000000000002,
+     "w": 265.44,
+     "h": 145.38,
+     "fill": {
+      "theme": "light2",
+      "b": 0.0
+     },
+     "line": null,
+     "lw": 0.75,
+     "radius": 0.06,
+     "dash": false,
+     "name": "card1",
+     "text": {
+      "paras": [
+       {
+        "runs": [
+         {
+          "t": "01",
+          "size": 12,
+          "bold": true,
+          "color": {
+           "theme": "accent1",
+           "b": 0.0
+          }
+         }
+        ],
+        "align": null,
+        "space_before": 0,
+        "bullet": false
+       },
+       {
+        "runs": [
+         {
+          "t": "暮らしの環境",
+          "size": 18,
+          "bold": true,
+          "color": {
+           "theme": "dark2",
+           "b": 0.0
+          }
+         }
+        ],
+        "align": null,
+        "space_before": 4,
+        "bullet": false
+       },
+       {
+        "runs": [
+         {
+          "t": "東京圏から地方への若者の流れを2倍に",
+          "size": 16,
+          "bold": false,
+          "color": {
+           "theme": "dark2",
+           "b": 0.35
+          }
+         }
+        ],
+        "align": null,
+        "space_before": 6,
+        "bullet": false
+       }
+      ],
+      "align": "l",
+      "anchor": "t",
+      "inset": [
+       14,
+       22,
+       14,
+       14
+      ]
+     }
+    },
+    {
+     "k": "shape",
+     "shape": "rect",
+     "x": 347.52,
+     "y": 171.48000000000002,
+     "w": 265.44,
+     "h": 145.38,
+     "fill": {
+      "theme": "light2",
+      "b": 0.0
+     },
+     "line": null,
+     "lw": 0.75,
+     "radius": 0.06,
+     "dash": false,
+     "name": "card2",
+     "text": {
+      "paras": [
+       {
+        "runs": [
+         {
+          "t": "02",
+          "size": 12,
+          "bold": true,
+          "color": {
+           "theme": "accent1",
+           "b": 0.0
+          }
+         }
+        ],
+        "align": null,
+        "space_before": 0,
+        "bullet": false
+       },
+       {
+        "runs": [
+         {
+          "t": "稼ぐ力",
+          "size": 18,
+          "bold": true,
+          "color": {
+           "theme": "dark2",
+           "b": 0.0
+          }
+         }
+        ],
+        "align": null,
+        "space_before": 4,
+        "bullet": false
+       },
+       {
+        "runs": [
+         {
+          "t": "食の輸出とインバウンド消費の合計を3倍に",
+          "size": 16,
+          "bold": false,
+          "color": {
+           "theme": "dark2",
+           "b": 0.35
+          }
+         }
+        ],
+        "align": null,
+        "space_before": 6,
+        "bullet": false
+       }
+      ],
+      "align": "l",
+      "anchor": "t",
+      "inset": [
+       14,
+       22,
+       14,
+       14
+      ]
+     }
+    },
+    {
+     "k": "shape",
+     "shape": "rect",
+     "x": 630.96,
+     "y": 171.48000000000002,
+     "w": 265.44,
+     "h": 145.38,
+     "fill": {
+      "theme": "light2",
+      "b": 0.0
+     },
+     "line": null,
+     "lw": 0.75,
+     "radius": 0.06,
+     "dash": false,
+     "name": "card3",
+     "text": {
+      "paras": [
+       {
+        "runs": [
+         {
+          "t": "03",
+          "size": 12,
+          "bold": true,
+          "color": {
+           "theme": "accent1",
+           "b": 0.0
+          }
+         }
+        ],
+        "align": null,
+        "space_before": 0,
+        "bullet": false
+       },
+       {
+        "runs": [
+         {
+          "t": "人・企業の分散",
+          "size": 18,
+          "bold": true,
+          "color": {
+           "theme": "dark2",
+           "b": 0.0
+          }
+         }
+        ],
+        "align": null,
+        "space_before": 4,
+        "bullet": false
+       },
+       {
+        "runs": [
+         {
+          "t": "関係人口を1,000万人（延べ1億人）に。ふるさと住民登録を創設",
+          "size": 16,
+          "bold": false,
+          "color": {
+           "theme": "dark2",
+           "b": 0.35
+          }
+         }
+        ],
+        "align": null,
+        "space_before": 6,
+        "bullet": false
+       }
+      ],
+      "align": "l",
+      "anchor": "t",
+      "inset": [
+       14,
+       22,
+       14,
+       14
+      ]
+     }
+    },
+    {
+     "k": "shape",
+     "shape": "rect",
+     "x": 64.08,
+     "y": 334.86,
+     "w": 265.44,
+     "h": 145.38,
+     "fill": {
+      "theme": "light2",
+      "b": 0.0
+     },
+     "line": null,
+     "lw": 0.75,
+     "radius": 0.06,
+     "dash": false,
+     "name": "card4",
+     "text": {
+      "paras": [
+       {
+        "runs": [
+         {
+          "t": "04",
+          "size": 12,
+          "bold": true,
+          "color": {
+           "theme": "accent1",
+           "b": 0.0
+          }
+         }
+        ],
+        "align": null,
+        "space_before": 0,
+        "bullet": false
+       },
+       {
+        "runs": [
+         {
+          "t": "インフラとデジタル",
+          "size": 18,
+          "bold": true,
+          "color": {
+           "theme": "dark2",
+           "b": 0.0
+          }
+         }
+        ],
+        "align": null,
+        "space_before": 4,
+        "bullet": false
+       },
+       {
+        "runs": [
+         {
+          "t": "ワット・ビット連携、デジタルライフラインを全国へ",
+          "size": 16,
+          "bold": false,
+          "color": {
+           "theme": "dark2",
+           "b": 0.35
+          }
+         }
+        ],
+        "align": null,
+        "space_before": 6,
+        "bullet": false
+       }
+      ],
+      "align": "l",
+      "anchor": "t",
+      "inset": [
+       14,
+       22,
+       14,
+       14
+      ]
+     }
+    },
+    {
+     "k": "shape",
+     "shape": "rect",
+     "x": 347.52,
+     "y": 334.86,
+     "w": 265.44,
+     "h": 145.38,
+     "fill": {
+      "theme": "light2",
+      "b": 0.0
+     },
+     "line": null,
+     "lw": 0.75,
+     "radius": 0.06,
+     "dash": false,
+     "name": "card5",
+     "text": {
+      "paras": [
+       {
+        "runs": [
+         {
+          "t": "05",
+          "size": 12,
+          "bold": true,
+          "color": {
+           "theme": "accent1",
+           "b": 0.0
+          }
+         }
+        ],
+        "align": null,
+        "space_before": 0,
+        "bullet": false
+       },
+       {
+        "runs": [
+         {
+          "t": "広域連携",
+          "size": 18,
+          "bold": true,
+          "color": {
+           "theme": "dark2",
+           "b": 0.0
+          }
+         }
+        ],
+        "align": null,
+        "space_before": 4,
+        "bullet": false
+       },
+       {
+        "runs": [
+         {
+          "t": "自治体・企業・大学が連携して成長施策を展開",
+          "size": 16,
+          "bold": false,
+          "color": {
+           "theme": "dark2",
+           "b": 0.35
+          }
+         }
+        ],
+        "align": null,
+        "space_before": 6,
+        "bullet": false
+       }
+      ],
+      "align": "l",
+      "anchor": "t",
+      "inset": [
+       14,
+       22,
+       14,
+       14
+      ]
+     }
+    }
+   ],
+   "notes": ""
+  },
+  {
+   "layout": "Title Only",
+   "ph": {
+    "title": "高付加価値型観光",
+    "subtitle": null
+   },
+   "items": [
+    {
+     "k": "shape",
+     "shape": "rect",
+     "x": 64.08,
+     "y": 106.08,
+     "w": 832.32,
+     "h": 47.400000000000006,
+     "fill": {
+      "theme": "accent1",
+      "b": 0.85
+     },
+     "line": null,
+     "lw": 0.75,
+     "radius": 0.06,
+     "dash": false,
+     "name": "lead",
+     "text": {
+      "paras": [
+       {
+        "runs": [
+         {
+          "t": "訪日客も消費額も、2030年までに大きく伸ばす",
+          "size": 18,
+          "bold": true,
+          "color": {
+           "theme": "dark2",
+           "b": 0.0
+          }
+         }
+        ],
+        "align": null,
+        "space_before": 0,
+        "bullet": false
+       }
+      ],
+      "align": "l",
+      "anchor": "m",
+      "inset": [
+       20,
+       4,
+       14,
+       4
+      ]
+     }
+    },
+    {
+     "k": "text",
+     "shape": "rect",
+     "x": 64.08,
+     "y": 464.64,
+     "w": 832.32,
+     "h": 15.600000000000001,
+     "fill": null,
+     "line": null,
+     "lw": 0.75,
+     "radius": 0.06,
+     "dash": false,
+     "name": "note",
+     "text": {
+      "paras": [
+       {
+        "runs": [
+         {
+          "t": "取組：自然・食・文化を活かした稼げる観光プログラムづくりと、バリアフリー改修など観光地づくりを支援",
+          "size": 12,
+          "bold": false,
+          "color": {
+           "theme": "dark2",
+           "b": 0.35
+          }
+         }
+        ],
+        "align": null,
+        "space_before": 0,
+        "bullet": false
+       }
+      ],
+      "align": "l",
+      "anchor": "t",
+      "inset": [
+       0,
+       0,
+       0,
+       0
+      ]
+     }
+    },
+    {
+     "k": "table",
+     "x": 64.08,
+     "y": 171.48000000000002,
+     "w": 832.32,
+     "row_h": [
+      36.2,
+      36.2,
+      36.2
+     ],
+     "col_w": [
+      0.4317111459968603,
+      0.2747252747252747,
+      0.293563579277865
+     ],
+     "rows": [
+      [
+       "指標",
+       "2024年",
+       "2030年目標"
+      ],
+      [
+       "訪日外国人旅行者数",
+       "3,687万人",
+       "6,000万人"
+      ],
+      [
+       "訪日外国人消費額",
+       "8.1兆円",
+       "15兆円"
+      ]
+     ],
+     "header": true,
+     "size": 14,
+     "head_fill": {
+      "theme": "accent1",
+      "b": 0.85
+     },
+     "head_text": {
+      "theme": "dark2",
+      "b": 0.0
+     },
+     "band_fill": {
+      "theme": "light2",
+      "b": 0.0
+     },
+     "fill": {
+      "theme": "light1",
+      "b": 0.0
+     },
+     "text": {
+      "theme": "dark2",
+      "b": 0.0
+     },
+     "name": "table"
+    }
+   ],
+   "notes": ""
+  },
+  {
+   "layout": "Title Only",
+   "ph": {
+    "title": "農林水産業の構造転換",
+    "subtitle": null
+   },
+   "items": [
+    {
+     "k": "shape",
+     "shape": "rect",
+     "x": 64.08,
+     "y": 106.08,
+     "w": 832.32,
+     "h": 47.400000000000006,
+     "fill": {
+      "theme": "accent1",
+      "b": 0.85
+     },
+     "line": null,
+     "lw": 0.75,
+     "radius": 0.06,
+     "dash": false,
+     "name": "lead",
+     "text": {
+      "paras": [
+       {
+        "runs": [
+         {
+          "t": "コストを下げて所得を上げ、食料安全保障と輸出を強くする",
+          "size": 18,
+          "bold": true,
+          "color": {
+           "theme": "dark2",
+           "b": 0.0
+          }
+         }
+        ],
+        "align": null,
+        "space_before": 0,
+        "bullet": false
+       }
+      ],
+      "align": "l",
+      "anchor": "m",
+      "inset": [
+       20,
+       4,
+       14,
+       4
+      ]
+     }
+    },
+    {
+     "k": "shape",
+     "shape": "rect",
+     "x": 64.08,
+     "y": 208.383,
+     "w": 265.44,
+     "h": 185.75000000000003,
+     "fill": {
+      "theme": "light2",
+      "b": 0.0
+     },
+     "line": null,
+     "lw": 0.75,
+     "radius": 0.06,
+     "dash": false,
+     "name": "card1",
+     "text": {
+      "paras": [
+       {
+        "runs": [
+         {
+          "t": "01",
+          "size": 12,
+          "bold": true,
+          "color": {
+           "theme": "accent1",
+           "b": 0.0
+          }
+         }
+        ],
+        "align": null,
+        "space_before": 0,
+        "bullet": false
+       },
+       {
+        "runs": [
+         {
+          "t": "生産コストを下げる",
+          "size": 18,
+          "bold": true,
+          "color": {
+           "theme": "dark2",
+           "b": 0.0
+          }
+         }
+        ],
+        "align": null,
+        "space_before": 4,
+        "bullet": false
+       },
+       {
+        "runs": [
+         {
+          "t": "農地の大区画化、施設の再編・集約、スマート技術、輸出向け産地の育成",
+          "size": 16,
+          "bold": false,
+          "color": {
+           "theme": "dark2",
+           "b": 0.35
+          }
+         }
+        ],
+        "align": null,
+        "space_before": 6,
+        "bullet": false
+       }
+      ],
+      "align": "l",
+      "anchor": "t",
+      "inset": [
+       14,
+       22,
+       14,
+       14
+      ]
+     }
+    },
+    {
+     "k": "shape",
+     "shape": "rect",
+     "x": 347.52,
+     "y": 208.383,
+     "w": 265.44,
+     "h": 185.75000000000003,
+     "fill": {
+      "theme": "light2",
+      "b": 0.0
+     },
+     "line": null,
+     "lw": 0.75,
+     "radius": 0.06,
+     "dash": false,
+     "name": "card2",
+     "text": {
+      "paras": [
+       {
+        "runs": [
+         {
+          "t": "02",
+          "size": 12,
+          "bold": true,
+          "color": {
+           "theme": "accent1",
+           "b": 0.0
+          }
+         }
+        ],
+        "align": null,
+        "space_before": 0,
+        "bullet": false
+       },
+       {
+        "runs": [
+         {
+          "t": "米価を落ち着かせる",
+          "size": 18,
+          "bold": true,
+          "color": {
+           "theme": "dark2",
+           "b": 0.0
+          }
+         }
+        ],
+        "align": null,
+        "space_before": 4,
+        "bullet": false
+       },
+       {
+        "runs": [
+         {
+          "t": "政府備蓄米など米の円滑な流通で、上昇した米価を安定させる",
+          "size": 16,
+          "bold": false,
+          "color": {
+           "theme": "dark2",
+           "b": 0.35
+          }
+         }
+        ],
+        "align": null,
+        "space_before": 6,
+        "bullet": false
+       }
+      ],
+      "align": "l",
+      "anchor": "t",
+      "inset": [
+       14,
+       22,
+       14,
+       14
+      ]
+     }
+    },
+    {
+     "k": "shape",
+     "shape": "rect",
+     "x": 630.96,
+     "y": 208.383,
+     "w": 265.44,
+     "h": 185.75000000000003,
+     "fill": {
+      "theme": "light2",
+      "b": 0.0
+     },
+     "line": null,
+     "lw": 0.75,
+     "radius": 0.06,
+     "dash": false,
+     "name": "card3",
+     "text": {
+      "paras": [
+       {
+        "runs": [
+         {
+          "t": "03",
+          "size": 12,
+          "bold": true,
+          "color": {
+           "theme": "accent1",
+           "b": 0.0
+          }
+         }
+        ],
+        "align": null,
+        "space_before": 0,
+        "bullet": false
+       },
+       {
+        "runs": [
+         {
+          "t": "水田政策を転換",
+          "size": 18,
+          "bold": true,
+          "color": {
+           "theme": "dark2",
+           "b": 0.0
+          }
+         }
+        ],
+        "align": null,
+        "space_before": 4,
+        "bullet": false
+       },
+       {
+        "runs": [
+         {
+          "t": "米・麦・大豆・国産飼料の作物ごとの生産性向上を支援",
+          "size": 16,
+          "bold": false,
+          "color": {
+           "theme": "dark2",
+           "b": 0.35
+          }
+         }
+        ],
+        "align": null,
+        "space_before": 6,
+        "bullet": false
+       }
+      ],
+      "align": "l",
+      "anchor": "t",
+      "inset": [
+       14,
+       22,
+       14,
+       14
+      ]
+     }
+    }
+   ],
+   "notes": ""
+  },
+  {
+   "layout": "Title Only",
+   "ph": {
+    "title": "AI・半導体への支援",
+    "subtitle": null
+   },
+   "items": [
+    {
+     "k": "shape",
+     "shape": "rect",
+     "x": 64.08,
+     "y": 106.08,
+     "w": 832.32,
+     "h": 47.400000000000006,
+     "fill": {
+      "theme": "accent1",
+      "b": 0.85
+     },
+     "line": null,
+     "lw": 0.75,
+     "radius": 0.06,
+     "dash": false,
+     "name": "lead",
+     "text": {
+      "paras": [
+       {
+        "runs": [
+         {
+          "t": "10年で50兆円超の官民投資を引き出し、160兆円の経済波及効果を狙う",
+          "size": 18,
+          "bold": true,
+          "color": {
+           "theme": "dark2",
+           "b": 0.0
+          }
+         }
+        ],
+        "align": null,
+        "space_before": 0,
+        "bullet": false
+       }
+      ],
+      "align": "l",
+      "anchor": "m",
+      "inset": [
+       20,
+       4,
+       14,
+       4
+      ]
+     }
+    },
+    {
+     "k": "shape",
+     "shape": "rect",
+     "x": 64.08,
+     "y": 186.21900000000002,
+     "w": 394.16,
+     "h": 40,
+     "fill": {
+      "theme": "dark2",
+      "b": 0.45
+     },
+     "line": null,
+     "lw": 0.75,
+     "radius": 0.06,
+     "dash": false,
+     "name": "left-head",
+     "text": {
+      "paras": [
+       {
+        "runs": [
+         {
+          "t": "AI",
+          "size": 16,
+          "bold": true,
+          "color": {
+           "theme": "light1",
+           "b": 0.0
+          }
+         }
+        ],
+        "align": null,
+        "space_before": 0,
+        "bullet": false
+       }
+      ],
+      "align": "l",
+      "anchor": "m",
+      "inset": [
+       14,
+       0,
+       14,
+       0
+      ]
+     }
+    },
+    {
+     "k": "shape",
+     "shape": "rect",
+     "x": 64.08,
+     "y": 226.21900000000002,
+     "w": 394.16,
+     "h": 170.5,
+     "fill": {
+      "theme": "light2",
+      "b": 0.0
+     },
+     "line": null,
+     "lw": 0.75,
+     "radius": 0.06,
+     "dash": false,
+     "name": "left-body",
+     "text": {
+      "paras": [
+       {
+        "runs": [
+         {
+          "t": "研究開発・活用を支援",
+          "size": 17,
+          "bold": false,
+          "color": {
+           "theme": "dark2",
+           "b": 0.0
+          }
+         }
+        ],
+        "align": null,
+        "space_before": 0,
+        "bullet": true
+       },
+       {
+        "runs": [
+         {
+          "t": "人材の育成・確保",
+          "size": 17,
+          "bold": false,
+          "color": {
+           "theme": "dark2",
+           "b": 0.0
+          }
+         }
+        ],
+        "align": null,
+        "space_before": 8,
+        "bullet": true
+       },
+       {
+        "runs": [
+         {
+          "t": "モデルに含まれるバイアスを防止",
+          "size": 17,
+          "bold": false,
+          "color": {
+           "theme": "dark2",
+           "b": 0.0
+          }
+         }
+        ],
+        "align": null,
+        "space_before": 8,
+        "bullet": true
+       },
+       {
+        "runs": [
+         {
+          "t": "将来像：画像診断での早期発見、個人に合った教材",
+          "size": 17,
+          "bold": false,
+          "color": {
+           "theme": "dark2",
+           "b": 0.0
+          }
+         }
+        ],
+        "align": null,
+        "space_before": 8,
+        "bullet": true
+       }
+      ],
+      "align": "l",
+      "anchor": "t",
+      "inset": [
+       14,
+       14,
+       14,
+       14
+      ]
+     }
+    },
+    {
+     "k": "shape",
+     "shape": "rect",
+     "x": 502.24,
+     "y": 186.21900000000002,
+     "w": 394.16,
+     "h": 40,
+     "fill": {
+      "theme": "accent1",
+      "b": 0.0
+     },
+     "line": null,
+     "lw": 0.75,
+     "radius": 0.06,
+     "dash": false,
+     "name": "right-head",
+     "text": {
+      "paras": [
+       {
+        "runs": [
+         {
+          "t": "半導体",
+          "size": 16,
+          "bold": true,
+          "color": {
+           "theme": "light1",
+           "b": 0.0
+          }
+         }
+        ],
+        "align": null,
+        "space_before": 0,
+        "bullet": false
+       }
+      ],
+      "align": "l",
+      "anchor": "m",
+      "inset": [
+       14,
+       0,
+       14,
+       0
+      ]
+     }
+    },
+    {
+     "k": "shape",
+     "shape": "rect",
+     "x": 502.24,
+     "y": 226.21900000000002,
+     "w": 394.16,
+     "h": 170.5,
+     "fill": {
+      "theme": "accent1",
+      "b": 0.85
+     },
+     "line": null,
+     "lw": 0.75,
+     "radius": 0.06,
+     "dash": false,
+     "name": "right-body",
+     "text": {
+      "paras": [
+       {
+        "runs": [
+         {
+          "t": "先端半導体への設備投資を支援",
+          "size": 17,
+          "bold": false,
+          "color": {
+           "theme": "dark2",
+           "b": 0.0
+          }
+         }
+        ],
+        "align": null,
+        "space_before": 0,
+        "bullet": true
+       },
+       {
+        "runs": [
+         {
+          "t": "次世代半導体の研究開発を支援",
+          "size": 17,
+          "bold": false,
+          "color": {
+           "theme": "dark2",
+           "b": 0.0
+          }
+         }
+        ],
+        "align": null,
+        "space_before": 8,
+        "bullet": true
+       },
+       {
+        "runs": [
+         {
+          "t": "TSMC熊本：最大約1.2兆円を支援決定",
+          "size": 17,
+          "bold": false,
+          "color": {
+           "theme": "dark2",
+           "b": 0.0
+          }
+         }
+        ],
+        "align": null,
+        "space_before": 8,
+        "bullet": true
+       },
+       {
+        "runs": [
+         {
+          "t": "ラピダス北海道：最大約1.7兆円を支援決定",
+          "size": 17,
+          "bold": false,
+          "color": {
+           "theme": "dark2",
+           "b": 0.0
+          }
+         }
+        ],
+        "align": null,
+        "space_before": 8,
+        "bullet": true
+       }
+      ],
+      "align": "l",
+      "anchor": "t",
+      "inset": [
+       14,
+       14,
+       14,
+       14
+      ]
+     }
+    },
+    {
+     "k": "shape",
+     "shape": "chevron",
+     "x": 468.24,
+     "y": 297.46900000000005,
+     "w": 24,
+     "h": 28,
+     "fill": {
+      "theme": "accent1",
+      "b": 0.0
+     },
+     "line": null,
+     "lw": 0.75,
+     "radius": 0.06,
+     "dash": false,
+     "name": "compare-arrow",
+     "text": {
+      "paras": [],
+      "align": "l",
+      "anchor": "t",
+      "inset": [
+       0,
+       0,
+       0,
+       0
+      ]
+     }
+    }
+   ],
+   "notes": ""
+  },
+  {
+   "layout": "Title Only",
+   "ph": {
+    "title": "防災：司令塔の新設とデジタル化",
+    "subtitle": null
+   },
+   "items": [
+    {
+     "k": "shape",
+     "shape": "rect",
+     "x": 64.08,
+     "y": 106.08,
+     "w": 832.32,
+     "h": 47.400000000000006,
+     "fill": {
+      "theme": "accent1",
+      "b": 0.85
+     },
+     "line": null,
+     "lw": 0.75,
+     "radius": 0.06,
+     "dash": false,
+     "name": "lead",
+     "text": {
+      "paras": [
+       {
+        "runs": [
+         {
+          "t": "防災庁を令和8年度中に設置し、防災DXで災害対応を速く・確実にする",
+          "size": 18,
+          "bold": true,
+          "color": {
+           "theme": "dark2",
+           "b": 0.0
+          }
+         }
+        ],
+        "align": null,
+        "space_before": 0,
+        "bullet": false
+       }
+      ],
+      "align": "l",
+      "anchor": "m",
+      "inset": [
+       20,
+       4,
+       14,
+       4
+      ]
+     }
+    },
+    {
+     "k": "shape",
+     "shape": "rect",
+     "x": 64.08,
+     "y": 208.383,
+     "w": 265.44,
+     "h": 185.75000000000003,
+     "fill": {
+      "theme": "light2",
+      "b": 0.0
+     },
+     "line": null,
+     "lw": 0.75,
+     "radius": 0.06,
+     "dash": false,
+     "name": "card1",
+     "text": {
+      "paras": [
+       {
+        "runs": [
+         {
+          "t": "01",
+          "size": 12,
+          "bold": true,
+          "color": {
+           "theme": "accent1",
+           "b": 0.0
+          }
+         }
+        ],
+        "align": null,
+        "space_before": 0,
+        "bullet": false
+       },
+       {
+        "runs": [
+         {
+          "t": "避難生活の環境改善",
+          "size": 18,
+          "bold": true,
+          "color": {
+           "theme": "dark2",
+           "b": 0.0
+          }
+         }
+        ],
+        "align": null,
+        "space_before": 4,
+        "bullet": false
+       },
+       {
+        "runs": [
+         {
+          "t": "トイレ・パーティションの備蓄。災害対応車両をデータベース化して迅速に支援",
+          "size": 16,
+          "bold": false,
+          "color": {
+           "theme": "dark2",
+           "b": 0.35
+          }
+         }
+        ],
+        "align": null,
+        "space_before": 6,
+        "bullet": false
+       }
+      ],
+      "align": "l",
+      "anchor": "t",
+      "inset": [
+       14,
+       22,
+       14,
+       14
+      ]
+     }
+    },
+    {
+     "k": "shape",
+     "shape": "rect",
+     "x": 347.52,
+     "y": 208.383,
+     "w": 265.44,
+     "h": 185.75000000000003,
+     "fill": {
+      "theme": "light2",
+      "b": 0.0
+     },
+     "line": null,
+     "lw": 0.75,
+     "radius": 0.06,
+     "dash": false,
+     "name": "card2",
+     "text": {
+      "paras": [
+       {
+        "runs": [
+         {
+          "t": "02",
+          "size": 12,
+          "bold": true,
+          "color": {
+           "theme": "accent1",
+           "b": 0.0
+          }
+         }
+        ],
+        "align": null,
+        "space_before": 0,
+        "bullet": false
+       },
+       {
+        "runs": [
+         {
+          "t": "地域の防災力強化",
+          "size": 18,
+          "bold": true,
+          "color": {
+           "theme": "dark2",
+           "b": 0.0
+          }
+         }
+        ],
+        "align": null,
+        "space_before": 4,
+        "bullet": false
+       },
+       {
+        "runs": [
+         {
+          "t": "被災者支援団体の活動環境を整備。地域の防災拠点を形成",
+          "size": 16,
+          "bold": false,
+          "color": {
+           "theme": "dark2",
+           "b": 0.35
+          }
+         }
+        ],
+        "align": null,
+        "space_before": 6,
+        "bullet": false
+       }
+      ],
+      "align": "l",
+      "anchor": "t",
+      "inset": [
+       14,
+       22,
+       14,
+       14
+      ]
+     }
+    },
+    {
+     "k": "shape",
+     "shape": "rect",
+     "x": 630.96,
+     "y": 208.383,
+     "w": 265.44,
+     "h": 185.75000000000003,
+     "fill": {
+      "theme": "light2",
+      "b": 0.0
+     },
+     "line": null,
+     "lw": 0.75,
+     "radius": 0.06,
+     "dash": false,
+     "name": "card3",
+     "text": {
+      "paras": [
+       {
+        "runs": [
+         {
+          "t": "03",
+          "size": 12,
+          "bold": true,
+          "color": {
+           "theme": "accent1",
+           "b": 0.0
+          }
+         }
+        ],
+        "align": null,
+        "space_before": 0,
+        "bullet": false
+       },
+       {
+        "runs": [
+         {
+          "t": "防災DX・研究開発",
+          "size": 18,
+          "bold": true,
+          "color": {
+           "theme": "dark2",
+           "b": 0.0
+          }
+         }
+        ],
+        "align": null,
+        "space_before": 4,
+        "bullet": false
+       },
+       {
+        "runs": [
+         {
+          "t": "SOBO-WEB（情報を一元共有するシステム）を中核にAI・民間アプリと連携",
+          "size": 16,
+          "bold": false,
+          "color": {
+           "theme": "dark2",
+           "b": 0.35
+          }
+         }
+        ],
+        "align": null,
+        "space_before": 6,
+        "bullet": false
+       }
+      ],
+      "align": "l",
+      "anchor": "t",
+      "inset": [
+       14,
+       22,
+       14,
+       14
+      ]
+     }
+    }
+   ],
+   "notes": ""
+  },
+  {
+   "layout": "Title Only",
+   "ph": {
+    "title": "宇宙政策",
+    "subtitle": null
+   },
+   "items": [
+    {
+     "k": "shape",
+     "shape": "rect",
+     "x": 64.08,
+     "y": 106.08,
+     "w": 832.32,
+     "h": 47.400000000000006,
+     "fill": {
+      "theme": "accent1",
+      "b": 0.85
+     },
+     "line": null,
+     "lw": 0.75,
+     "radius": 0.06,
+     "dash": false,
+     "name": "lead",
+     "text": {
+      "paras": [
+       {
+        "runs": [
+         {
+          "t": "世界の打上げは急増中。日本は年5件から30件へ増やし、宇宙を成長産業にする",
+          "size": 18,
+          "bold": true,
+          "color": {
+           "theme": "dark2",
+           "b": 0.0
+          }
+         }
+        ],
+        "align": null,
+        "space_before": 0,
+        "bullet": false
+       }
+      ],
+      "align": "l",
+      "anchor": "m",
+      "inset": [
+       20,
+       4,
+       14,
+       4
+      ]
+     }
+    },
+    {
+     "k": "shape",
+     "shape": "rect",
+     "x": 64.08,
+     "y": 171.48000000000002,
+     "w": 482.74559999999997,
+     "h": 308.76,
+     "fill": {
+      "theme": "light2",
+      "b": 0.0
+     },
+     "line": null,
+     "lw": 0.75,
+     "radius": 0.06,
+     "dash": false,
+     "name": "bars-panel",
+     "text": {
+      "paras": [],
+      "align": "l",
+      "anchor": "t",
+      "inset": [
+       14,
+       14,
+       14,
+       14
+      ]
+     }
+    },
+    {
+     "k": "text",
+     "shape": "rect",
+     "x": 78.08,
+     "y": 181.48000000000002,
+     "w": 454.74559999999997,
+     "h": 21.6,
+     "fill": null,
+     "line": null,
+     "lw": 0.75,
+     "radius": 0.06,
+     "dash": false,
+     "name": "bars-title",
+     "text": {
+      "paras": [
+       {
+        "runs": [
+         {
+          "t": "世界のロケット打上げ回数（回）",
+          "size": 12,
+          "bold": true,
+          "color": {
+           "theme": "dark2",
+           "b": 0.35
+          }
+         }
+        ],
+        "align": null,
+        "space_before": 0,
+        "bullet": false
+       }
+      ],
+      "align": "l",
+      "anchor": "t",
+      "inset": [
+       0,
+       0,
+       0,
+       0
+      ]
+     }
+    },
+    {
+     "k": "shape",
+     "shape": "rect",
+     "x": 78.08,
+     "y": 370.1818181818182,
+     "w": 142.2485333333333,
+     "h": 84.05818181818182,
+     "fill": {
+      "theme": "accent1",
+      "b": 0.6
+     },
+     "line": null,
+     "lw": 0.75,
+     "radius": 0.06,
+     "dash": false,
+     "name": "bar1",
+     "text": {
+      "paras": [],
+      "align": "l",
+      "anchor": "t",
+      "inset": [
+       14,
+       14,
+       14,
+       14
+      ]
+     }
+    },
+    {
+     "k": "text",
+     "shape": "rect",
+     "x": 72.08,
+     "y": 348.1818181818182,
+     "w": 154.2485333333333,
+     "h": 20,
+     "fill": null,
+     "line": null,
+     "lw": 0.75,
+     "radius": 0.06,
+     "dash": false,
+     "name": "bar1-v",
+     "text": {
+      "paras": [
+       {
+        "runs": [
+         {
+          "t": "92",
+          "size": 13,
+          "bold": true,
+          "color": {
+           "theme": "dark2",
+           "b": 0.35
+          }
+         }
+        ],
+        "align": "c",
+        "space_before": 0,
+        "bullet": false
+       }
+      ],
+      "align": "c",
+      "anchor": "t",
+      "inset": [
+       0,
+       0,
+       0,
+       0
+      ]
+     }
+    },
+    {
+     "k": "text",
+     "shape": "rect",
+     "x": 72.08,
+     "y": 458.24,
+     "w": 154.2485333333333,
+     "h": 18,
+     "fill": null,
+     "line": null,
+     "lw": 0.75,
+     "radius": 0.06,
+     "dash": false,
+     "name": "bar1-l",
+     "text": {
+      "paras": [
+       {
+        "runs": [
+         {
+          "t": "2014年",
+          "size": 12,
+          "bold": false,
+          "color": {
+           "theme": "dark2",
+           "b": 0.35
+          }
+         }
+        ],
+        "align": "c",
+        "space_before": 0,
+        "bullet": false
+       }
+      ],
+      "align": "c",
+      "anchor": "t",
+      "inset": [
+       0,
+       0,
+       0,
+       0
+      ]
+     }
+    },
+    {
+     "k": "shape",
+     "shape": "rect",
+     "x": 234.32853333333333,
+     "y": 365.61343873517785,
+     "w": 142.2485333333333,
+     "h": 88.62656126482213,
+     "fill": {
+      "theme": "accent1",
+      "b": 0.6
+     },
+     "line": null,
+     "lw": 0.75,
+     "radius": 0.06,
+     "dash": false,
+     "name": "bar2",
+     "text": {
+      "paras": [],
+      "align": "l",
+      "anchor": "t",
+      "inset": [
+       14,
+       14,
+       14,
+       14
+      ]
+     }
+    },
+    {
+     "k": "text",
+     "shape": "rect",
+     "x": 228.32853333333333,
+     "y": 343.61343873517785,
+     "w": 154.2485333333333,
+     "h": 20,
+     "fill": null,
+     "line": null,
+     "lw": 0.75,
+     "radius": 0.06,
+     "dash": false,
+     "name": "bar2-v",
+     "text": {
+      "paras": [
+       {
+        "runs": [
+         {
+          "t": "97",
+          "size": 13,
+          "bold": true,
+          "color": {
+           "theme": "dark2",
+           "b": 0.35
+          }
+         }
+        ],
+        "align": "c",
+        "space_before": 0,
+        "bullet": false
+       }
+      ],
+      "align": "c",
+      "anchor": "t",
+      "inset": [
+       0,
+       0,
+       0,
+       0
+      ]
+     }
+    },
+    {
+     "k": "text",
+     "shape": "rect",
+     "x": 228.32853333333333,
+     "y": 458.24,
+     "w": 154.2485333333333,
+     "h": 18,
+     "fill": null,
+     "line": null,
+     "lw": 0.75,
+     "radius": 0.06,
+     "dash": false,
+     "name": "bar2-l",
+     "text": {
+      "paras": [
+       {
+        "runs": [
+         {
+          "t": "2019年",
+          "size": 12,
+          "bold": false,
+          "color": {
+           "theme": "dark2",
+           "b": 0.35
+          }
+         }
+        ],
+        "align": "c",
+        "space_before": 0,
+        "bullet": false
+       }
+      ],
+      "align": "c",
+      "anchor": "t",
+      "inset": [
+       0,
+       0,
+       0,
+       0
+      ]
+     }
+    },
+    {
+     "k": "shape",
+     "shape": "rect",
+     "x": 390.5770666666666,
+     "y": 223.08,
+     "w": 142.2485333333333,
+     "h": 231.16,
+     "fill": {
+      "theme": "accent1",
+      "b": 0.0
+     },
+     "line": null,
+     "lw": 0.75,
+     "radius": 0.06,
+     "dash": false,
+     "name": "bar3",
+     "text": {
+      "paras": [],
+      "align": "l",
+      "anchor": "t",
+      "inset": [
+       14,
+       14,
+       14,
+       14
+      ]
+     }
+    },
+    {
+     "k": "text",
+     "shape": "rect",
+     "x": 384.5770666666666,
+     "y": 201.08,
+     "w": 154.2485333333333,
+     "h": 20,
+     "fill": null,
+     "line": null,
+     "lw": 0.75,
+     "radius": 0.06,
+     "dash": false,
+     "name": "bar3-v",
+     "text": {
+      "paras": [
+       {
+        "runs": [
+         {
+          "t": "253",
+          "size": 13,
+          "bold": true,
+          "color": {
+           "theme": "dark2",
+           "b": 0.0
+          }
+         }
+        ],
+        "align": "c",
+        "space_before": 0,
+        "bullet": false
+       }
+      ],
+      "align": "c",
+      "anchor": "t",
+      "inset": [
+       0,
+       0,
+       0,
+       0
+      ]
+     }
+    },
+    {
+     "k": "text",
+     "shape": "rect",
+     "x": 384.5770666666666,
+     "y": 458.24,
+     "w": 154.2485333333333,
+     "h": 18,
+     "fill": null,
+     "line": null,
+     "lw": 0.75,
+     "radius": 0.06,
+     "dash": false,
+     "name": "bar3-l",
+     "text": {
+      "paras": [
+       {
+        "runs": [
+         {
+          "t": "2024年",
+          "size": 12,
+          "bold": false,
+          "color": {
+           "theme": "dark2",
+           "b": 0.35
+          }
+         }
+        ],
+        "align": "c",
+        "space_before": 0,
+        "bullet": false
+       }
+      ],
+      "align": "c",
+      "anchor": "t",
+      "inset": [
+       0,
+       0,
+       0,
+       0
+      ]
+     }
+    },
+    {
+     "k": "shape",
+     "shape": "rect",
+     "x": 564.8256,
+     "y": 171.48000000000002,
+     "w": 331.5744000000001,
+     "h": 145.38,
+     "fill": {
+      "theme": "accent1",
+      "b": 0.85
+     },
+     "line": null,
+     "lw": 0.75,
+     "radius": 0.06,
+     "dash": false,
+     "name": "aside1",
+     "text": {
+      "paras": [
+       {
+        "runs": [
+         {
+          "t": "日本 5件 → 30件/年",
+          "size": 18,
+          "bold": true,
+          "color": {
+           "theme": "dark2",
+           "b": 0.0
+          }
+         }
+        ],
+        "align": null,
+        "space_before": 0,
+        "bullet": false
+       },
+       {
+        "runs": [
+         {
+          "t": "2024年から2030年代前半へ",
+          "size": 16,
+          "bold": false,
+          "color": {
+           "theme": "dark2",
+           "b": 0.35
+          }
+         }
+        ],
+        "align": null,
+        "space_before": 4,
+        "bullet": false
+       }
+      ],
+      "align": "l",
+      "anchor": "m",
+      "inset": [
+       20,
+       14,
+       14,
+       14
+      ]
+     }
+    },
+    {
+     "k": "shape",
+     "shape": "rect",
+     "x": 564.8256,
+     "y": 334.86,
+     "w": 331.5744000000001,
+     "h": 145.38,
+     "fill": {
+      "theme": "accent1",
+      "b": 0.85
+     },
+     "line": null,
+     "lw": 0.75,
+     "radius": 0.06,
+     "dash": false,
+     "name": "aside2",
+     "text": {
+      "paras": [
+       {
+        "runs": [
+         {
+          "t": "市場 4兆円 → 8兆円",
+          "size": 18,
+          "bold": true,
+          "color": {
+           "theme": "dark2",
+           "b": 0.0
+          }
+         }
+        ],
+        "align": null,
+        "space_before": 0,
+        "bullet": false
+       },
+       {
+        "runs": [
+         {
+          "t": "2020年から2030年代早期へ",
+          "size": 16,
+          "bold": false,
+          "color": {
+           "theme": "dark2",
+           "b": 0.35
+          }
+         }
+        ],
+        "align": null,
+        "space_before": 4,
+        "bullet": false
+       }
+      ],
+      "align": "l",
+      "anchor": "m",
+      "inset": [
+       20,
+       14,
+       14,
+       14
+      ]
+     }
+    }
+   ],
+   "notes": ""
+  },
+  {
+   "layout": "Title Only",
+   "ph": {
+    "title": "海洋政策",
+    "subtitle": null
+   },
+   "items": [
+    {
+     "k": "shape",
+     "shape": "rect",
+     "x": 64.08,
+     "y": 106.08,
+     "w": 832.32,
+     "h": 47.400000000000006,
+     "fill": {
+      "theme": "accent1",
+      "b": 0.85
+     },
+     "line": null,
+     "lw": 0.75,
+     "radius": 0.06,
+     "dash": false,
+     "name": "lead",
+     "text": {
+      "paras": [
+       {
+        "runs": [
+         {
+          "t": "探査ロボット（AUV）とレアアースで、海から資源と技術を取りにいく",
+          "size": 18,
+          "bold": true,
+          "color": {
+           "theme": "dark2",
+           "b": 0.0
+          }
+         }
+        ],
+        "align": null,
+        "space_before": 0,
+        "bullet": false
+       }
+      ],
+      "align": "l",
+      "anchor": "m",
+      "inset": [
+       20,
+       4,
+       14,
+       4
+      ]
+     }
+    },
+    {
+     "k": "shape",
+     "shape": "rect",
+     "x": 64.08,
+     "y": 190.734,
+     "w": 394.16,
+     "h": 40,
+     "fill": {
+      "theme": "dark2",
+      "b": 0.45
+     },
+     "line": null,
+     "lw": 0.75,
+     "radius": 0.06,
+     "dash": false,
+     "name": "left-head",
+     "text": {
+      "paras": [
+       {
+        "runs": [
+         {
+          "t": "取組",
+          "size": 16,
+          "bold": true,
+          "color": {
+           "theme": "light1",
+           "b": 0.0
+          }
+         }
+        ],
+        "align": null,
+        "space_before": 0,
+        "bullet": false
+       }
+      ],
+      "align": "l",
+      "anchor": "m",
+      "inset": [
+       14,
+       0,
+       14,
+       0
+      ]
+     }
+    },
+    {
+     "k": "shape",
+     "shape": "rect",
+     "x": 64.08,
+     "y": 230.734,
+     "w": 394.16,
+     "h": 140.4,
+     "fill": {
+      "theme": "light2",
+      "b": 0.0
+     },
+     "line": null,
+     "lw": 0.75,
+     "radius": 0.06,
+     "dash": false,
+     "name": "left-body",
+     "text": {
+      "paras": [
+       {
+        "runs": [
+         {
+          "t": "洋上風力などでAUVの利用可能性を調査",
+          "size": 17,
+          "bold": false,
+          "color": {
+           "theme": "dark2",
+           "b": 0.0
+          }
+         }
+        ],
+        "align": null,
+        "space_before": 0,
+        "bullet": true
+       },
+       {
+        "runs": [
+         {
+          "t": "南鳥島沖の深海6,000mでレアアース生産の研究開発",
+          "size": 17,
+          "bold": false,
+          "color": {
+           "theme": "dark2",
+           "b": 0.0
+          }
+         }
+        ],
+        "align": null,
+        "space_before": 8,
+        "bullet": true
+       },
+       {
+        "runs": [
+         {
+          "t": "北極域研究船「みらいⅡ」の建造・就航",
+          "size": 17,
+          "bold": false,
+          "color": {
+           "theme": "dark2",
+           "b": 0.0
+          }
+         }
+        ],
+        "align": null,
+        "space_before": 8,
+        "bullet": true
+       }
+      ],
+      "align": "l",
+      "anchor": "t",
+      "inset": [
+       14,
+       14,
+       14,
+       14
+      ]
+     }
+    },
+    {
+     "k": "shape",
+     "shape": "rect",
+     "x": 502.24,
+     "y": 190.734,
+     "w": 394.16,
+     "h": 40,
+     "fill": {
+      "theme": "accent1",
+      "b": 0.0
+     },
+     "line": null,
+     "lw": 0.75,
+     "radius": 0.06,
+     "dash": false,
+     "name": "right-head",
+     "text": {
+      "paras": [
+       {
+        "runs": [
+         {
+          "t": "目指す将来像（2030年度まで）",
+          "size": 16,
+          "bold": true,
+          "color": {
+           "theme": "light1",
+           "b": 0.0
+          }
+         }
+        ],
+        "align": null,
+        "space_before": 0,
+        "bullet": false
+       }
+      ],
+      "align": "l",
+      "anchor": "m",
+      "inset": [
+       14,
+       0,
+       14,
+       0
+      ]
+     }
+    },
+    {
+     "k": "shape",
+     "shape": "rect",
+     "x": 502.24,
+     "y": 230.734,
+     "w": 394.16,
+     "h": 140.4,
+     "fill": {
+      "theme": "accent1",
+      "b": 0.85
+     },
+     "line": null,
+     "lw": 0.75,
+     "radius": 0.06,
+     "dash": false,
+     "name": "right-body",
+     "text": {
+      "paras": [
+       {
+        "runs": [
+         {
+          "t": "AUVの国内生産・海外展開",
+          "size": 17,
+          "bold": false,
+          "color": {
+           "theme": "dark2",
+           "b": 0.0
+          }
+         }
+        ],
+        "align": null,
+        "space_before": 0,
+        "bullet": true
+       },
+       {
+        "runs": [
+         {
+          "t": "レアアースの国内生産で海外依存を下げる",
+          "size": 17,
+          "bold": false,
+          "color": {
+           "theme": "dark2",
+           "b": 0.0
+          }
+         }
+        ],
+        "align": null,
+        "space_before": 8,
+        "bullet": true
+       },
+       {
+        "runs": [
+         {
+          "t": "「みらいⅡ」で北極域研究を加速",
+          "size": 17,
+          "bold": false,
+          "color": {
+           "theme": "dark2",
+           "b": 0.0
+          }
+         }
+        ],
+        "align": null,
+        "space_before": 8,
+        "bullet": true
+       }
+      ],
+      "align": "l",
+      "anchor": "t",
+      "inset": [
+       14,
+       14,
+       14,
+       14
+      ]
+     }
+    },
+    {
+     "k": "shape",
+     "shape": "chevron",
+     "x": 468.24,
+     "y": 286.934,
+     "w": 24,
+     "h": 28,
+     "fill": {
+      "theme": "accent1",
+      "b": 0.0
+     },
+     "line": null,
+     "lw": 0.75,
+     "radius": 0.06,
+     "dash": false,
+     "name": "compare-arrow",
+     "text": {
+      "paras": [],
+      "align": "l",
+      "anchor": "t",
+      "inset": [
+       0,
+       0,
+       0,
+       0
+      ]
+     }
+    }
+   ],
+   "notes": ""
+  },
+  {
+   "layout": "Title Only",
+   "ph": {
+    "title": "スタートアップ支援",
+    "subtitle": null
+   },
+   "items": [
+    {
+     "k": "shape",
+     "shape": "rect",
+     "x": 64.08,
+     "y": 106.08,
+     "w": 832.32,
+     "h": 47.400000000000006,
+     "fill": {
+      "theme": "accent1",
+      "b": 0.85
+     },
+     "line": null,
+     "lw": 0.75,
+     "radius": 0.06,
+     "dash": false,
+     "name": "lead",
+     "text": {
+      "paras": [
+       {
+        "runs": [
+         {
+          "t": "拠点都市を8から13に広げ、大学・高専発の起業を後押しする",
+          "size": 18,
+          "bold": true,
+          "color": {
+           "theme": "dark2",
+           "b": 0.0
+          }
+         }
+        ],
+        "align": null,
+        "space_before": 0,
+        "bullet": false
+       }
+      ],
+      "align": "l",
+      "anchor": "m",
+      "inset": [
+       20,
+       4,
+       14,
+       4
+      ]
+     }
+    },
+    {
+     "k": "text",
+     "shape": "rect",
+     "x": 64.08,
+     "y": 464.64,
+     "w": 832.32,
+     "h": 15.600000000000001,
+     "fill": null,
+     "line": null,
+     "lw": 0.75,
+     "radius": 0.06,
+     "dash": false,
+     "name": "note",
+     "text": {
+      "paras": [
+       {
+        "runs": [
+         {
+          "t": "高専発の例：産業用AIカメラ（長岡高専）、点字⇄文書の翻訳AI（東京高専）、送電線点検ロボット（香川高専）など",
+          "size": 12,
+          "bold": false,
+          "color": {
+           "theme": "dark2",
+           "b": 0.35
+          }
+         }
+        ],
+        "align": null,
+        "space_before": 0,
+        "bullet": false
+       }
+      ],
+      "align": "l",
+      "anchor": "t",
+      "inset": [
+       0,
+       0,
+       0,
+       0
+      ]
+     }
+    },
+    {
+     "k": "shape",
+     "shape": "rect",
+     "x": 64.08,
+     "y": 220.488,
+     "w": 265.44,
+     "h": 121.80000000000001,
+     "fill": {
+      "theme": "light2",
+      "b": 0.0
+     },
+     "line": null,
+     "lw": 0.75,
+     "radius": 0.06,
+     "dash": false,
+     "name": "kpi1",
+     "text": {
+      "paras": [
+       {
+        "runs": [
+         {
+          "t": "8",
+          "size": 36,
+          "bold": true,
+          "color": {
+           "theme": "accent1",
+           "b": 0.0
+          }
+         },
+         {
+          "t": " 都市",
+          "size": 16,
+          "bold": true,
+          "color": {
+           "theme": "accent1",
+           "b": 0.0
+          }
+         }
+        ],
+        "align": null,
+        "space_before": 0,
+        "bullet": false
+       },
+       {
+        "runs": [
+         {
+          "t": "グローバル拠点都市",
+          "size": 18,
+          "bold": true,
+          "color": {
+           "theme": "dark2",
+           "b": 0.0
+          }
+         }
+        ],
+        "align": null,
+        "space_before": 2,
+        "bullet": false
+       },
+       {
+        "runs": [
+         {
+          "t": "札幌・北海道／東京圏／関西圏／福岡など",
+          "size": 12,
+          "bold": false,
+          "color": {
+           "theme": "dark2",
+           "b": 0.35
+          }
+         }
+        ],
+        "align": null,
+        "space_before": 6,
+        "bullet": false
+       }
+      ],
+      "align": "l",
+      "anchor": "t",
+      "inset": [
+       18,
+       14,
+       14,
+       14
+      ]
+     }
+    },
+    {
+     "k": "shape",
+     "shape": "rect",
+     "x": 347.52,
+     "y": 220.488,
+     "w": 265.44,
+     "h": 121.80000000000001,
+     "fill": {
+      "theme": "light2",
+      "b": 0.0
+     },
+     "line": null,
+     "lw": 0.75,
+     "radius": 0.06,
+     "dash": false,
+     "name": "kpi2",
+     "text": {
+      "paras": [
+       {
+        "runs": [
+         {
+          "t": "5",
+          "size": 36,
+          "bold": true,
+          "color": {
+           "theme": "accent1",
+           "b": 0.0
+          }
+         },
+         {
+          "t": " 都市",
+          "size": 16,
+          "bold": true,
+          "color": {
+           "theme": "accent1",
+           "b": 0.0
+          }
+         }
+        ],
+        "align": null,
+        "space_before": 0,
+        "bullet": false
+       },
+       {
+        "runs": [
+         {
+          "t": "NEXTグローバル拠点都市",
+          "size": 18,
+          "bold": true,
+          "color": {
+           "theme": "dark2",
+           "b": 0.0
+          }
+         }
+        ],
+        "align": null,
+        "space_before": 2,
+        "bullet": false
+       },
+       {
+        "runs": [
+         {
+          "t": "北陸／長野×新潟／瀬戸内／熊本／沖縄",
+          "size": 12,
+          "bold": false,
+          "color": {
+           "theme": "dark2",
+           "b": 0.35
+          }
+         }
+        ],
+        "align": null,
+        "space_before": 6,
+        "bullet": false
+       }
+      ],
+      "align": "l",
+      "anchor": "t",
+      "inset": [
+       18,
+       14,
+       14,
+       14
+      ]
+     }
+    },
+    {
+     "k": "shape",
+     "shape": "rect",
+     "x": 630.96,
+     "y": 220.488,
+     "w": 265.44,
+     "h": 121.80000000000001,
+     "fill": {
+      "theme": "light2",
+      "b": 0.0
+     },
+     "line": null,
+     "lw": 0.75,
+     "radius": 0.06,
+     "dash": false,
+     "name": "kpi3",
+     "text": {
+      "paras": [
+       {
+        "runs": [
+         {
+          "t": "13",
+          "size": 36,
+          "bold": true,
+          "color": {
+           "theme": "accent1",
+           "b": 0.0
+          }
+         },
+         {
+          "t": " 都市",
+          "size": 16,
+          "bold": true,
+          "color": {
+           "theme": "accent1",
+           "b": 0.0
+          }
+         }
+        ],
+        "align": null,
+        "space_before": 0,
+        "bullet": false
+       },
+       {
+        "runs": [
+         {
+          "t": "目指す拠点都市数",
+          "size": 18,
+          "bold": true,
+          "color": {
+           "theme": "dark2",
+           "b": 0.0
+          }
+         }
+        ],
+        "align": null,
+        "space_before": 2,
+        "bullet": false
+       },
+       {
+        "runs": [
+         {
+          "t": "現状の8都市から拡大",
+          "size": 12,
+          "bold": false,
+          "color": {
+           "theme": "dark2",
+           "b": 0.35
+          }
+         }
+        ],
+        "align": null,
+        "space_before": 6,
+        "bullet": false
+       }
+      ],
+      "align": "l",
+      "anchor": "t",
+      "inset": [
+       18,
+       14,
+       14,
+       14
+      ]
+     }
+    }
+   ],
+   "notes": ""
+  },
+  {
+   "layout": "Title Only",
+   "ph": {
+    "title": "防犯対策の強化",
+    "subtitle": null
+   },
+   "items": [
+    {
+     "k": "shape",
+     "shape": "rect",
+     "x": 64.08,
+     "y": 106.08,
+     "w": 832.32,
+     "h": 47.400000000000006,
+     "fill": {
+      "theme": "accent1",
+      "b": 0.85
+     },
+     "line": null,
+     "lw": 0.75,
+     "radius": 0.06,
+     "dash": false,
+     "name": "lead",
+     "text": {
+      "paras": [
+       {
+        "runs": [
+         {
+          "t": "SNS悪用の詐欺が急増。2024年の被害額は2,631億円まで拡大した",
+          "size": 18,
+          "bold": true,
+          "color": {
+           "theme": "dark2",
+           "b": 0.0
+          }
+         }
+        ],
+        "align": null,
+        "space_before": 0,
+        "bullet": false
+       }
+      ],
+      "align": "l",
+      "anchor": "m",
+      "inset": [
+       20,
+       4,
+       14,
+       4
+      ]
+     }
+    },
+    {
+     "k": "shape",
+     "shape": "rect",
+     "x": 64.08,
+     "y": 171.48000000000002,
+     "w": 482.74559999999997,
+     "h": 308.76,
+     "fill": {
+      "theme": "light2",
+      "b": 0.0
+     },
+     "line": null,
+     "lw": 0.75,
+     "radius": 0.06,
+     "dash": false,
+     "name": "bars-panel",
+     "text": {
+      "paras": [],
+      "align": "l",
+      "anchor": "t",
+      "inset": [
+       14,
+       14,
+       14,
+       14
+      ]
+     }
+    },
+    {
+     "k": "text",
+     "shape": "rect",
+     "x": 78.08,
+     "y": 181.48000000000002,
+     "w": 454.74559999999997,
+     "h": 21.6,
+     "fill": null,
+     "line": null,
+     "lw": 0.75,
+     "radius": 0.06,
+     "dash": false,
+     "name": "bars-title",
+     "text": {
+      "paras": [
+       {
+        "runs": [
+         {
+          "t": "詐欺等の被害額（億円）",
+          "size": 12,
+          "bold": true,
+          "color": {
+           "theme": "dark2",
+           "b": 0.35
+          }
+         }
+        ],
+        "align": null,
+        "space_before": 0,
+        "bullet": false
+       }
+      ],
+      "align": "l",
+      "anchor": "t",
+      "inset": [
+       0,
+       0,
+       0,
+       0
+      ]
+     }
+    },
+    {
+     "k": "shape",
+     "shape": "rect",
+     "x": 78.08,
+     "y": 400.2060205245154,
+     "w": 64.12426666666666,
+     "h": 54.03397947548461,
+     "fill": {
+      "theme": "accent1",
+      "b": 0.6
+     },
+     "line": null,
+     "lw": 0.75,
+     "radius": 0.06,
+     "dash": false,
+     "name": "bar1",
+     "text": {
+      "paras": [],
+      "align": "l",
+      "anchor": "t",
+      "inset": [
+       14,
+       14,
+       14,
+       14
+      ]
+     }
+    },
+    {
+     "k": "text",
+     "shape": "rect",
+     "x": 72.08,
+     "y": 378.2060205245154,
+     "w": 76.12426666666666,
+     "h": 20,
+     "fill": null,
+     "line": null,
+     "lw": 0.75,
+     "radius": 0.06,
+     "dash": false,
+     "name": "bar1-v",
+     "text": {
+      "paras": [
+       {
+        "runs": [
+         {
+          "t": "615",
+          "size": 13,
+          "bold": true,
+          "color": {
+           "theme": "dark2",
+           "b": 0.35
+          }
+         }
+        ],
+        "align": "c",
+        "space_before": 0,
+        "bullet": false
+       }
+      ],
+      "align": "c",
+      "anchor": "t",
+      "inset": [
+       0,
+       0,
+       0,
+       0
+      ]
+     }
+    },
+    {
+     "k": "text",
+     "shape": "rect",
+     "x": 72.08,
+     "y": 458.24,
+     "w": 76.12426666666666,
+     "h": 18,
+     "fill": null,
+     "line": null,
+     "lw": 0.75,
+     "radius": 0.06,
+     "dash": false,
+     "name": "bar1-l",
+     "text": {
+      "paras": [
+       {
+        "runs": [
+         {
+          "t": "2019",
+          "size": 12,
+          "bold": false,
+          "color": {
+           "theme": "dark2",
+           "b": 0.35
+          }
+         }
+        ],
+        "align": "c",
+        "space_before": 0,
+        "bullet": false
+       }
+      ],
+      "align": "c",
+      "anchor": "t",
+      "inset": [
+       0,
+       0,
+       0,
+       0
+      ]
+     }
+    },
+    {
+     "k": "shape",
+     "shape": "rect",
+     "x": 156.20426666666665,
+     "y": 405.9169289243634,
+     "w": 64.12426666666666,
+     "h": 48.32307107563664,
+     "fill": {
+      "theme": "accent1",
+      "b": 0.6
+     },
+     "line": null,
+     "lw": 0.75,
+     "radius": 0.06,
+     "dash": false,
+     "name": "bar2",
+     "text": {
+      "paras": [],
+      "align": "l",
+      "anchor": "t",
+      "inset": [
+       14,
+       14,
+       14,
+       14
+      ]
+     }
+    },
+    {
+     "k": "text",
+     "shape": "rect",
+     "x": 150.20426666666665,
+     "y": 383.9169289243634,
+     "w": 76.12426666666666,
+     "h": 20,
+     "fill": null,
+     "line": null,
+     "lw": 0.75,
+     "radius": 0.06,
+     "dash": false,
+     "name": "bar2-v",
+     "text": {
+      "paras": [
+       {
+        "runs": [
+         {
+          "t": "550",
+          "size": 13,
+          "bold": true,
+          "color": {
+           "theme": "dark2",
+           "b": 0.35
+          }
+         }
+        ],
+        "align": "c",
+        "space_before": 0,
+        "bullet": false
+       }
+      ],
+      "align": "c",
+      "anchor": "t",
+      "inset": [
+       0,
+       0,
+       0,
+       0
+      ]
+     }
+    },
+    {
+     "k": "text",
+     "shape": "rect",
+     "x": 150.20426666666665,
+     "y": 458.24,
+     "w": 76.12426666666666,
+     "h": 18,
+     "fill": null,
+     "line": null,
+     "lw": 0.75,
+     "radius": 0.06,
+     "dash": false,
+     "name": "bar2-l",
+     "text": {
+      "paras": [
+       {
+        "runs": [
+         {
+          "t": "2020",
+          "size": 12,
+          "bold": false,
+          "color": {
+           "theme": "dark2",
+           "b": 0.35
+          }
+         }
+        ],
+        "align": "c",
+        "space_before": 0,
+        "bullet": false
+       }
+      ],
+      "align": "c",
+      "anchor": "t",
+      "inset": [
+       0,
+       0,
+       0,
+       0
+      ]
+     }
+    },
+    {
+     "k": "shape",
+     "shape": "rect",
+     "x": 234.32853333333333,
+     "y": 399.76671987837324,
+     "w": 64.12426666666666,
+     "h": 54.473280121626765,
+     "fill": {
+      "theme": "accent1",
+      "b": 0.6
+     },
+     "line": null,
+     "lw": 0.75,
+     "radius": 0.06,
+     "dash": false,
+     "name": "bar3",
+     "text": {
+      "paras": [],
+      "align": "l",
+      "anchor": "t",
+      "inset": [
+       14,
+       14,
+       14,
+       14
+      ]
+     }
+    },
+    {
+     "k": "text",
+     "shape": "rect",
+     "x": 228.32853333333333,
+     "y": 377.76671987837324,
+     "w": 76.12426666666666,
+     "h": 20,
+     "fill": null,
+     "line": null,
+     "lw": 0.75,
+     "radius": 0.06,
+     "dash": false,
+     "name": "bar3-v",
+     "text": {
+      "paras": [
+       {
+        "runs": [
+         {
+          "t": "620",
+          "size": 13,
+          "bold": true,
+          "color": {
+           "theme": "dark2",
+           "b": 0.35
+          }
+         }
+        ],
+        "align": "c",
+        "space_before": 0,
+        "bullet": false
+       }
+      ],
+      "align": "c",
+      "anchor": "t",
+      "inset": [
+       0,
+       0,
+       0,
+       0
+      ]
+     }
+    },
+    {
+     "k": "text",
+     "shape": "rect",
+     "x": 228.32853333333333,
+     "y": 458.24,
+     "w": 76.12426666666666,
+     "h": 18,
+     "fill": null,
+     "line": null,
+     "lw": 0.75,
+     "radius": 0.06,
+     "dash": false,
+     "name": "bar3-l",
+     "text": {
+      "paras": [
+       {
+        "runs": [
+         {
+          "t": "2021",
+          "size": 12,
+          "bold": false,
+          "color": {
+           "theme": "dark2",
+           "b": 0.35
+          }
+         }
+        ],
+        "align": "c",
+        "space_before": 0,
+        "bullet": false
+       }
+      ],
+      "align": "c",
+      "anchor": "t",
+      "inset": [
+       0,
+       0,
+       0,
+       0
+      ]
+     }
+    },
+    {
+     "k": "shape",
+     "shape": "rect",
+     "x": 312.45279999999997,
+     "y": 381.9311136450019,
+     "w": 64.12426666666666,
+     "h": 72.3088863549981,
+     "fill": {
+      "theme": "accent1",
+      "b": 0.6
+     },
+     "line": null,
+     "lw": 0.75,
+     "radius": 0.06,
+     "dash": false,
+     "name": "bar4",
+     "text": {
+      "paras": [],
+      "align": "l",
+      "anchor": "t",
+      "inset": [
+       14,
+       14,
+       14,
+       14
+      ]
+     }
+    },
+    {
+     "k": "text",
+     "shape": "rect",
+     "x": 306.45279999999997,
+     "y": 359.9311136450019,
+     "w": 76.12426666666666,
+     "h": 20,
+     "fill": null,
+     "line": null,
+     "lw": 0.75,
+     "radius": 0.06,
+     "dash": false,
+     "name": "bar4-v",
+     "text": {
+      "paras": [
+       {
+        "runs": [
+         {
+          "t": "823",
+          "size": 13,
+          "bold": true,
+          "color": {
+           "theme": "dark2",
+           "b": 0.35
+          }
+         }
+        ],
+        "align": "c",
+        "space_before": 0,
+        "bullet": false
+       }
+      ],
+      "align": "c",
+      "anchor": "t",
+      "inset": [
+       0,
+       0,
+       0,
+       0
+      ]
+     }
+    },
+    {
+     "k": "text",
+     "shape": "rect",
+     "x": 306.45279999999997,
+     "y": 458.24,
+     "w": 76.12426666666666,
+     "h": 18,
+     "fill": null,
+     "line": null,
+     "lw": 0.75,
+     "radius": 0.06,
+     "dash": false,
+     "name": "bar4-l",
+     "text": {
+      "paras": [
+       {
+        "runs": [
+         {
+          "t": "2022",
+          "size": 12,
+          "bold": false,
+          "color": {
+           "theme": "dark2",
+           "b": 0.35
+          }
+         }
+        ],
+        "align": "c",
+        "space_before": 0,
+        "bullet": false
+       }
+      ],
+      "align": "c",
+      "anchor": "t",
+      "inset": [
+       0,
+       0,
+       0,
+       0
+      ]
+     }
+    },
+    {
+     "k": "shape",
+     "shape": "rect",
+     "x": 390.5770666666666,
+     "y": 319.2868415051311,
+     "w": 64.12426666666666,
+     "h": 134.9531584948689,
+     "fill": {
+      "theme": "accent1",
+      "b": 0.6
+     },
+     "line": null,
+     "lw": 0.75,
+     "radius": 0.06,
+     "dash": false,
+     "name": "bar5",
+     "text": {
+      "paras": [],
+      "align": "l",
+      "anchor": "t",
+      "inset": [
+       14,
+       14,
+       14,
+       14
+      ]
+     }
+    },
+    {
+     "k": "text",
+     "shape": "rect",
+     "x": 384.5770666666666,
+     "y": 297.2868415051311,
+     "w": 76.12426666666666,
+     "h": 20,
+     "fill": null,
+     "line": null,
+     "lw": 0.75,
+     "radius": 0.06,
+     "dash": false,
+     "name": "bar5-v",
+     "text": {
+      "paras": [
+       {
+        "runs": [
+         {
+          "t": "1,536",
+          "size": 13,
+          "bold": true,
+          "color": {
+           "theme": "dark2",
+           "b": 0.35
+          }
+         }
+        ],
+        "align": "c",
+        "space_before": 0,
+        "bullet": false
+       }
+      ],
+      "align": "c",
+      "anchor": "t",
+      "inset": [
+       0,
+       0,
+       0,
+       0
+      ]
+     }
+    },
+    {
+     "k": "text",
+     "shape": "rect",
+     "x": 384.5770666666666,
+     "y": 458.24,
+     "w": 76.12426666666666,
+     "h": 18,
+     "fill": null,
+     "line": null,
+     "lw": 0.75,
+     "radius": 0.06,
+     "dash": false,
+     "name": "bar5-l",
+     "text": {
+      "paras": [
+       {
+        "runs": [
+         {
+          "t": "2023",
+          "size": 12,
+          "bold": false,
+          "color": {
+           "theme": "dark2",
+           "b": 0.35
+          }
+         }
+        ],
+        "align": "c",
+        "space_before": 0,
+        "bullet": false
+       }
+      ],
+      "align": "c",
+      "anchor": "t",
+      "inset": [
+       0,
+       0,
+       0,
+       0
+      ]
+     }
+    },
+    {
+     "k": "shape",
+     "shape": "rect",
+     "x": 468.70133333333325,
+     "y": 223.08,
+     "w": 64.12426666666666,
+     "h": 231.16,
+     "fill": {
+      "theme": "accent1",
+      "b": 0.0
+     },
+     "line": null,
+     "lw": 0.75,
+     "radius": 0.06,
+     "dash": false,
+     "name": "bar6",
+     "text": {
+      "paras": [],
+      "align": "l",
+      "anchor": "t",
+      "inset": [
+       14,
+       14,
+       14,
+       14
+      ]
+     }
+    },
+    {
+     "k": "text",
+     "shape": "rect",
+     "x": 462.70133333333325,
+     "y": 201.08,
+     "w": 76.12426666666666,
+     "h": 20,
+     "fill": null,
+     "line": null,
+     "lw": 0.75,
+     "radius": 0.06,
+     "dash": false,
+     "name": "bar6-v",
+     "text": {
+      "paras": [
+       {
+        "runs": [
+         {
+          "t": "2,631",
+          "size": 13,
+          "bold": true,
+          "color": {
+           "theme": "dark2",
+           "b": 0.0
+          }
+         }
+        ],
+        "align": "c",
+        "space_before": 0,
+        "bullet": false
+       }
+      ],
+      "align": "c",
+      "anchor": "t",
+      "inset": [
+       0,
+       0,
+       0,
+       0
+      ]
+     }
+    },
+    {
+     "k": "text",
+     "shape": "rect",
+     "x": 462.70133333333325,
+     "y": 458.24,
+     "w": 76.12426666666666,
+     "h": 18,
+     "fill": null,
+     "line": null,
+     "lw": 0.75,
+     "radius": 0.06,
+     "dash": false,
+     "name": "bar6-l",
+     "text": {
+      "paras": [
+       {
+        "runs": [
+         {
+          "t": "2024",
+          "size": 12,
+          "bold": false,
+          "color": {
+           "theme": "dark2",
+           "b": 0.35
+          }
+         }
+        ],
+        "align": "c",
+        "space_before": 0,
+        "bullet": false
+       }
+      ],
+      "align": "c",
+      "anchor": "t",
+      "inset": [
+       0,
+       0,
+       0,
+       0
+      ]
+     }
+    },
+    {
+     "k": "shape",
+     "shape": "rect",
+     "x": 564.8256,
+     "y": 171.48000000000002,
+     "w": 331.5744000000001,
+     "h": 308.76,
+     "fill": {
+      "theme": "accent1",
+      "b": 0.85
+     },
+     "line": null,
+     "lw": 0.75,
+     "radius": 0.06,
+     "dash": false,
+     "name": "aside1",
+     "text": {
+      "paras": [
+       {
+        "runs": [
+         {
+          "t": "主な取組",
+          "size": 18,
+          "bold": true,
+          "color": {
+           "theme": "dark2",
+           "b": 0.0
+          }
+         }
+        ],
+        "align": null,
+        "space_before": 0,
+        "bullet": false
+       },
+       {
+        "runs": [
+         {
+          "t": "SNS・電話・口座の悪用対策／闇バイト情報の削除／オンライン賭博の取締り／マネロン対策",
+          "size": 16,
+          "bold": false,
+          "color": {
+           "theme": "dark2",
+           "b": 0.35
+          }
+         }
+        ],
+        "align": null,
+        "space_before": 4,
+        "bullet": false
+       }
+      ],
+      "align": "l",
+      "anchor": "m",
+      "inset": [
+       20,
+       14,
+       14,
+       14
+      ]
+     }
+    }
+   ],
+   "notes": ""
+  },
+  {
+   "layout": "Title Only",
+   "ph": {
+    "title": "女性活躍・参画の推進",
+    "subtitle": null
+   },
+   "items": [
+    {
+     "k": "shape",
+     "shape": "rect",
+     "x": 64.08,
+     "y": 106.08,
+     "w": 832.32,
+     "h": 47.400000000000006,
+     "fill": {
+      "theme": "accent1",
+      "b": 0.85
+     },
+     "line": null,
+     "lw": 0.75,
+     "radius": 0.06,
+     "dash": false,
+     "name": "lead",
+     "text": {
+      "paras": [
+       {
+        "runs": [
+         {
+          "t": "日本の女性役員割合は12.6%。意思決定への参画と、その前提の環境整備を進める",
+          "size": 18,
+          "bold": true,
+          "color": {
+           "theme": "dark2",
+           "b": 0.0
+          }
+         }
+        ],
+        "align": null,
+        "space_before": 0,
+        "bullet": false
+       }
+      ],
+      "align": "l",
+      "anchor": "m",
+      "inset": [
+       20,
+       4,
+       14,
+       4
+      ]
+     }
+    },
+    {
+     "k": "shape",
+     "shape": "rect",
+     "x": 64.08,
+     "y": 171.48000000000002,
+     "w": 482.74559999999997,
+     "h": 308.76,
+     "fill": {
+      "theme": "light2",
+      "b": 0.0
+     },
+     "line": null,
+     "lw": 0.75,
+     "radius": 0.06,
+     "dash": false,
+     "name": "bars-panel",
+     "text": {
+      "paras": [],
+      "align": "l",
+      "anchor": "t",
+      "inset": [
+       14,
+       14,
+       14,
+       14
+      ]
+     }
+    },
+    {
+     "k": "text",
+     "shape": "rect",
+     "x": 78.08,
+     "y": 181.48000000000002,
+     "w": 454.74559999999997,
+     "h": 21.6,
+     "fill": null,
+     "line": null,
+     "lw": 0.75,
+     "radius": 0.06,
+     "dash": false,
+     "name": "bars-title",
+     "text": {
+      "paras": [
+       {
+        "runs": [
+         {
+          "t": "女性役員の割合（％）",
+          "size": 12,
+          "bold": true,
+          "color": {
+           "theme": "dark2",
+           "b": 0.35
+          }
+         }
+        ],
+        "align": null,
+        "space_before": 0,
+        "bullet": false
+       }
+      ],
+      "align": "l",
+      "anchor": "t",
+      "inset": [
+       0,
+       0,
+       0,
+       0
+      ]
+     }
+    },
+    {
+     "k": "shape",
+     "shape": "rect",
+     "x": 78.08,
+     "y": 223.08,
+     "w": 79.74911999999999,
+     "h": 231.16,
+     "fill": {
+      "theme": "accent1",
+      "b": 0.6
+     },
+     "line": null,
+     "lw": 0.75,
+     "radius": 0.06,
+     "dash": false,
+     "name": "bar1",
+     "text": {
+      "paras": [],
+      "align": "l",
+      "anchor": "t",
+      "inset": [
+       14,
+       14,
+       14,
+       14
+      ]
+     }
+    },
+    {
+     "k": "text",
+     "shape": "rect",
+     "x": 72.08,
+     "y": 201.08,
+     "w": 91.74911999999999,
+     "h": 20,
+     "fill": null,
+     "line": null,
+     "lw": 0.75,
+     "radius": 0.06,
+     "dash": false,
+     "name": "bar1-v",
+     "text": {
+      "paras": [
+       {
+        "runs": [
+         {
+          "t": "45.3",
+          "size": 13,
+          "bold": true,
+          "color": {
+           "theme": "dark2",
+           "b": 0.35
+          }
+         }
+        ],
+        "align": "c",
+        "space_before": 0,
+        "bullet": false
+       }
+      ],
+      "align": "c",
+      "anchor": "t",
+      "inset": [
+       0,
+       0,
+       0,
+       0
+      ]
+     }
+    },
+    {
+     "k": "text",
+     "shape": "rect",
+     "x": 72.08,
+     "y": 458.24,
+     "w": 91.74911999999999,
+     "h": 18,
+     "fill": null,
+     "line": null,
+     "lw": 0.75,
+     "radius": 0.06,
+     "dash": false,
+     "name": "bar1-l",
+     "text": {
+      "paras": [
+       {
+        "runs": [
+         {
+          "t": "フランス",
+          "size": 12,
+          "bold": false,
+          "color": {
+           "theme": "dark2",
+           "b": 0.35
+          }
+         }
+        ],
+        "align": "c",
+        "space_before": 0,
+        "bullet": false
+       }
+      ],
+      "align": "c",
+      "anchor": "t",
+      "inset": [
+       0,
+       0,
+       0,
+       0
+      ]
+     }
+    },
+    {
+     "k": "shape",
+     "shape": "rect",
+     "x": 171.82912,
+     "y": 302.6847682119205,
+     "w": 79.74911999999999,
+     "h": 151.55523178807945,
+     "fill": {
+      "theme": "accent1",
+      "b": 0.6
+     },
+     "line": null,
+     "lw": 0.75,
+     "radius": 0.06,
+     "dash": false,
+     "name": "bar2",
+     "text": {
+      "paras": [],
+      "align": "l",
+      "anchor": "t",
+      "inset": [
+       14,
+       14,
+       14,
+       14
+      ]
+     }
+    },
+    {
+     "k": "text",
+     "shape": "rect",
+     "x": 165.82912,
+     "y": 280.6847682119205,
+     "w": 91.74911999999999,
+     "h": 20,
+     "fill": null,
+     "line": null,
+     "lw": 0.75,
+     "radius": 0.06,
+     "dash": false,
+     "name": "bar2-v",
+     "text": {
+      "paras": [
+       {
+        "runs": [
+         {
+          "t": "29.7",
+          "size": 13,
+          "bold": true,
+          "color": {
+           "theme": "dark2",
+           "b": 0.35
+          }
+         }
+        ],
+        "align": "c",
+        "space_before": 0,
+        "bullet": false
+       }
+      ],
+      "align": "c",
+      "anchor": "t",
+      "inset": [
+       0,
+       0,
+       0,
+       0
+      ]
+     }
+    },
+    {
+     "k": "text",
+     "shape": "rect",
+     "x": 165.82912,
+     "y": 458.24,
+     "w": 91.74911999999999,
+     "h": 18,
+     "fill": null,
+     "line": null,
+     "lw": 0.75,
+     "radius": 0.06,
+     "dash": false,
+     "name": "bar2-l",
+     "text": {
+      "paras": [
+       {
+        "runs": [
+         {
+          "t": "アメリカ",
+          "size": 12,
+          "bold": false,
+          "color": {
+           "theme": "dark2",
+           "b": 0.35
+          }
+         }
+        ],
+        "align": "c",
+        "space_before": 0,
+        "bullet": false
+       }
+      ],
+      "align": "c",
+      "anchor": "t",
+      "inset": [
+       0,
+       0,
+       0,
+       0
+      ]
+     }
+    },
+    {
+     "k": "shape",
+     "shape": "rect",
+     "x": 265.57824,
+     "y": 383.8203973509934,
+     "w": 79.74911999999999,
+     "h": 70.41960264900663,
+     "fill": {
+      "theme": "accent1",
+      "b": 0.6
+     },
+     "line": null,
+     "lw": 0.75,
+     "radius": 0.06,
+     "dash": false,
+     "name": "bar3",
+     "text": {
+      "paras": [],
+      "align": "l",
+      "anchor": "t",
+      "inset": [
+       14,
+       14,
+       14,
+       14
+      ]
+     }
+    },
+    {
+     "k": "text",
+     "shape": "rect",
+     "x": 259.57824,
+     "y": 361.8203973509934,
+     "w": 91.74911999999999,
+     "h": 20,
+     "fill": null,
+     "line": null,
+     "lw": 0.75,
+     "radius": 0.06,
+     "dash": false,
+     "name": "bar3-v",
+     "text": {
+      "paras": [
+       {
+        "runs": [
+         {
+          "t": "13.8",
+          "size": 13,
+          "bold": true,
+          "color": {
+           "theme": "dark2",
+           "b": 0.35
+          }
+         }
+        ],
+        "align": "c",
+        "space_before": 0,
+        "bullet": false
+       }
+      ],
+      "align": "c",
+      "anchor": "t",
+      "inset": [
+       0,
+       0,
+       0,
+       0
+      ]
+     }
+    },
+    {
+     "k": "text",
+     "shape": "rect",
+     "x": 259.57824,
+     "y": 458.24,
+     "w": 91.74911999999999,
+     "h": 18,
+     "fill": null,
+     "line": null,
+     "lw": 0.75,
+     "radius": 0.06,
+     "dash": false,
+     "name": "bar3-l",
+     "text": {
+      "paras": [
+       {
+        "runs": [
+         {
+          "t": "中国",
+          "size": 12,
+          "bold": false,
+          "color": {
+           "theme": "dark2",
+           "b": 0.35
+          }
+         }
+        ],
+        "align": "c",
+        "space_before": 0,
+        "bullet": false
+       }
+      ],
+      "align": "c",
+      "anchor": "t",
+      "inset": [
+       0,
+       0,
+       0,
+       0
+      ]
+     }
+    },
+    {
+     "k": "shape",
+     "shape": "rect",
+     "x": 359.32735999999994,
+     "y": 389.9438410596027,
+     "w": 79.74911999999999,
+     "h": 64.29615894039735,
+     "fill": {
+      "theme": "accent1",
+      "b": 0.0
+     },
+     "line": null,
+     "lw": 0.75,
+     "radius": 0.06,
+     "dash": false,
+     "name": "bar4",
+     "text": {
+      "paras": [],
+      "align": "l",
+      "anchor": "t",
+      "inset": [
+       14,
+       14,
+       14,
+       14
+      ]
+     }
+    },
+    {
+     "k": "text",
+     "shape": "rect",
+     "x": 353.32735999999994,
+     "y": 367.9438410596027,
+     "w": 91.74911999999999,
+     "h": 20,
+     "fill": null,
+     "line": null,
+     "lw": 0.75,
+     "radius": 0.06,
+     "dash": false,
+     "name": "bar4-v",
+     "text": {
+      "paras": [
+       {
+        "runs": [
+         {
+          "t": "12.6",
+          "size": 13,
+          "bold": true,
+          "color": {
+           "theme": "dark2",
+           "b": 0.0
+          }
+         }
+        ],
+        "align": "c",
+        "space_before": 0,
+        "bullet": false
+       }
+      ],
+      "align": "c",
+      "anchor": "t",
+      "inset": [
+       0,
+       0,
+       0,
+       0
+      ]
+     }
+    },
+    {
+     "k": "text",
+     "shape": "rect",
+     "x": 353.32735999999994,
+     "y": 458.24,
+     "w": 91.74911999999999,
+     "h": 18,
+     "fill": null,
+     "line": null,
+     "lw": 0.75,
+     "radius": 0.06,
+     "dash": false,
+     "name": "bar4-l",
+     "text": {
+      "paras": [
+       {
+        "runs": [
+         {
+          "t": "日本",
+          "size": 12,
+          "bold": false,
+          "color": {
+           "theme": "dark2",
+           "b": 0.35
+          }
+         }
+        ],
+        "align": "c",
+        "space_before": 0,
+        "bullet": false
+       }
+      ],
+      "align": "c",
+      "anchor": "t",
+      "inset": [
+       0,
+       0,
+       0,
+       0
+      ]
+     }
+    },
+    {
+     "k": "shape",
+     "shape": "rect",
+     "x": 453.07647999999995,
+     "y": 409.84503311258277,
+     "w": 79.74911999999999,
+     "h": 44.39496688741722,
+     "fill": {
+      "theme": "accent1",
+      "b": 0.6
+     },
+     "line": null,
+     "lw": 0.75,
+     "radius": 0.06,
+     "dash": false,
+     "name": "bar5",
+     "text": {
+      "paras": [],
+      "align": "l",
+      "anchor": "t",
+      "inset": [
+       14,
+       14,
+       14,
+       14
+      ]
+     }
+    },
+    {
+     "k": "text",
+     "shape": "rect",
+     "x": 447.07647999999995,
+     "y": 387.84503311258277,
+     "w": 91.74911999999999,
+     "h": 20,
+     "fill": null,
+     "line": null,
+     "lw": 0.75,
+     "radius": 0.06,
+     "dash": false,
+     "name": "bar5-v",
+     "text": {
+      "paras": [
+       {
+        "runs": [
+         {
+          "t": "8.7",
+          "size": 13,
+          "bold": true,
+          "color": {
+           "theme": "dark2",
+           "b": 0.35
+          }
+         }
+        ],
+        "align": "c",
+        "space_before": 0,
+        "bullet": false
+       }
+      ],
+      "align": "c",
+      "anchor": "t",
+      "inset": [
+       0,
+       0,
+       0,
+       0
+      ]
+     }
+    },
+    {
+     "k": "text",
+     "shape": "rect",
+     "x": 447.07647999999995,
+     "y": 458.24,
+     "w": 91.74911999999999,
+     "h": 18,
+     "fill": null,
+     "line": null,
+     "lw": 0.75,
+     "radius": 0.06,
+     "dash": false,
+     "name": "bar5-l",
+     "text": {
+      "paras": [
+       {
+        "runs": [
+         {
+          "t": "韓国",
+          "size": 12,
+          "bold": false,
+          "color": {
+           "theme": "dark2",
+           "b": 0.35
+          }
+         }
+        ],
+        "align": "c",
+        "space_before": 0,
+        "bullet": false
+       }
+      ],
+      "align": "c",
+      "anchor": "t",
+      "inset": [
+       0,
+       0,
+       0,
+       0
+      ]
+     }
+    },
+    {
+     "k": "shape",
+     "shape": "rect",
+     "x": 564.8256,
+     "y": 171.48000000000002,
+     "w": 331.5744000000001,
+     "h": 308.76,
+     "fill": {
+      "theme": "accent1",
+      "b": 0.85
+     },
+     "line": null,
+     "lw": 0.75,
+     "radius": 0.06,
+     "dash": false,
+     "name": "aside1",
+     "text": {
+      "paras": [
+       {
+        "runs": [
+         {
+          "t": "環境整備の3本柱",
+          "size": 18,
+          "bold": true,
+          "color": {
+           "theme": "dark2",
+           "b": 0.0
+          }
+         }
+        ],
+        "align": null,
+        "space_before": 0,
+        "bullet": false
+       },
+       {
+        "runs": [
+         {
+          "t": "無痛分娩を選べる環境／乳がん検診の推進／女性用トイレの利用環境改善",
+          "size": 16,
+          "bold": false,
+          "color": {
+           "theme": "dark2",
+           "b": 0.35
+          }
+         }
+        ],
+        "align": null,
+        "space_before": 4,
+        "bullet": false
+       }
+      ],
+      "align": "l",
+      "anchor": "m",
+      "inset": [
+       20,
+       14,
+       14,
+       14
+      ]
+     }
+    }
+   ],
+   "notes": ""
+  }
+ ],
+ "warnings": [],
+ "version": 2
+}
