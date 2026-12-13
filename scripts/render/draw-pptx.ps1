@@ -144,7 +144,8 @@ try {
     $keep = @()
     foreach ($ph in @($slide.Shapes.Placeholders)) {
       $t = [int]$ph.PlaceholderFormat.Type
-      if ($TITLE -contains $t -and $s.ph.title) { $ph.TextFrame.TextRange.Text = ([string]$s.ph.title -replace '\*\*',''); $keep += $ph.Name }
+      if ([int]$ph.PlaceholderFormat.Type -eq 2 -and $ph.Name -like "*Placeholder*" -and $ph.Left -lt 200 -and $ph.Top -lt 100 -and $ph.Height -lt 40) { if ($s.ph.eyebrow) { $ph.TextFrame.TextRange.Text = [string]$s.ph.eyebrow; $keep += $ph.Name } }
+      elseif ($TITLE -contains $t -and $s.ph.title) { $ph.TextFrame.TextRange.Text = ([string]$s.ph.title -replace '\*\*',''); $keep += $ph.Name }
       elseif ($t -eq $SUBTITLE -and $s.ph.subtitle) { $ph.TextFrame.TextRange.Text = $s.ph.subtitle; $keep += $ph.Name }
       elseif ($t -in @($FOOTER, $SLDNUM, $DATE)) { $keep += $ph.Name }
       elseif ($s.ph.body -and ($BODYT -contains $t) -and -not ($keep -contains "__body")) {

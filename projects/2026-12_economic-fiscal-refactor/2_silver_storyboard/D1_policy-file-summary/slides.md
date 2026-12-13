@@ -13,6 +13,7 @@ structural: true
 ```
 ## S2 全体像
 ```yaml
+eyebrow: OVERVIEW
 title: 12のテーマを4つの切り口で見る
 message: 政策ファイルは12テーマ。まずは4つのグループでつかむ
 facts: [F-001, F-054]
@@ -27,6 +28,7 @@ visual:
 ```
 ## S3 数字
 ```yaml
+eyebrow: TARGETS
 title: 数字で見る主な目標
 message: 賃金・観光・AI・宇宙で、それぞれ具体的な数値目標が置かれている
 facts: [F-002, F-018, F-026, F-039]
@@ -40,6 +42,7 @@ visual:
 ```
 ## S4 賃上げ(1)
 ```yaml
+eyebrow: POLICY 01
 title: 賃上げ支援①　現状と目標
 message: 賃上げ率は2年連続で**5%超**。次は「**物価を上回る賃上げ**」を当たり前にする
 facts: [F-002, F-003, F-004, F-005, F-006]
@@ -57,6 +60,7 @@ visual:
 ```
 ## S5 賃上げ(2)
 ```yaml
+eyebrow: POLICY 01
 title: 賃上げ支援②　4つの取組
 message: 中小企業でも賃上げできるよう、取引・生産性・事業承継・人材の4方向から後押し
 facts: [F-007, F-008, F-009, F-010]
@@ -70,20 +74,17 @@ visual:
 ```
 ## S6 地方創生
 ```yaml
+eyebrow: POLICY 02
 title: 地方創生2.0
 message: 「令和の日本列島改造」。5本柱で、強く・豊かで・楽しい地方をつくる
 facts: [F-011, F-012, F-013, F-014, F-015, F-016, F-017]
 visual:
-  type: cards
-  items:
-    - {title: 暮らしの環境, body: 東京圏から地方への若者の流れを2倍に}
-    - {title: 稼ぐ力, body: 食の輸出とインバウンド消費の合計を3倍に}
-    - {title: 人・企業の分散, body: "関係人口を1,000万人（延べ1億人）に。ふるさと住民登録を創設"}
-    - {title: インフラとデジタル, body: ワット・ビット連携、デジタルライフラインを全国へ}
-    - {title: 広域連携, body: 自治体・企業・大学が連携して成長施策を展開}
+  type: diagram
+  view: regional-tree
 ```
 ## S7 観光
 ```yaml
+eyebrow: POLICY 03
 title: 高付加価値型観光
 message: 訪日客も消費額も、2030年までに大きく伸ばす
 facts: [F-018, F-019, F-020]
@@ -97,6 +98,7 @@ visual:
 ```
 ## S8 農林水産
 ```yaml
+eyebrow: POLICY 04
 title: 農林水産業の構造転換
 message: コストを下げて所得を上げ、食料安全保障と輸出を強くする
 facts: [F-021, F-022, F-023, F-024, F-025]
@@ -109,6 +111,7 @@ visual:
 ```
 ## S9 AI・半導体
 ```yaml
+eyebrow: POLICY 05
 title: AI・半導体への支援
 message: 10年で50兆円超の官民投資を引き出し、160兆円の経済波及効果を狙う
 facts: [F-026, F-027, F-028, F-029, F-030, F-031]
@@ -123,6 +126,7 @@ visual:
 ```
 ## S10 防災
 ```yaml
+eyebrow: POLICY 06
 title: 防災：司令塔の新設とデジタル化
 message: 防災庁を令和8年度中に設置し、防災DXで災害対応を速く・確実にする
 facts: [F-032, F-033, F-034, F-035]
@@ -135,6 +139,7 @@ visual:
 ```
 ## S11 宇宙
 ```yaml
+eyebrow: POLICY 07
 title: 宇宙政策
 message: 世界の打上げは急増中。日本は年5件から30件へ増やし、宇宙を成長産業にする
 facts: [F-036, F-037, F-038, F-039, F-040, F-041]
@@ -151,6 +156,7 @@ visual:
 ```
 ## S12 海洋
 ```yaml
+eyebrow: POLICY 08
 title: 海洋政策
 message: 探査ロボット（AUV）とレアアースで、海から資源と技術を取りにいく
 facts: [F-042, F-043, F-044]
@@ -165,6 +171,7 @@ visual:
 ```
 ## S13 スタートアップ
 ```yaml
+eyebrow: POLICY 09
 title: スタートアップ支援
 message: 拠点都市を8から13に広げ、大学・高専発の起業を後押しする
 facts: [F-045, F-046, F-047]
@@ -178,6 +185,7 @@ visual:
 ```
 ## S14 防犯
 ```yaml
+eyebrow: POLICY 10
 title: 防犯対策の強化
 message: SNS悪用の詐欺が急増。2024年の被害額は2,631億円まで拡大した
 facts: [F-048, F-049, F-050]
@@ -196,6 +204,7 @@ visual:
 ```
 ## S15 女性活躍
 ```yaml
+eyebrow: POLICY 11
 title: 女性活躍・参画の推進
 message: 日本の女性役員割合は12.6%。意思決定への参画と、その前提の環境整備を進める
 facts: [F-051, F-052, F-053]

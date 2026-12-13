@@ -216,7 +216,10 @@ def build(d, base):
         ph = s["ph"]
         for p in list(slide.placeholders):
             t = p.placeholder_format.type
-            if t in TITLE_T and ph.get("title"):
+            if p.placeholder_format.idx == 13:
+                if ph.get("eyebrow"):
+                    p.text_frame.text = ph["eyebrow"]; used.add(p.shape_id)
+            elif t in TITLE_T and ph.get("title"):
                 p.text_frame.text = ph["title"].replace("**", ""); used.add(p.shape_id)
             elif t == PP_PLACEHOLDER.SUBTITLE and ph.get("subtitle"):
                 p.text_frame.text = ph["subtitle"]; used.add(p.shape_id)

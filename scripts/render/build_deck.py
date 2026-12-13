@@ -104,7 +104,7 @@ def compile_deck(proj: Path, dn: str, templates: Path | None = None) -> dict:
         out["catalog"] = str((Path(tdir) / (Path(tpl).stem + ".layout-catalog.json")).resolve())
     for s in slides:
         item = {"id": s["_id"], "heading": s["_heading"]}
-        for k in ("layout", "title", "subtitle", "notes", "note", "facts", "structural", "inferred", "gradient", "animate"):
+        for k in ("layout", "title", "subtitle", "notes", "note", "facts", "structural", "inferred", "gradient", "animate", "eyebrow"):
             if k in s:
                 item[k] = s[k]
         if s.get("message") and s.get("show_message", True) and not s.get("subtitle"):

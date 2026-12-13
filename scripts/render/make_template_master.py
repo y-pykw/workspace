@@ -82,6 +82,16 @@ def add_badge(shapes, jp, en):
         r2 = p2.add_run(); r2.text = en; r2.font.size = Pt(8); r2.font.bold = True; r2.font.color.rgb = rgb(WHITE)
 
 
+def add_eyebrow(layout):
+    """タイトルの上の小さな青いラベル（例: CONTENT）。プレースホルダー（idx=13, name=Eyebrow）。"""
+    sp = etree.fromstring(f"""<p:sp xmlns:p="http://schemas.openxmlformats.org/presentationml/2006/main" xmlns:a="http://schemas.openxmlformats.org/drawingml/2006/main">
+<p:nvSpPr><p:cNvPr id="90" name="Eyebrow"/><p:cNvSpPr><a:spLocks noGrp="1"/></p:cNvSpPr><p:nvPr><p:ph type="body" sz="quarter" idx="13"/></p:nvPr></p:nvSpPr>
+<p:spPr><a:xfrm><a:off x="{int(128*PX)}" y="{int(72*PX)}"/><a:ext cx="{int(1000*PX)}" cy="{int(40*PX)}"/></a:xfrm></p:spPr>
+<p:txBody><a:bodyPr lIns="0" tIns="0" rIns="0" bIns="0" anchor="b"/><a:lstStyle><a:lvl1pPr marL="0" indent="0"><a:buNone/><a:defRPr sz="1200" b="1"><a:solidFill><a:srgbClr val="{BLUE}"/></a:solidFill></a:defRPr></a:lvl1pPr></a:lstStyle>
+<a:p><a:r><a:rPr lang="en-US"/><a:t>EYEBROW</a:t></a:r></a:p></p:txBody></p:sp>""")
+    layout.shapes._spTree.append(sp)
+
+
 def main():
     ap = argparse.ArgumentParser()
     ap.add_argument("out")
@@ -103,16 +113,15 @@ def main():
 
     # ---- マスター：白背景、赤タブ、バッジ、タイトル/本文/フッター/ページ番号
     mp = phs(m)
-    place(mp["TITLE"], 128, 72, 1664, 100); style_ph(mp["TITLE"], 28, True, INK, anchor=MSO_ANCHOR.MIDDLE)
-    place(mp["BODY"], 128, 200, 1664, 780)
+    place(mp["TITLE"], 128, 112, 1664, 88); style_ph(mp["TITLE"], 28, True, INK, anchor=MSO_ANCHOR.MIDDLE)
+    place(mp["BODY"], 128, 220, 1664, 760)
     for para in mp["BODY"].text_frame.paragraphs:
         para.font.size = Pt(16); para.font.color.rgb = rgb(INK)
     place(mp["DATE"], 1100, 996, 150, 20)
     place(mp["FOOTER"], 128, 996, 1150, 24); style_ph(mp["FOOTER"], 10, False, INK, PP_ALIGN.LEFT, MSO_ANCHOR.MIDDLE)
     place(mp["SLIDE_NUMBER"], 1292, 996, 500, 24); style_ph(mp["SLIDE_NUMBER"], 10, False, INK, PP_ALIGN.RIGHT, MSO_ANCHOR.MIDDLE)
     tmp = prs.slides.add_slide(L["Blank"])
-    tab = rect(tmp.shapes, 128, 0, 160, 16, RED, "tab")
-    shapes = [tab]
+    shapes = []
     if not a.no_badge:
         jp, _, en = a.badge.partition("|")
         add_badge(tmp.shapes, jp, en)
@@ -124,9 +133,10 @@ def main():
     # ---- 各レイアウトの位置（タイトル・本文・フッター系は必ずプレースホルダー）
     for name in ("Title and Content", "Title Only"):
         lp = phs(L[name])
-        place(lp["TITLE"], 128, 72, 1664, 100); style_ph(lp["TITLE"], 28, True, INK, anchor=MSO_ANCHOR.MIDDLE)
+        place(lp["TITLE"], 128, 112, 1664, 88); style_ph(lp["TITLE"], 28, True, INK, anchor=MSO_ANCHOR.MIDDLE)
         if "OBJECT" in lp or "BODY" in lp:
-            b = lp.get("OBJECT") or lp.get("BODY"); place(b, 128, 200, 1664, 780)
+            b = lp.get("OBJECT") or lp.get("BODY"); place(b, 128, 220, 1664, 760)
+        add_eyebrow(L[name])
         for k, (x, y, w, h) in {"FOOTER": (128, 996, 1150, 24), "SLIDE_NUMBER": (1292, 996, 500, 24), "DATE": (1100, 996, 150, 20)}.items():
             if k in lp:
                 place(lp[k], x, y, w, h)
@@ -136,8 +146,12 @@ def main():
     # 表紙：暗背景＋右の青帯＋赤の縦線
     lay = L["Title Slide"]; set_bg(lay, INK)
     tmp = prs.slides.add_slide(L["Blank"])
-    deco = [rect(tmp.shapes, 1440, 0, 480, 1080, BLUE, "cover-panel"), rect(tmp.shapes, 1416, 0, 24, 1080, RED, "cover-strip"),
-            rect(tmp.shapes, 128, 380, 120, 12, BLUE, "cover-bar")]
+    deco = [rect(tmp.shapes, 128, 380, 120, 12, BLUE, "cover-bar")]
+    cf = tmp.shapes.add_textbox(px(128), px(128), px(800), px(40)); cf.name = "cover-confidential"
+    cf.text_frame.margin_left = 0; cf.text_frame.word_wrap = True
+    cf.text_frame.paragraphs[0].alignment = PP_ALIGN.LEFT
+    r0 = cf.text_frame.paragraphs[0].add_run(); r0.text = "CONFIDENTIAL"; r0.font.size = Pt(12); r0.font.color.rgb = rgb(GRAY)
+    deco.append(cf)
     for sh in deco:
         lay.shapes._spTree.insert(2, sh._element)
     sid = prs.slides._sldIdLst[0]; prs.part.drop_rel(sid.rId); prs.slides._sldIdLst.remove(sid)

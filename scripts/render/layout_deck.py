@@ -498,7 +498,7 @@ def build(deck, catalog, base):
             it, area = part_lead(area, s["lead"]); items += it
         if s.get("note"):
             it, area = part_note(area, s["note"]); items += it
-        ph = {"title": s.get("title"), "subtitle": s.get("subtitle")}
+        ph = {"title": s.get("title"), "subtitle": s.get("subtitle"), "eyebrow": s.get("eyebrow")}
         if vt == "bullets":
             ph["body"] = v["items"]
             ph["body_box"] = area

@@ -13,3 +13,7 @@
 - view: `2_silver_storyboard/D1_policy-file-summary/views/regional-tree.yaml` ／ model: `2_silver_knowledge/models/regional.yaml`
 - 他スライド・タイトル・リード帯は変更なし。成果物: `3_gold_outputs/D1_policy-file-summary_v4.pptx`
 - 取りこぼし：旧カードの「延べ1億人」「ふるさと住民登録を創設」「食の輸出＋インバウンド消費の"合計"」は新図では省略（F-014/F-015 に残っている）。
+
+## D-004 テンプレを貼り付けHTMLに合わせて作り直し（v6）
+- 既存テンプレ（corp.pptx / master.pptx）を削除し、HTMLの寸法・色・配置から master.pptx を再生成。変更点：赤タブ廃止／タイトル上の青い小ラベル（eyebrow）／表紙は暗背景＋青バー＋CONFIDENTIAL（青パネル・赤縦線を廃止）。
+- PDF → 台帳：台帳の数字をPDF本文と機械照合（相違0件）。D-003 の S6 階層図を storyboard に反映（slides.md は view: regional-tree）。
