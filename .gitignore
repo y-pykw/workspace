@@ -2,7 +2,7 @@
 # git に入れるのは CLAUDE.md / .claude/skills / scripts / 空の雛形 だけ。
 
 # 案件データ（inputs / digest / work / spec / outputs すべて）
-projects/*
+# projects/*
 !projects/.gitkeep
 
 # 軽い依頼メモ（任意）
