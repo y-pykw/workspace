@@ -96,7 +96,7 @@ def compile_deck(proj: Path, dn: str, templates: Path | None = None) -> dict:
     spec_dir = proj / "spec" / dn
     meta, slides = parse_slides_md(spec_dir / "slides.md")
     out = {"template": None, "footer": meta.get("footer"), "show_date": meta.get("show_date", False),
-           "deliverable": dn, "slides": []}
+           "deliverable": dn, "style": meta.get("style"), "slides": []}
     tpl = meta.get("template")
     if tpl:
         tdir = templates or find_up(proj, "_shared/templates")

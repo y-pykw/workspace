@@ -10,6 +10,17 @@ SIZE = {"lead": 18, "h": 19, "body": 15, "small": 12, "note": 10.5,
         "kpi": 44, "kpi_unit": 18, "node": 13, "node_sub": 10.5, "group": 12, "table": 13}
 
 
+STYLE = {"flat": False, "stripes": True}
+FLAT_SIZE = {"lead": 18, "h": 18, "body": 16, "small": 12, "note": 12, "node": 14, "node_sub": 12, "group": 12, "table": 14, "kpi": 36, "kpi_unit": 16}
+
+
+def apply_style(name):
+    """deck の style: flat＝角丸なし・縁取りストライプなし・文字は最小12pt（テンプレの規約に合わせる）。"""
+    if name == "flat":
+        STYLE.update(flat=True, stripes=False)
+        SIZE.update(FLAT_SIZE)
+
+
 def C(theme, b=0.0):
     """テーマ色参照。b>0 で明るく（tint）、b<0 で暗く。"""
     return {"theme": theme, "b": b}

@@ -9,7 +9,7 @@ import sys
 from pathlib import Path
 
 sys.path.insert(0, str(Path(__file__).resolve().parent))
-from design import (ACCENT, ACCENT_TINT, GAP, LINE, MUTED, PAD, PANEL, RADIUS, SIZE, TEXT, WHITE,  # noqa
+from design import (STYLE, apply_style, ACCENT, ACCENT_TINT, GAP, LINE, MUTED, PAD, PANEL, RADIUS, SIZE, TEXT, WHITE,  # noqa
                     C, est_height, para, run, text_width_em)
 
 IN = 72.0
@@ -51,6 +51,8 @@ class Ctx:
 
 def shape(x, y, w, h, fill=None, line=None, lw=0.75, kind="rect", paras=None, align="l", anchor="t",
           inset=None, name=None, radius=RADIUS, dash=False):
+    if STYLE["flat"] and kind == "round":
+        kind = "rect"
     return {"k": "shape", "shape": kind, "x": x, "y": y, "w": w, "h": h, "fill": fill, "line": line, "lw": lw,
             "radius": radius, "dash": dash, "name": name,
             "text": {"paras": paras or [], "align": align, "anchor": anchor,
@@ -72,6 +74,10 @@ def place_block(area, block_h, bias=0.3):
 def part_lead(area, text):
     x, y, w, h = area
     th = est_height(text, SIZE["lead"], w - 14)
+    if STYLE["flat"]:
+        th = est_height(text, SIZE["lead"], w - 2 * PAD - 8) + 2 * PAD - 4
+        return [shape(x, y, w, th, fill=ACCENT_TINT, kind="rect", anchor="m", inset=[PAD + 6, 4, PAD, 4], name="lead",
+                      paras=[para(run(text, SIZE["lead"], True, TEXT))])], [x, y + th + GAP, w, h - th - GAP]
     items = [
         shape(x, y + 2, 4, th - 4, fill=ACCENT, kind="rect", name="lead-bar"),
         textbox(x + 14, y, w - 14, th, [para(run(text, SIZE["lead"], True, TEXT))], anchor="m", name="lead"),
@@ -102,6 +108,7 @@ def part_cards(area, spec, warn):
     ch = max(need * 1.25, min(h / rows - GAP, h * 0.42 if rows == 1 else need))
     if need * rows + GAP * (rows - 1) > h:
         warn("cards: 文字量が多くカードに収まりません（本文を短く or 分割）")
+    ch = min(ch, (h - GAP * (rows - 1)) / rows)
     top = place_block(area, ch * rows + GAP * (rows - 1), 0.3)
     out = []
     for i, it in enumerate(items):
@@ -111,7 +118,8 @@ def part_cards(area, spec, warn):
                          paras=[para(run(f"{i+1:02d}", SIZE["small"], True, ACCENT)),
                                 para(run(it["title"], SIZE["h"], True, TEXT), space_before=4),
                                 para(run(it.get("body", ""), SIZE["body"], False, MUTED), space_before=6)]))
-        out.append(shape(cx, cy, cw, 4, fill=ACCENT, kind="rect", name=f"card{i+1}-bar"))
+        if STYLE["stripes"]:
+            out.append(shape(cx, cy, cw, 4, fill=ACCENT, kind="rect", name=f"card{i+1}-bar"))
     return out
 
 
@@ -180,7 +188,8 @@ def part_kpi(area, spec, warn):
                          paras=[para(run(it["value"], SIZE["kpi"], True, ACCENT), run(" " + it.get("unit", ""), SIZE["kpi_unit"], True, ACCENT)),
                                 para(run(it["label"], SIZE["h"], True, TEXT), space_before=2),
                                 para(run(it.get("note", ""), SIZE["small"], False, MUTED), space_before=6)]))
-        out.append(shape(cx, top, 4, th, fill=ACCENT, kind="rect", name=f"kpi{i+1}-bar"))
+        if STYLE["stripes"]:
+            out.append(shape(cx, top, 4, th, fill=ACCENT, kind="rect", name=f"kpi{i+1}-bar"))
     return out
 
 
@@ -198,7 +207,7 @@ def part_table(area, spec, warn):
     if th > h:
         warn("table: 行が多すぎます（分割を検討）")
     return [{"k": "table", "x": x, "y": y, "w": w, "row_h": heights, "col_w": cw, "rows": allrows,
-             "header": bool(header), "size": SIZE["table"], "head_fill": C("dark2"), "head_text": WHITE,
+             "header": bool(header), "size": SIZE["table"], "head_fill": ACCENT_TINT if STYLE["flat"] else C("dark2"), "head_text": TEXT if STYLE["flat"] else WHITE,
              "band_fill": PANEL, "fill": WHITE, "text": TEXT, "name": "table"}]
 
 
@@ -332,7 +341,8 @@ def part_bars(area, spec, warn):
                 warn("bars: 右カードの文字量が多すぎます")
             out.append(shape(ax, ay, aw, ah, fill=ACCENT_TINT, kind="rect", name=f"aside{j+1}", inset=[PAD + 6, PAD, PAD, PAD], anchor="m",
                              paras=[para(run(a["title"], SIZE["h"], True, TEXT)), para(run(a.get("body", ""), SIZE["body"], False, MUTED), space_before=4)]))
-            out.append(shape(ax, ay, 4, ah, fill=ACCENT, kind="rect", name=f"aside{j+1}-bar"))
+            if STYLE["stripes"]:
+                out.append(shape(ax, ay, 4, ah, fill=ACCENT, kind="rect", name=f"aside{j+1}-bar"))
     return out
 
 
@@ -341,6 +351,7 @@ PARTS = {"cards": part_cards, "process": part_process, "compare": part_compare, 
 
 
 def build(deck, catalog, base):
+    apply_style(deck.get("style"))
     ctx = Ctx(catalog)
     out = {"template": deck.get("template"), "output": deck["output"], "footer": deck.get("footer"),
            "show_date": deck.get("show_date", False), "slides": [], "warnings": []}
