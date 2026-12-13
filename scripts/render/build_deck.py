@@ -104,7 +104,7 @@ def compile_deck(proj: Path, dn: str, templates: Path | None = None) -> dict:
         out["catalog"] = str((Path(tdir) / (Path(tpl).stem + ".layout-catalog.json")).resolve())
     for s in slides:
         item = {"id": s["_id"], "heading": s["_heading"]}
-        for k in ("layout", "title", "subtitle", "notes", "note", "facts", "structural", "inferred"):
+        for k in ("layout", "title", "subtitle", "notes", "note", "facts", "structural", "inferred", "gradient", "animate"):
             if k in s:
                 item[k] = s[k]
         if s.get("message") and s.get("show_message", True) and not s.get("subtitle"):
@@ -118,6 +118,15 @@ def compile_deck(proj: Path, dn: str, templates: Path | None = None) -> dict:
                 d, info = resolve_view(vis["view"], spec_dir, proj)
                 vis["diagram"] = d
                 item["view"] = {"id": vis["view"], **info}
+            if vis.get("type") == "cards":
+                items = []
+                for ci in vis.get("items", []):
+                    ci = dict(ci)
+                    if ci.get("image"):
+                        ip = (proj / "1_bronze_inputs" / ci["image"]).resolve()
+                        ci["image"] = str(ip) if ip.exists() else None
+                    items.append(ci)
+                vis["items"] = items
             item["visual"] = vis
         out["slides"].append(item)
     return out

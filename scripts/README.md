@@ -47,3 +47,8 @@ python scripts/build.py <案件フォルダ> <Dn_名前> [--check] [--redo] [--b
 - `type: hierarchy`（view。edges の from=親/to=子。組織図・親子）
 - `type: journey`（visual。`steps: [{title, body}]`。波線＋上下交互カード）
 - `type: bars` の拡張：`longtail: true`（降順ソート）、`head: n`（先頭n件を強調）、`head_label` / `tail_label`
+
+## 任意の演出（slides.md のスライド仕様）
+- `gradient: true` … カード・リード帯を淡いグラデーションに（`style: flat` では無効）
+- `animate: rise` … 図形を順にフェード＋せり上がりで表示（PowerPoint 実機での確認が必要。COM 版は AddEffect）
+- cards の各 item に `image: icon.png` … `1_bronze_inputs/` のPNG/JPGをカード上部に貼る（画像は生成しない）

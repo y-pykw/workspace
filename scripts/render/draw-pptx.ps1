@@ -65,12 +65,23 @@ function Add-Item($slide, $it, $named) {
         $s = $slide.Shapes.AddShape($autoShape[$it.shape], $it.x, $it.y, $it.w, $it.h)
         $s.Shadow.Visible = 0
         if ($it.shape -eq "round") { $s.Adjustments.Item(1) = [double]$it.radius }
-        if ($it.fill) { $s.Fill.Visible = -1; $s.Fill.Solid(); Set-Color $s.Fill.ForeColor $it.fill } else { $s.Fill.Visible = 0 }
+        if ($it.grad) { $s.Fill.Visible = -1; $s.Fill.TwoColorGradient(1, 1); Set-Color $s.Fill.ForeColor $it.grad.from; Set-Color $s.Fill.BackColor $it.grad.to }
+        elseif ($it.fill) { $s.Fill.Visible = -1; $s.Fill.Solid(); Set-Color $s.Fill.ForeColor $it.fill } else { $s.Fill.Visible = 0 }
         if ($it.line) { $s.Line.Visible = -1; Set-Color $s.Line.ForeColor $it.line; $s.Line.Weight = [double]$it.lw; if ($it.dash) { $s.Line.DashStyle = 4 } }
         else { $s.Line.Visible = 0 }
       }
       if ($it.text) { Set-Text $s $it.text }
       if ($it.name) { $s.Name = $it.name; $named[$it.name] = $s }
+    }
+    "image" {
+      if ($it.path -and (Test-Path $it.path)) {
+        $pic = $slide.Shapes.AddPicture($it.path, 0, -1, $it.x, $it.y, -1, -1)
+        $pic.LockAspectRatio = -1
+        $sc = [Math]::Min($it.w / $pic.Width, $it.h / $pic.Height)
+        $pic.Width = $pic.Width * $sc
+        $pic.Left = $it.x + ($it.w - $pic.Width) / 2; $pic.Top = $it.y + ($it.h - $pic.Height) / 2
+        $pic.Name = $it.name
+      }
     }
     "line" {
       $c = $slide.Shapes.AddConnector(1, $it.x1, $it.y1, $it.x2, $it.y2)
@@ -152,6 +163,14 @@ try {
     foreach ($ph in @($slide.Shapes.Placeholders)) { if ($keep -notcontains $ph.Name) { $ph.Delete() } }
     $named = @{}
     foreach ($it in $s.items) { Add-Item $slide $it $named }
+    if ($s.animate -eq "rise") {
+      foreach ($sh in @($slide.Shapes)) {
+        if ($sh.Type -ne 14) {  # 14 = placeholder は除外
+          $e = $slide.TimeLine.MainSequence.AddEffect($sh, 10, 0, 3)   # msoAnimEffectFade, after previous
+          $e2 = $slide.TimeLine.MainSequence.AddEffect($sh, 42, 0, 2)  # msoAnimEffectAscend(上昇) と同時
+        }
+      }
+    }
     if ($s.notes) { $slide.NotesPage.Shapes.Placeholders(2).TextFrame.TextRange.Text = $s.notes }
   }
   New-Item -ItemType Directory -Force -Path (Split-Path $d.output) | Out-Null

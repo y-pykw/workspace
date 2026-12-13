@@ -92,6 +92,9 @@ def part_note(area, text):
         [x, y, w, h - th - 8]
 
 
+IMG_H = 70
+
+
 def part_cards(area, spec, warn):
     x, y, w, h = area
     items = spec["items"]
@@ -103,7 +106,7 @@ def part_cards(area, spec, warn):
     need = 0
     for it in items:
         hh = PAD + 4 + 8 + SIZE["small"] * 1.4 + est_height(it["title"], SIZE["h"], inner) + 6 + \
-            est_height(it.get("body", ""), SIZE["body"], inner) + PAD
+            est_height(it.get("body", ""), SIZE["body"], inner) + PAD + (IMG_H + 6 if it.get("image") else 0)
         need = max(need, hh)
     ch = max(need * 1.25, min(h / rows - GAP, h * 0.42 if rows == 1 else need))
     if need * rows + GAP * (rows - 1) > h:
@@ -114,12 +117,16 @@ def part_cards(area, spec, warn):
     for i, it in enumerate(items):
         r, c = divmod(i, cols)
         cx, cy = x + c * (cw + GAP), top + r * (ch + GAP)
-        out.append(shape(cx, cy, cw, ch, fill=PANEL, kind="rect", name=f"card{i+1}", inset=[PAD, PAD + 8, PAD, PAD],
+        img_h = IMG_H if it.get("image") else 0
+        out.append(shape(cx, cy, cw, ch, fill=PANEL, kind="rect", name=f"card{i+1}", inset=[PAD, PAD + 8 + (img_h + 6 if img_h else 0), PAD, PAD],
                          paras=[para(run(f"{i+1:02d}", SIZE["small"], True, ACCENT)),
                                 para(run(it["title"], SIZE["h"], True, TEXT), space_before=4),
                                 para(run(it.get("body", ""), SIZE["body"], False, MUTED), space_before=6)]))
         if STYLE["stripes"]:
             out.append(shape(cx, cy, cw, 4, fill=ACCENT, kind="rect", name=f"card{i+1}-bar"))
+        if img_h:
+            out.append({"k": "image", "path": it["image"], "x": cx + PAD, "y": cy + PAD, "w": inner, "h": img_h,
+                        "name": f"card{i+1}-img"})
     return out
 
 
@@ -499,7 +506,12 @@ def build(deck, catalog, base):
             items += part_diagram(area, v, warn, base)
         elif vt:
             items += PARTS[vt](area, v, warn)
-        out["slides"].append({"layout": lay["name"], "ph": ph, "items": items, "notes": s.get("notes", "")})
+        if s.get("gradient") and not STYLE["flat"]:
+            for it in items:
+                if it.get("fill") and str(it.get("name", "")).startswith(("card", "lead")) and it["k"] == "shape":
+                    it["grad"] = {"from": it["fill"], "to": WHITE, "angle": 90}
+        out["slides"].append({"layout": lay["name"], "ph": ph, "items": items, "notes": s.get("notes", ""),
+                              "animate": s.get("animate")})
     return out
 
 

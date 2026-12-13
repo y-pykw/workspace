@@ -78,7 +78,11 @@ def draw(slide, it, named):
                 s._element.remove(st)
             if it["shape"] == "round":
                 s.adjustments[0] = it.get("radius", 0.06)
-            if it.get("fill"):
+            if it.get("grad"):
+                g = it["grad"]
+                s.fill.gradient(); s.fill.gradient_angle = g.get("angle", 90)
+                color(s.fill.gradient_stops[0].color, g["from"]); color(s.fill.gradient_stops[1].color, g["to"])
+            elif it.get("fill"):
                 s.fill.solid(); color(s.fill.fore_color, it["fill"])
             else:
                 s.fill.background()
@@ -92,6 +96,14 @@ def draw(slide, it, named):
             fill_text(s.text_frame, it["text"])
         if it.get("name"):
             s.name = it["name"]; named[it["name"]] = s
+    elif k == "image":
+        if not it.get("path") or not Path(it["path"]).exists():
+            return
+        pic = slide.shapes.add_picture(it["path"], 0, 0)
+        sc = min(Pt(it["w"]) / pic.width, Pt(it["h"]) / pic.height)
+        pic.width, pic.height = int(pic.width * sc), int(pic.height * sc)
+        pic.left = int(Pt(it["x"]) + (Pt(it["w"]) - pic.width) / 2); pic.top = int(Pt(it["y"]) + (Pt(it["h"]) - pic.height) / 2)
+        pic.name = it.get("name", "image")
     elif k == "line":
         c = slide.shapes.add_connector(MSO_CONNECTOR.STRAIGHT, Pt(it["x1"]), Pt(it["y1"]), Pt(it["x2"]), Pt(it["y2"]))
         color(c.line.color, it["color"]); c.line.width = Pt(it["lw"])
@@ -138,6 +150,41 @@ def draw(slide, it, named):
                         run.font.size = Pt(it["size"]); run.font.bold = head or j == 0
                         color(run.font.color, it["head_text"] if head else it["text"])
         gf.name = it.get("name", "table")
+
+
+P_NS = "http://schemas.openxmlformats.org/presentationml/2006/main"
+
+
+def add_rise_animation(slide):
+    """各図形を 前の動作の後に フェード＋下からせり上がり で順に出す（timing XML を直接生成）。
+    PowerPoint 実機での確認が必要。"""
+    from lxml import etree
+    ids = [sh.shape_id for sh in slide.shapes
+           if not sh.is_placeholder and sh._element.tag in (qn("p:sp"), qn("p:pic"), qn("p:graphicFrame"))]
+    if not ids:
+        return
+    n = [2]
+
+    def nid():
+        n[0] += 1
+        return n[0]
+    pars = []
+    for sid in ids:
+        a, b, c, e, f = nid(), nid(), nid(), nid(), nid()
+        tgt = f'<p:tgtEl><p:spTgt spid="{sid}"/></p:tgtEl>'
+        pars.append(f"""<p:par><p:cTn id="{a}" fill="hold"><p:stCondLst><p:cond delay="indefinite"/></p:stCondLst><p:childTnLst>
+<p:par><p:cTn id="{b}" fill="hold"><p:stCondLst><p:cond delay="0"/></p:stCondLst><p:childTnLst>
+<p:par><p:cTn id="{c}" presetID="10" presetClass="entr" presetSubtype="0" fill="hold" nodeType="afterEffect"><p:stCondLst><p:cond delay="0"/></p:stCondLst><p:childTnLst>
+<p:set><p:cBhvr><p:cTn id="{e}" dur="1" fill="hold"><p:stCondLst><p:cond delay="0"/></p:stCondLst></p:cTn>{tgt}<p:attrNameLst><p:attrName>style.visibility</p:attrName></p:attrNameLst></p:cBhvr><p:to><p:strVal val="visible"/></p:to></p:set>
+<p:animEffect transition="in" filter="fade"><p:cBhvr><p:cTn id="{f}" dur="500"/>{tgt}</p:cBhvr></p:animEffect>
+<p:anim calcmode="lin" valueType="num"><p:cBhvr><p:cTn id="{nid()}" dur="500" fill="hold"/>{tgt}<p:attrNameLst><p:attrName>ppt_y</p:attrName></p:attrNameLst></p:cBhvr><p:tavLst><p:tav tm="0"><p:val><p:strVal val="#ppt_y+0.05"/></p:val></p:tav><p:tav tm="100000"><p:val><p:strVal val="#ppt_y"/></p:val></p:tav></p:tavLst></p:anim>
+</p:childTnLst></p:cTn></p:par></p:childTnLst></p:cTn></p:par></p:childTnLst></p:cTn></p:par>""")
+    xml = f"""<p:timing xmlns:p="{P_NS}"><p:tnLst><p:par><p:cTn id="1" dur="indefinite" restart="never" nodeType="tmRoot"><p:childTnLst>
+<p:seq concurrent="1" nextAc="seek"><p:cTn id="2" dur="indefinite" nodeType="mainSeq"><p:childTnLst>{''.join(pars)}</p:childTnLst></p:cTn>
+<p:prevCondLst><p:cond evt="onPrev" delay="0"><p:tgtEl><p:sldTgt/></p:tgtEl></p:cond></p:prevCondLst>
+<p:nextCondLst><p:cond evt="onNext" delay="0"><p:tgtEl><p:sldTgt/></p:tgtEl></p:cond></p:nextCondLst></p:seq>
+</p:childTnLst></p:cTn></p:par></p:tnLst></p:timing>"""
+    slide._element.append(etree.fromstring(xml))
 
 
 def remove_all_slides(prs):
@@ -203,6 +250,8 @@ def build(d, base):
         named = {}
         for it in s["items"]:
             draw(slide, it, named)
+        if s.get("animate") == "rise":
+            add_rise_animation(slide)
         if s.get("notes"):
             slide.notes_slide.notes_text_frame.text = s["notes"]
     out = base / d["output"]
