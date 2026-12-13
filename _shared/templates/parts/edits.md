@@ -1,7 +1,7 @@
 # Edits：D{{N}} {{名前}}（既存PPTの修正・追記）
 
-- 対象：`inputs/xxx.pptx` または `outputs/D{{N}}_xxx_v{{k}}.pptx`（元ファイルは変更しない）
-- 保存先：`outputs/D{{N}}_xxx_v{{k+1}}.pptx`
+- 対象：`1_bronze_inputs/xxx.pptx` または `3_gold_outputs/D{{N}}_xxx_v{{k}}.pptx`（元ファイルは変更しない）
+- 保存先：`3_gold_outputs/D{{N}}_xxx_v{{k+1}}.pptx`
 
 | # | スライド | 対象（図形名 / プレースホルダー） | 操作 | 変更内容 | 根拠(F-ID) | 状態 |
 |---|---|---|---|---|---|---|

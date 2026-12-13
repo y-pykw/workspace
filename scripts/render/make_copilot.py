@@ -1,8 +1,8 @@
 """同じ slides.md から Microsoft Copilot 用の受け渡しセットを作る。標準ライブラリのみ。
 
 使い方: python scripts/render/make_copilot.py <案件フォルダ> <Dn>
-出力:  outputs/<Dn>_copilot/spec.md ・ prompt.txt ・ diagrams/*.svg
-前提:  build/<Dn>/deck.json と draw.json が作成済み（build.py を先に実行）。
+出力:  3_gold_outputs/<Dn>_copilot/spec.md ・ prompt.txt ・ diagrams/*.svg
+前提:  2_silver_build/<Dn>/deck.json と draw.json が作成済み（build.py を先に実行）。
 """
 from __future__ import annotations
 
@@ -61,12 +61,12 @@ def main() -> None:
     ap.add_argument("dn")
     a = ap.parse_args()
     proj = Path(a.project).resolve()
-    b = proj / "build" / a.dn
+    b = proj / "2_silver_build" / a.dn
     deck = json.loads((b / "deck.json").read_text(encoding="utf-8"))
     draw = json.loads((b / "draw.json").read_text(encoding="utf-8"))
     cat = json.loads(Path(deck["catalog"]).read_text(encoding="utf-8"))
-    facts = parse_facts(proj / "knowledge" / "facts.md")
-    out = proj / "outputs" / f"{deck.get('deliverable', a.dn)}_copilot"
+    facts = parse_facts(proj / "2_silver_knowledge" / "facts.md")
+    out = proj / "3_gold_outputs" / f"{deck.get('deliverable', a.dn)}_copilot"
     (out / "diagrams").mkdir(parents=True, exist_ok=True)
     md = [f"# {deck.get('deliverable', a.dn)} 資料仕様（Copilot 用）", "",
           "- 事実・数値はこの仕様にあるものだけを使うこと。", f"- フッター：{deck.get('footer') or '（なし）'}", ""]

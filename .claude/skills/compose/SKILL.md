@@ -6,9 +6,9 @@ argument-hint: "[成果物ID 例 D1]"
 
 # compose（事実層 → 構成層）
 
-読む：`context/brief.md`、`knowledge/`（facts.md・models/）、`_shared/design-rules/slide-design-rules.md`
-書く：`spec/Dn_<名前>/storyline.md`、`slides.md`、`views/*.yaml`、（足りない事実は）`knowledge/facts.md`
-やらない：`inputs/` `digest/` を直接見て内容を決めること（事実は台帳経由）、座標・色・サイズの指定（render の仕事）
+読む：`1_bronze_context/brief.md`、`2_silver_knowledge/`（facts.md・models/）、`_shared/design-rules/slide-design-rules.md`
+書く：`2_silver_storyboard/Dn_<名前>/storyline.md`、`slides.md`、`views/*.yaml`、（足りない事実は）`2_silver_knowledge/facts.md`
+やらない：`1_bronze_inputs/` や `2_silver_digest/` を直接見て内容を決めること（事実は台帳経由）、座標・色・サイズの指定（render の仕事）
 
 ## 1. storyline.md（ここでユーザー確認）
 `_shared/templates/parts/storyline.md`。brief の目的・読者から逆算：キーメッセージ1文、読後の行動、セクションの流れ（各セクション「伝えること1文」と使う F-ID）、**入れなかったことと理由**。

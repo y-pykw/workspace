@@ -52,7 +52,7 @@ def lint_content(deck: dict, facts: dict):
             errs.append(f"{sid}: 根拠(F-ID)がありません。facts: を書くか、構成上の枠なら structural: true にする")
         for f in ids:
             if f not in facts:
-                errs.append(f"{sid}: {f} は knowledge/facts.md にありません")
+                errs.append(f"{sid}: {f} は 2_silver_knowledge/facts.md にありません")
             elif "推測" in facts[f]["confidence"]:
                 warns.append(f"{sid}: 推測の事実 {f} を使っています（上司確認に回す）")
         if s.get("inferred"):
@@ -136,12 +136,12 @@ def main() -> None:
     ap.add_argument("--catalog")
     a = ap.parse_args()
     proj = Path(a.project).resolve()
-    b = proj / "build" / a.dn
+    b = proj / "2_silver_build" / a.dn
     deck = json.loads((b / "deck.json").read_text(encoding="utf-8"))
     draw = json.loads((b / "draw.json").read_text(encoding="utf-8"))
     cat_path = a.catalog or deck.get("catalog")
     catalog = json.loads(Path(cat_path).read_text(encoding="utf-8")) if cat_path and Path(cat_path).exists() else None
-    errs, warns = lint(deck, draw, parse_facts(proj / "knowledge" / "facts.md"), catalog)
+    errs, warns = lint(deck, draw, parse_facts(proj / "2_silver_knowledge" / "facts.md"), catalog)
     for e in errs:
         print("ERROR", e)
     for w in warns:

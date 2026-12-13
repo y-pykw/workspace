@@ -1,6 +1,6 @@
 """slides.md ＋ views ＋ models ＋ facts → deck.json（LLM を使わない機械変換）。
 
-使い方: python scripts/render/build_deck.py <案件フォルダ> <成果物フォルダ名 例 D1_databricks-intro> [--out build/D1/deck.json]
+使い方: python scripts/render/build_deck.py <案件フォルダ> <成果物フォルダ名 例 D1_databricks-intro> [--out 2_silver_build/D1/deck.json]
 
 - slides.md の各スライド YAML を deck.json 形式に変換し、図ビューはモデルから解決して展開する。
 - 事実の根拠（facts: [F-ID]）を各スライドに引き継ぐ。ここでは検査せず lint_deck.py が行う。
@@ -19,10 +19,10 @@ KIND2TYPE = {"external": "external", "storage": "storage", "store": "storage", "
 
 
 def resolve_view(view_id: str, spec_dir: Path, proj: Path) -> tuple[dict, dict]:
-    """views/<id>.yaml（＋knowledge/models）→ layout_deck が描ける diagram 辞書。戻り値: (diagram, 使った事実IDの集合info)"""
+    """views/<id>.yaml（＋2_silver_knowledge/models）→ layout_deck が描ける diagram 辞書。戻り値: (diagram, 使った事実IDの集合info)"""
     v = read_yaml(spec_dir / "views" / f"{view_id}.yaml")
     if v.get("model"):
-        model = read_yaml(proj / "knowledge" / "models" / f"{v['model']}.yaml")
+        model = read_yaml(proj / "2_silver_knowledge" / "models" / f"{v['model']}.yaml")
     else:
         model = {"layers": v.get("layers_def", []), "entities": v.get("entities", []),
                  "relations": v.get("relations", [])}
@@ -93,7 +93,7 @@ def resolve_view(view_id: str, spec_dir: Path, proj: Path) -> tuple[dict, dict]:
 
 
 def compile_deck(proj: Path, dn: str, templates: Path | None = None) -> dict:
-    spec_dir = proj / "spec" / dn
+    spec_dir = proj / "2_silver_storyboard" / dn
     meta, slides = parse_slides_md(spec_dir / "slides.md")
     out = {"template": None, "footer": meta.get("footer"), "show_date": meta.get("show_date", False),
            "deliverable": dn, "style": meta.get("style"), "slides": []}
@@ -133,7 +133,7 @@ def main() -> None:
     proj = Path(a.project).resolve()
     deck = compile_deck(proj, a.deliverable, Path(a.templates) if a.templates else None)
     dn_short = a.deliverable.split("_")[0]
-    out = Path(a.out) if a.out else proj / "build" / dn_short / "deck.json"
+    out = Path(a.out) if a.out else proj / "2_silver_build" / dn_short / "deck.json"
     out.parent.mkdir(parents=True, exist_ok=True)
     out.write_text(json.dumps(deck, ensure_ascii=False, indent=1), encoding="utf-8")
     print(out)

@@ -1,11 +1,11 @@
 """PPTX の1スライドから「構成要素と関係」の下書き（model YAML）を機械生成する（digest の図の下書き用）。標準ライブラリのみ。
 
 使い方:
-    python scripts/digest/extract_pptx.py inputs/a.pptx -o build/a.json        # まず構造抽出
-    python scripts/digest/pptx_relations.py build/a.json --slide 1 [-o digest/models/a-p1.draft.yaml]
+    python scripts/digest/extract_pptx.py 1_bronze_inputs/a.pptx -o 2_silver_build/a.json        # まず構造抽出
+    python scripts/digest/pptx_relations.py 2_silver_build/a.json --slide 1 [-o 2_silver_digest/models/a-p1.draft.yaml]
 
 出力は「原本の図が何を表していたか」の下書き。Claude は画像と見比べて、
- - 向き・状態（廃止など）・層の名前・抜けを直し、knowledge/models/<名前>.yaml に統合する。
+ - 向き・状態（廃止など）・層の名前・抜けを直し、2_silver_knowledge/models/<名前>.yaml に統合する。
 機械が拾うもの: テキストを持つ図形＝要素 / コネクタの接続＝関係 / 他の図形を囲む大きな図形＝層の候補。
 機械が拾えないもの: 矢印の向き（begin→end を仮定）、意味、古さ。→ 必ず目視で確認する。
 """

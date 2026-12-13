@@ -3,9 +3,9 @@
 使い方:
   python scripts/build.py <案件フォルダ> <成果物フォルダ名 例 D1_databricks-intro> [--check] [--redo] [--no-lint-stop] [--backend python|ps1] [--preview]
 
-工程: slides.md ＋ views ＋ models ＋ facts → build/Dn/deck.json → draw.json → lint → pptx(outputs/)
+工程: slides.md ＋ views ＋ models ＋ facts → 2_silver_build/Dn/deck.json → draw.json → lint → pptx(3_gold_outputs/)
   --redo  ：最新版を作り直す（渡す前の修正用）。省略時は常に新しい版番号（_v1, _v2 …）で上書きしない。
-  --preview：スライドPNGを build/Dn/png/ に書き出す（PowerPoint COM、無ければ soffice）。
+  --preview：スライドPNGを 2_silver_build/Dn/png/ に書き出す（PowerPoint COM、無ければ soffice）。
 """
 from __future__ import annotations
 
@@ -52,13 +52,13 @@ def main() -> None:
     a = ap.parse_args()
     proj = Path(a.project).resolve()
     dn = a.deliverable.split("_")[0]
-    b = proj / "build" / dn
+    b = proj / "2_silver_build" / dn
     b.mkdir(parents=True, exist_ok=True)
 
     deck = build_deck.compile_deck(proj, a.deliverable)
     if not deck.get("template"):
         sys.exit("slides.md の先頭に template: <ファイル名> を書いてください（_shared/templates/ 内）")
-    outdir = proj / "outputs"
+    outdir = proj / "3_gold_outputs"
     outdir.mkdir(exist_ok=True)
     k = next_version(outdir, a.deliverable, a.redo)
     out = outdir / f"{a.deliverable}_v{k}.pptx"
@@ -73,7 +73,7 @@ def main() -> None:
     draw["version"] = k
     (b / "draw.json").write_text(json.dumps(draw, ensure_ascii=False, indent=1), encoding="utf-8")
 
-    errs, warns = lint_deck.lint(deck, draw, parse_facts(proj / "knowledge" / "facts.md"), catalog)
+    errs, warns = lint_deck.lint(deck, draw, parse_facts(proj / "2_silver_knowledge" / "facts.md"), catalog)
     for e in errs:
         print("ERROR", e)
     for w in warns:
